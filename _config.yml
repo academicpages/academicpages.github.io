@@ -11,8 +11,8 @@ locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "Zhengpei Xu"
 title_separator          : "-"
-name                     : &name "Your Name"
-description              : &description "Your Name's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
+name                     : &name "Zhengpei Xu"
+description              : &description "Zhengpei (Pippin) Xu: cycling safety, active travel and urban spatial analysis"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : "https://zhengpei-xu.github.io" # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -26,9 +26,9 @@ author:
   avatar           : "profile.jpg"
   name             : "Zhengpei(Pippin) Xu"
   pronouns         : "徐政培<br/>he/him"  
-  bio              : "MRes student at Center for Advanced Spatial Analysis(CASA)"
-  location         : "London, United Kingdom"
-  employer         : "University College London"
+  bio              : "Research Assistant at Tongji University<br/>MRes (Distinction), UCL CASA"
+  location         : "Shanghai, China"
+  employer         : "Tongji University"
   uri              : "https://zhengpei-xu.github.io"
   email            : "zhengpei_xu@outlook.com" 
 
