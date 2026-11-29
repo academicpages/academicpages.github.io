@@ -67,6 +67,34 @@
       </aside>
 
       <main class="main-panel">
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="single-pane hidden">
+          <div class="pane-header">
+            <h2>Site Overview</h2>
+            <button id="refresh-dashboard-btn" class="btn ghost small" type="button">Refresh</button>
+          </div>
+          <div id="dashboard-stats" class="stats-grid"></div>
+          <div class="dashboard-cols">
+            <section class="dash-card">
+              <h3>Quick Actions</h3>
+              <div class="quick-actions">
+                <button class="btn primary small" data-quick="posts">+ New Blog Post</button>
+                <button class="btn primary small" data-quick="drafts">+ New Draft</button>
+                <button class="btn primary small" data-quick="publications">+ New Publication</button>
+                <button class="btn primary small" data-quick="talks">+ New Talk</button>
+                <button class="btn small" data-quick="media">Upload Media</button>
+                <button class="btn small" data-quick="config">Edit Site Settings</button>
+              </div>
+              <h3 style="margin-top:1.25rem">Recent Commits</h3>
+              <ul id="recent-commits-list" class="activity-list"></ul>
+            </section>
+            <section class="dash-card">
+              <h3>Recent GitHub Actions Builds</h3>
+              <ul id="recent-builds-list" class="activity-list"></ul>
+            </section>
+          </div>
+        </div>
+
         <!-- Collection List + Editor -->
         <div id="collection-view" class="split-view hidden">
           <section class="list-pane">
@@ -91,6 +119,8 @@
                   <input id="filepath-input" type="text" />
                 </div>
                 <div class="toolbar-actions">
+                  <button id="publish-draft-btn" class="btn primary small hidden" type="button">Publish to _posts</button>
+                  <button id="duplicate-item-btn" class="btn ghost small" type="button">Duplicate</button>
                   <button id="preview-toggle-btn" class="btn ghost small" type="button">Split Preview</button>
                   <button id="delete-item-btn" class="btn danger small" type="button">Delete</button>
                   <button id="save-item-btn" class="btn primary small" type="button">Commit &amp; Save</button>
@@ -98,6 +128,28 @@
               </div>
 
               <div id="frontmatter-fields" class="fm-grid"></div>
+
+              <details class="custom-fm-details">
+                <summary>Custom / Extra Frontmatter Fields</summary>
+                <div id="extra-fm-list" class="extra-fm-list"></div>
+                <div class="extra-fm-add">
+                  <input id="extra-fm-key" type="text" placeholder="key (e.g. header)" />
+                  <input id="extra-fm-val" type="text" placeholder="value" />
+                  <button id="extra-fm-add-btn" class="btn small" type="button">+ Add Field</button>
+                </div>
+              </details>
+
+              <div class="md-toolbar" id="md-toolbar">
+                <button type="button" class="btn ghost small" data-md="bold" title="Bold"><strong>B</strong></button>
+                <button type="button" class="btn ghost small" data-md="italic" title="Italic"><em>I</em></button>
+                <button type="button" class="btn ghost small" data-md="h2" title="Heading 2">H2</button>
+                <button type="button" class="btn ghost small" data-md="link" title="Link">Link</button>
+                <button type="button" class="btn ghost small" data-md="code" title="Code Block">Code</button>
+                <button type="button" class="btn ghost small" data-md="math" title="MathJax">$$ Math $$</button>
+                <button type="button" class="btn ghost small" data-md="mermaid" title="Mermaid Diagram">Mermaid</button>
+                <button type="button" class="btn ghost small" id="insert-image-btn">Insert Image</button>
+                <button type="button" class="btn ghost small" id="insert-file-btn">Insert File Link</button>
+              </div>
 
               <div class="body-editor-wrap" id="body-editor-wrap">
                 <div class="editor-col">
@@ -113,17 +165,36 @@
           </section>
         </div>
 
-        <!-- YAML File View (_config.yml / _data/navigation.yml) -->
-        <div id="yaml-view" class="single-pane hidden">
+        <!-- Navigation Menu Builder -->
+        <div id="navigation-view" class="single-pane hidden">
           <div class="pane-header">
-            <h2 id="yaml-title">YAML File</h2>
+            <h2>Navigation Menu (_data/navigation.yml)</h2>
             <div class="toolbar-actions">
-              <button id="reload-yaml-btn" class="btn ghost small" type="button">Reload</button>
-              <button id="save-yaml-btn" class="btn primary small" type="button">Validate &amp; Commit</button>
+              <button id="nav-mode-btn" class="btn ghost small" type="button">Raw YAML</button>
+              <button id="nav-reload-btn" class="btn ghost small" type="button">Reload</button>
+              <button id="nav-save-btn" class="btn primary small" type="button">Commit &amp; Save</button>
             </div>
           </div>
-          <p class="hint" id="yaml-hint"></p>
-          <textarea id="yaml-textarea" class="code-textarea" spellcheck="false"></textarea>
+          <div id="nav-visual-wrap">
+            <p class="hint">Reorder, edit, or add links shown in your site's top navigation bar.</p>
+            <div id="nav-items-list" class="nav-builder-list"></div>
+            <button id="nav-add-btn" class="btn small" type="button" style="margin-top:0.75rem">+ Add Menu Link</button>
+          </div>
+          <textarea id="nav-raw-textarea" class="code-textarea hidden" spellcheck="false"></textarea>
+        </div>
+
+        <!-- Site Settings (_config.yml) -->
+        <div id="config-view" class="single-pane hidden">
+          <div class="pane-header">
+            <h2>Site Settings (_config.yml)</h2>
+            <div class="toolbar-actions">
+              <button id="cfg-reload-btn" class="btn ghost small" type="button">Reload</button>
+              <button id="cfg-save-btn" class="btn primary small" type="button">Commit &amp; Save</button>
+            </div>
+          </div>
+          <div class="tabs" id="cfg-tabs"></div>
+          <div id="cfg-form-wrap" class="fm-grid"></div>
+          <textarea id="cfg-raw-textarea" class="code-textarea hidden" spellcheck="false"></textarea>
         </div>
 
         <!-- Media & Files View -->
@@ -136,14 +207,56 @@
                 <option value="files">files/</option>
               </select>
               <label class="btn primary small upload-label">
-                Upload File
-                <input id="media-upload-input" type="file" hidden />
+                Upload File(s)
+                <input id="media-upload-input" type="file" multiple hidden />
               </label>
             </div>
           </div>
+          <div id="media-dropzone" class="dropzone">Drag and drop files here to upload to the selected folder</div>
           <div id="media-grid" class="media-grid"></div>
         </div>
+
+        <!-- All Repo Files Browser -->
+        <div id="repo-view" class="split-view hidden">
+          <section class="list-pane">
+            <div class="pane-header">
+              <h2>Repo Explorer</h2>
+              <button id="repo-new-file-btn" class="btn primary small">+ File</button>
+            </div>
+            <div id="repo-breadcrumb" class="breadcrumb"></div>
+            <ul id="repo-tree-list" class="item-list"></ul>
+          </section>
+          <section class="editor-pane">
+            <div id="repo-empty" class="empty-state">
+              Browse any folder (e.g. <code>_includes</code>, <code>_data</code>, <code>_sass</code>, <code>CNAME</code>) to view or edit files directly.
+            </div>
+            <div id="repo-editor-wrap" class="editor-wrap hidden">
+              <div class="editor-toolbar">
+                <div class="filename-group">
+                  <label>Path:</label>
+                  <input id="repo-filepath-input" type="text" readonly />
+                </div>
+                <div class="toolbar-actions">
+                  <button id="repo-delete-btn" class="btn danger small" type="button">Delete</button>
+                  <button id="repo-save-btn" class="btn primary small" type="button">Commit &amp; Save</button>
+                </div>
+              </div>
+              <textarea id="repo-file-textarea" class="code-textarea" spellcheck="false"></textarea>
+            </div>
+          </section>
+        </div>
       </main>
+    </div>
+  </div>
+
+  <!-- Asset Picker Modal -->
+  <div id="picker-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="pane-header">
+        <h3 id="picker-title">Select File</h3>
+        <button id="picker-close-btn" class="btn ghost small" type="button">✕</button>
+      </div>
+      <div id="picker-list" class="picker-list"></div>
     </div>
   </div>
 

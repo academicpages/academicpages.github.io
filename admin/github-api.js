@@ -153,4 +153,12 @@ export class GitHubClient {
     );
     return data.workflow_runs || [];
   }
+
+  /** Fetch recent commits on the active branch. */
+  async getRecentCommits(perPage = 8) {
+    const data = await this.request(
+      `/repos/${this.owner}/${this.repo}/commits?sha=${encodeURIComponent(this.branch)}&per_page=${perPage}`
+    );
+    return Array.isArray(data) ? data : [];
+  }
 }
