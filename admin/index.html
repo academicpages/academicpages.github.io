@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Site Admin — Academic Pages</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.0/marked.min.js"></script>
+</head>
+<body>
+  <!-- Login View -->
+  <div id="login-view" class="login-shell">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Static Site Admin</h1>
+        <p>Manage all Academic Pages content via the GitHub API — no backend required.</p>
+      </div>
+      <form id="login-form">
+        <label class="field">
+          <span>Repository (owner/repo)</span>
+          <input id="repo-input" type="text" placeholder="username/username.github.io" required />
+        </label>
+        <label class="field">
+          <span>Branch</span>
+          <input id="branch-input" type="text" value="master" required />
+        </label>
+        <label class="field">
+          <span>GitHub Fine-grained Personal Access Token</span>
+          <input id="token-input" type="password" placeholder="github_pat_..." autocomplete="off" required />
+        </label>
+        <label class="checkbox-field">
+          <input id="remember-input" type="checkbox" checked />
+          <span>Remember token in this browser (<code>localStorage</code>)</span>
+        </label>
+        <div id="login-error" class="alert error hidden"></div>
+        <button type="submit" class="btn primary full">Sign In</button>
+      </form>
+      <div class="login-help">
+        <strong>Token permissions needed:</strong> Repository access to <code>your-username/your-repo</code> with
+        <em>Contents: Read and write</em> (and optionally <em>Actions: Read-only</em> for deploy status).
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin App -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand">Site Admin</span>
+        <span id="repo-badge" class="badge"></span>
+      </div>
+      <div class="topbar-right">
+        <button id="deploy-status-btn" class="badge status-badge" title="Click to refresh build status">
+          Checking build...
+        </button>
+        <a href="/" target="_blank" rel="noopener" class="btn ghost small">View Site ↗</a>
+        <button id="theme-btn" class="btn ghost small" title="Toggle dark/light mode">🌙</button>
+        <button id="logout-btn" class="btn ghost small">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <nav id="section-nav"></nav>
+      </aside>
+
+      <main class="main-panel">
+        <!-- Collection List + Editor -->
+        <div id="collection-view" class="split-view hidden">
+          <section class="list-pane">
+            <div class="pane-header">
+              <h2 id="section-title">Items</h2>
+              <button id="new-item-btn" class="btn primary small">+ New</button>
+            </div>
+            <div class="search-box">
+              <input id="search-input" type="search" placeholder="Filter items..." />
+            </div>
+            <ul id="item-list" class="item-list"></ul>
+          </section>
+
+          <section class="editor-pane">
+            <div id="editor-empty" class="empty-state">
+              Select an item on the left or click <strong>+ New</strong> to create one.
+            </div>
+            <div id="editor-form-wrap" class="editor-wrap hidden">
+              <div class="editor-toolbar">
+                <div class="filename-group">
+                  <label>File path:</label>
+                  <input id="filepath-input" type="text" />
+                </div>
+                <div class="toolbar-actions">
+                  <button id="preview-toggle-btn" class="btn ghost small" type="button">Split Preview</button>
+                  <button id="delete-item-btn" class="btn danger small" type="button">Delete</button>
+                  <button id="save-item-btn" class="btn primary small" type="button">Commit &amp; Save</button>
+                </div>
+              </div>
+
+              <div id="frontmatter-fields" class="fm-grid"></div>
+
+              <div class="body-editor-wrap" id="body-editor-wrap">
+                <div class="editor-col">
+                  <label class="col-label">Markdown / HTML Body</label>
+                  <textarea id="body-textarea" spellcheck="true"></textarea>
+                </div>
+                <div class="preview-col hidden" id="preview-col">
+                  <label class="col-label">Live Preview</label>
+                  <div id="markdown-preview" class="markdown-body"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- YAML File View (_config.yml / _data/navigation.yml) -->
+        <div id="yaml-view" class="single-pane hidden">
+          <div class="pane-header">
+            <h2 id="yaml-title">YAML File</h2>
+            <div class="toolbar-actions">
+              <button id="reload-yaml-btn" class="btn ghost small" type="button">Reload</button>
+              <button id="save-yaml-btn" class="btn primary small" type="button">Validate &amp; Commit</button>
+            </div>
+          </div>
+          <p class="hint" id="yaml-hint"></p>
+          <textarea id="yaml-textarea" class="code-textarea" spellcheck="false"></textarea>
+        </div>
+
+        <!-- Media & Files View -->
+        <div id="media-view" class="single-pane hidden">
+          <div class="pane-header">
+            <h2>Media &amp; Files</h2>
+            <div class="toolbar-actions">
+              <select id="media-dir-select">
+                <option value="images">images/</option>
+                <option value="files">files/</option>
+              </select>
+              <label class="btn primary small upload-label">
+                Upload File
+                <input id="media-upload-input" type="file" hidden />
+              </label>
+            </div>
+          </div>
+          <div id="media-grid" class="media-grid"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
