@@ -41,7 +41,6 @@ arXiv preprint arXiv:2605.11582. Since April 2024, the proposed weight sparsific
 * **Towards Personalized Bundle Creative Generation with Contrastive Non-Autoregressive Decoding**  
 **Penghui Wei**, Shaoguo Liu, Xuanhua Yang, Liang Wang, Bo Zheng  
 **SIGIR ’22**: Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval, pages 2634-2638. Madrid, Spain, July 11-15, 2022.      
-
 * **A Graph-to-Sequence Learning Framework for Summarizing Opinionated Texts**  
 **Penghui Wei**, Jiahao Zhao, Wenji Mao  
 **TASLP ’21**: IEEE/ACM Transactions on Audio, Speech, and Language Processing, Volume 29, 2021: 1650-1660.  
@@ -72,7 +71,6 @@ Zixuan Xu\*, **Penghui Wei**\*, Weimin Zhang, Shaoguo Liu, Liang Wang, Bo Zheng
 * **Posterior Probability Matters: Doubly-Adaptive Calibration for Neural Predictions in Online Advertising**  
 **Penghui Wei**, Weimin Zhang, Ruijie Hou, Jinquan Liu, Shaoguo Liu, Liang Wang, Bo Zheng  
 **SIGIR ’22**: Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval, pages 2645–2649. Madrid, Spain, July 11-15, 2022.    
-
 * **AdaSparse: Learning Adaptively Sparse Structures for Multi-Domain Click-Through Rate Prediction**  
 Xuanhua Yang, Xiaoyu Peng, **Penghui Wei**†, Shaoguo Liu, Liang Wang, Bo Zheng    
 **CIKM ’22**: Proceedings of the 31st ACM International Conference on Information and Knowledge Management, pages 4635-4639. Hybrid Conference, Hosted in Atlanta, Georgia, USA, October 17-21, 2022.
@@ -80,31 +78,4 @@ Xuanhua Yang, Xiaoyu Peng, **Penghui Wei**†, Shaoguo Liu, Liang Wang, Bo Zheng
 * **AutoHERI: Automated Hierarchical Representation Integration for Post-Click Conversion Rate Estimation**  
 **Penghui Wei**, Weimin Zhang, Zixuan Xu, Shaoguo Liu, Kuang-chih Lee, Bo Zheng  
 **CIKM ’21**: Proceedings of the 30th ACM International Conference on Information and Knowledge Management, pages 3528-3532. Virtual Event, QLD, Australia, November 1-5, 2021.  
-
-
-**Opinion Mining and Social Science Applications**
-
-* **An LLM-Enabled Knowledge Elicitation and Retrieval Framework for Zero-Shot Cross-Lingual Stance Identification**  
-Ruike Zhang, Yuan Tian, **Penghui Wei**†, Daniel Zeng, Wenji Mao  
-**EMNLP ’24**, Findings: Findings of the Association for Computational Linguistics: EMNLP 2024, pages 12253-12266. Miami, Florida, USA, November 12–16, 2024.  
-
-* **Effective Inter-Clause Modeling for End-to-End Emotion-Cause Pair Extraction**  
-**Penghui Wei**, Jiahao Zhao, Wenji Mao  
-**ACL ’20**: Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 3171–3181. Online, July 5–10, 2020.  
-
-* **Modeling Conversation Structure and Temporal Dynamics for Jointly Predicting Rumor Stance and Veracity**  
-**Penghui Wei**, Nan Xu, Wenji Mao  
-**EMNLP ’19**: Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing, pages 4787-4798. Hong Kong, China, November 3-7, 2019.  
-
-* **Modeling Transferable Topics for Cross-Target Stance Detection**     
-**Penghui Wei** and Wenji Mao  
-**SIGIR ’19**: Proceedings of the 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval, pages 1173-1176. Paris, France, July 21-25, 2019.
-  
-* **A Topic-Aware Reinforced Model for Weakly Supervised Stance Detection**    
-**Penghui Wei**, Wenji Mao, Guandan Chen  
-**AAAI ’19**: Proceedings of the 33rd AAAI Conference on Artificial Intelligence, pages 7249-7256. Honolulu, Hawaii, USA, January 27 - February 1, 2019.  
-
-* **Multi-Target Stance Detection via a Dynamic Memory-Augmented Network**       
-**Penghui Wei**, Junjie Lin, Wenji Mao  
-**SIGIR ’18**: Proceedings of the 41st International ACM SIGIR Conference on Research & Development in Information Retrieval, pages 1229-1232. Ann Arbor, MI, USA, July 8-12, 2018.  
 
