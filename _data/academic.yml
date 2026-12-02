@@ -1,0 +1,121 @@
+# Add only public material. Keep paper numbers permanent and unique.
+name: Guoqing Cui
+institution: Peking University
+position: Ph.D. Student in Mathematics
+school: School of Mathematical Sciences
+school_url: https://www.math.pku.edu.cn/
+advisor: Bin Zhou
+advisor_url: https://math.pku.edu.cn/jsdw/js_20180628175159671361/z_20180628175159671361/1081math70482.htm
+email: gqcui25@stu.pku.edu.cn
+room: Room 122, No. 19 Building, Peking University
+photo: https://gqcuimath.github.io/images/photo_picture.jpg
+cv: https://gqcuimath.github.io/files/cv_gqcui.pdf
+scholar: https://scholar.google.com.hk/citations?hl=zh-CN&oi=sra&user=jopldKEAAAAJ
+orcid: https://orcid.org/0009-0001-0892-1379
+github: https://github.com/gqcuimath
+updated: December 2, 2026
+interests:
+  - Geometric analysis
+  - Nonlinear partial differential equations
+  - Monge–Ampère type equations
+  - Affine differential geometry
+papers:
+  - number: 3
+    title: Global Hölder estimates for linearized Monge–Ampère equations in divergence form with applications to dual semigeostrophic
+      equations and periodic homogenization
+    authors:
+      - name: Guoqing Cui
+        self: true
+      - name: Chong Gu
+        url: https://sites.google.com/view/chonggu/
+      - name: Nam Q. Le
+        url: https://nqle.pages.iu.edu/
+      - name: Ling Wang
+        url: https://lwmath.github.io/
+      - name: Bin Zhou
+        url: https://bzhou1982.github.io/
+    year: 2026
+    arxiv: '2610.02071'
+    version: v2
+    pdf: https://arxiv.org/pdf/2610.02071
+    local_pdf: https://gqcuimath.github.io/files/LMA_div.pdf
+    bibtex: |
+      @misc{cui2026global,
+        author = {Cui, Guoqing and Gu, Chong and Le, Nam Q. and Wang, Ling and Zhou, Bin},
+        title = {Global H{\"o}lder estimates for linearized {Monge--Amp\`ere} equations in divergence form with applications to dual semigeostrophic equations and periodic homogenization},
+        year = {2026},
+        eprint = {2610.02071},
+        archivePrefix = {arXiv},
+        primaryClass = {math.AP}
+      }
+    status: Preprint
+  - number: 2
+    title: Gradient potential estimates for linearized Monge–Ampère equations
+    authors:
+      - name: Guoqing Cui
+        self: true
+    year: 2026
+    arxiv: '2606.28910'
+    version: v2
+    revision: Revised November 30, 2026
+    pdf: https://arxiv.org/pdf/2606.28910
+    local_pdf: https://gqcuimath.github.io/files/LMA_Gradient_potential.pdf
+    bibtex: |
+      @misc{cui2026gradient,
+        author = {Cui, Guoqing},
+        title = {Gradient potential estimates for linearized {Monge--Amp\`ere} equations},
+        year = {2026},
+        eprint = {2606.28910},
+        archivePrefix = {arXiv},
+        primaryClass = {math.AP}
+      }
+    status: Preprint
+  - number: 1
+    title: Local potential and Hölder estimates for the linearized Monge–Ampère equation
+    authors:
+      - name: Guoqing Cui
+        self: true
+      - name: Ling Wang
+        url: https://lwmath.github.io/
+      - name: Bin Zhou
+        url: https://bzhou1982.github.io/
+    year: 2025
+    arxiv: '2511.03426'
+    version: v1
+    pdf: https://arxiv.org/pdf/2511.03426
+    local_pdf: https://gqcuimath.github.io/files/2511.03426v1.pdf
+    bibtex: |
+      @misc{cui2025local,
+        author = {Cui, Guoqing and Wang, Ling and Zhou, Bin},
+        title = {Local potential and H{\"o}lder estimates for the linearized {Monge--Amp\`ere} equation},
+        year = {2025},
+        eprint = {2511.03426},
+        archivePrefix = {arXiv},
+        primaryClass = {math.AP}
+      }
+    status: Preprint
+education:
+  - date: Sep 2025 – present
+    institution: Peking University
+    detail: Ph.D. student in Pure Mathematics
+  - date: Sep 2024 – May 2025
+    institution: Academy of Mathematics and Systems Science (AMSS), University of Chinese Academy of Sciences
+    detail: Visiting student
+  - date: Sep 2021 – Jun 2025
+    institution: Shandong University
+    detail: B.S. in Mathematics
+teaching:
+  - date: Sep 2026 – Jan 2027
+    course: Mathematical Analysis III (Honors Class)
+    detail: Teaching assistant
+  - date: Mar 2026 – Jun 2026
+    course: Mathematical Analysis II (Honors Class)
+    detail: Teaching assistant
+  - date: Sep 2025 – Jan 2026
+    course: Partial Differential Equations
+    detail: Teaching assistant
+home_papers: 8
+home_notes: 4
+home_talks: 4
+notes: []
+talks: []

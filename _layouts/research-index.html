@@ -1,0 +1,85 @@
+{% assign d = site.data.academic %}
+{% assign papers = d.papers | sort: 'number' | reverse %}
+{% assign notes = d.notes | sort: 'date' | reverse %}
+{% assign talks = d.talks | sort: 'date' | reverse %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title><meta name="description" content="Guoqing Cui — academic homepage, publications, mathematical notes and talks.">
+<link rel="stylesheet" href="{{ '/assets/css/research-index.css' | relative_url }}">
+<script>try{const t=localStorage.getItem('gqcui-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="nav-wrap"><a class="brand" href="{{ '/' | relative_url }}">Guoqing Cui</a><nav aria-label="Main navigation"><a href="{{ '/' | relative_url }}"{% if page.mode == 'home' %} aria-current="page"{% endif %}>Home</a><a href="{{ '/research/papers/' | relative_url }}"{% if page.mode == 'papers' %} aria-current="page"{% endif %}>Publications</a><a href="{{ '/research/notes/' | relative_url }}"{% if page.mode == 'notes' %} aria-current="page"{% endif %}>Notes</a><a href="{{ '/research/talks/' | relative_url }}"{% if page.mode == 'talks' %} aria-current="page"{% endif %}>Talks</a><a href="{{ '/' | relative_url }}#teaching">Teaching</a><a href="{{ d.cv | escape }}">CV</a></nav><button type="button" class="theme" title="Toggle light/dark theme" aria-label="Toggle light/dark theme" hidden>◐</button></div></header>
+<main id="main" class="container" data-mode="{{ page.mode | escape }}">
+{% if page.mode == 'home' %}
+<div class="profile">
+  <div class="identity"><div class="portrait"><span aria-hidden="true">GC</span><img src="{{ d.photo | escape }}" alt="Portrait of Guoqing Cui" onerror="this.hidden=true"></div><div><h1>{{ d.name | escape }}</h1><p>{{ d.position | escape }}, {{ d.institution | escape }}</p><p><a href="{{ d.school_url | escape }}">{{ d.school | escape }}</a> · Advisor: <a href="{{ d.advisor_url | escape }}">{{ d.advisor | escape }}</a></p></div></div>
+  <div class="profile-col interests"><h2>Research interests</h2><ul class="interest-list">{% for item in d.interests %}<li>{{ item | escape }}</li>{% endfor %}</ul></div>
+  <div class="profile-col contacts"><h2>Contact &amp; links</h2><p><a href="mailto:{{ d.email | escape }}">{{ d.email | escape }}</a></p>{% if d.room %}<p>{{ d.room | escape }}</p>{% endif %}<p><a href="{{ d.cv | escape }}">CV</a> · <a href="{{ d.scholar | escape }}">Google Scholar</a> · <a href="{{ d.orcid | escape }}">ORCID</a> · <a href="{{ d.github | escape }}">GitHub</a></p></div>
+</div>
+<div class="research-grid">
+<section id="research" aria-labelledby="papers-title">
+  <div class="section-head"><h2 id="papers-title">Publications &amp; Preprints <span class="count">({{ papers.size }})</span></h2><a class="archive-link" href="{{ '/research/papers/' | relative_url }}">All papers →</a></div>
+  {% assign shown_papers = papers | slice: 0, d.home_papers %}
+{% elsif page.mode == 'papers' %}
+<div class="archive-intro"><h1>Publications &amp; Preprints <span class="count">({{ papers.size }})</span></h1><p>Complete list in reverse chronological order. <a href="{{ '/' | relative_url }}">← Home</a></p></div>
+<section aria-label="Publications archive">
+  <div class="filter" hidden><label for="query">Search</label><input id="query" type="search" placeholder="Title, author, journal, arXiv…"><label for="year">Year</label><select id="year"><option value="">All years</option></select><span id="result-count" role="status"></span></div>
+  {% assign shown_papers = papers %}
+{% endif %}
+{% if page.mode == 'home' or page.mode == 'papers' %}
+  {% assign groups = shown_papers | group_by: 'year' %}
+  <div class="paper-list">
+  {% for group in groups %}
+    <div class="year-group" data-year="{{ group.name | escape }}"><h3 class="year">{{ group.name | escape }}</h3><div class="year-papers">
+    {% for paper in group.items %}
+      <article class="paper" data-paper data-year="{{ paper.year }}"><span class="paper-no">[{{ paper.number }}]</span><div class="paper-info">
+        <h4>{% if paper.doi %}<a href="https://doi.org/{{ paper.doi | escape }}">{{ paper.title | escape }}</a>{% elsif paper.arxiv %}<a href="https://arxiv.org/abs/{{ paper.arxiv | escape }}">{{ paper.title | escape }}</a>{% elsif paper.pdf %}<a href="{{ paper.pdf | escape }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h4>
+        <div class="paper-meta"><span class="authors">{% for author in paper.authors %}{% if author.self %}<strong>{{ author.name | escape }}</strong>{% elsif author.url %}<a href="{{ author.url | escape }}">{{ author.name | escape }}</a>{% else %}{{ author.name | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</span><span class="sep">·</span><span class="venue">{% if paper.journal %}<i>{{ paper.journal | escape }}</i>{% if paper.citation %}, {{ paper.citation | escape }}{% endif %}{% else %}{{ paper.status | escape }}{% endif %}</span>{% if paper.revision %}<span class="sep">·</span><span>{{ paper.revision | escape }}</span>{% endif %}
+        <span class="paper-actions">{% if paper.arxiv %}<a class="action-arxiv" href="https://arxiv.org/abs/{{ paper.arxiv | escape }}" title="arXiv:{{ paper.arxiv | escape }}">arXiv:{{ paper.arxiv | escape }}</a>{% endif %}{% if paper.pdf %}<a class="action-pdf" href="{{ paper.pdf | escape }}">PDF</a>{% endif %}{% if paper.local_pdf %}<a class="action-pdf" href="{{ paper.local_pdf | escape }}">Local PDF</a>{% endif %}{% if paper.doi %}<a class="action-doi" href="https://doi.org/{{ paper.doi | escape }}">DOI</a>{% endif %}{% if paper.bibtex %}<button class="bib-toggle" aria-expanded="false" type="button" aria-controls="bib-{{ paper.number }}" hidden>BibTeX</button>{% endif %}</span></div>
+        {% if paper.bibtex %}<div class="bib-panel" id="bib-{{ paper.number }}" hidden><pre>{{ paper.bibtex | escape }}</pre><button class="copy-bib" type="button">Copy</button> <span class="copy-status" role="status"></span></div>{% endif %}
+      </div></article>
+    {% endfor %}</div></div>
+  {% endfor %}
+  </div>
+  {% if page.mode == 'papers' %}<p id="no-results" class="empty" hidden>No matching papers.</p>{% endif %}
+  {% if page.mode == 'home' and papers.size > d.home_papers %}<p class="more"><a href="{{ '/research/papers/' | relative_url }}">View all {{ papers.size }} publications →</a></p>{% endif %}
+</section>
+{% endif %}
+{% if page.mode == 'home' %}
+<aside class="resources" aria-label="Other research materials">
+  <section id="notes"><div class="section-head"><h2>Notes <span class="count">({{ notes.size }})</span></h2><a class="archive-link" href="{{ '/research/notes/' | relative_url }}">All notes →</a></div>
+  {% assign shown_notes = notes | slice: 0, d.home_notes %}
+  {% if shown_notes.size == 0 %}<p class="empty">No public notes yet.</p>{% endif %}
+  {% for item in shown_notes %}<div class="resource-item"><time>{{ item.date | escape }}</time> <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>{% if item.detail %}<span class="detail"> · {{ item.detail | escape }}</span>{% endif %}</div>{% endfor %}
+  </section>
+  <section id="talks"><div class="section-head"><h2>Talks <span class="count">({{ talks.size }})</span></h2><a class="archive-link" href="{{ '/research/talks/' | relative_url }}">All talks →</a></div>
+  {% assign shown_talks = talks | slice: 0, d.home_talks %}
+  {% if shown_talks.size == 0 %}<p class="empty">No public talks listed yet.</p>{% endif %}
+  {% for item in shown_talks %}<div class="resource-item"><time>{{ item.date | escape }}</time> {% if item.url %}<a href="{{ item.url | escape }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}{% if item.venue %}<span class="detail"> · {{ item.venue | escape }}</span>{% endif %}{% if item.slides %} · <a href="{{ item.slides | escape }}">Slides</a>{% endif %}</div>{% endfor %}
+  </section>
+</aside></div>
+<div class="history-grid">
+<section id="education"><div class="section-head"><h2>Education</h2></div><div class="history">{% for item in d.education %}<div class="history-row"><span class="dates">{{ item.date | escape }}</span><div><strong>{{ item.institution | escape }}</strong><span class="detail"> · {{ item.detail | escape }}</span></div></div>{% endfor %}</div></section>
+<section id="teaching"><div class="section-head"><h2>Teaching</h2><span class="detail">Peking University</span></div><div class="history">{% for item in d.teaching %}<div class="history-row"><span class="dates">{{ item.date | escape }}</span><div>{{ item.course | escape }}<span class="detail"> · {{ item.detail | escape }}</span></div></div>{% endfor %}</div></section>
+</div>
+{% elsif page.mode == 'notes' or page.mode == 'talks' %}
+<div class="archive-intro"><h1>{% if page.mode == 'notes' %}Notes <span class="count">({{ notes.size }})</span>{% else %}Talks <span class="count">({{ talks.size }})</span>{% endif %}</h1><p><a href="{{ '/' | relative_url }}">← Home</a></p></div>
+{% if page.mode == 'notes' %}
+<section class="resource-archive" aria-label="Notes archive">{% if notes.size == 0 %}<p class="empty">No public notes yet.</p>{% endif %}{% for item in notes %}<article class="archive-item"><time>{{ item.date | escape }}</time><div><h2><a href="{{ item.url | escape }}">{{ item.title | escape }}</a></h2>{% if item.detail %}<p class="detail">{{ item.detail | escape }}</p>{% endif %}{% if item.tex %}<a href="{{ item.tex | escape }}">TeX</a>{% endif %}</div></article>{% endfor %}</section>
+{% else %}
+<section class="resource-archive" aria-label="Talks archive">{% if talks.size == 0 %}<p class="empty">No public talks listed yet.</p>{% endif %}{% for item in talks %}<article class="archive-item"><time>{{ item.date | escape }}</time><div><h2>{% if item.url %}<a href="{{ item.url | escape }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</h2>{% if item.venue %}<p class="detail">{{ item.venue | escape }}</p>{% endif %}{% if item.detail %}<p class="detail">{{ item.detail | escape }}</p>{% endif %}{% if item.slides %}<a href="{{ item.slides | escape }}">Slides</a>{% endif %}{% if item.video %} · <a href="{{ item.video | escape }}">Video</a>{% endif %}</div></article>{% endfor %}</section>
+{% endif %}
+{% endif %}
+<footer><span>© {{ d.name | escape }}</span><span>Last updated {{ d.updated | escape }} · <a href="#main">Top ↑</a></span></footer>
+</main>
+<script>
+(()=>{const root=document.documentElement, theme=document.querySelector('.theme'), system=matchMedia('(prefers-color-scheme: dark)');const dark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;theme.hidden=false;const sync=()=>theme.setAttribute('aria-pressed',String(dark()));sync();theme.onclick=()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('gqcui-theme',root.dataset.theme)}catch(e){}sync()};if(system.addEventListener)system.addEventListener('change',sync);
+document.querySelectorAll('.bib-toggle').forEach(b=>{b.hidden=false;b.onclick=()=>{const p=document.getElementById(b.getAttribute('aria-controls'));p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))}});document.querySelectorAll('.copy-bib').forEach(b=>b.onclick=async()=>{const p=b.closest('.bib-panel'),pre=p.querySelector('pre'),s=p.querySelector('.copy-status');try{await navigator.clipboard.writeText(pre.textContent.trim());s.textContent='Copied.'}catch(e){const r=document.createRange();r.selectNodeContents(pre);getSelection().removeAllRanges();getSelection().addRange(r);s.textContent='Selected. Press Ctrl+C or Cmd+C.'}});
+const q=document.querySelector('#query'), y=document.querySelector('#year');if(q&&y){const scope=q.closest('section'),rows=[...scope.querySelectorAll('[data-paper]')],groups=[...scope.querySelectorAll('.year-group')],n=document.getElementById('result-count');[...new Set(rows.map(r=>r.dataset.year))].sort((a,b)=>Number(b)-Number(a)).forEach(v=>y.add(new Option(v,v)));const norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—−]/g,'-');const apply=()=>{const terms=norm(q.value.trim()).split(/\s+/).filter(Boolean);let count=0;rows.forEach(r=>{const text=norm(r.querySelector('.paper-info').textContent+' '+r.dataset.year);r.hidden=(!!y.value&&r.dataset.year!==y.value)||!terms.every(t=>text.includes(t));if(!r.hidden)count++});groups.forEach(g=>g.hidden=!g.querySelector('[data-paper]:not([hidden])'));n.textContent=count+' of '+rows.length;document.getElementById('no-results').hidden=count!==0};q.addEventListener('input',apply);y.addEventListener('change',apply);document.querySelector('.filter').hidden=false;apply()}
+})();
+</script>
+</body></html>
