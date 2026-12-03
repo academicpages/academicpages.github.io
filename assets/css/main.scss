@@ -1,43 +1,317 @@
 ---
 ---
 
-/*
- * This file controls what is imported from /_sass
- *
- * Note that the files are processed in the order they are imported, so they are partly
-   sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
- */
-
+/* Icon fonts used by the footer links (Font Awesome + Academicons) */
 @import
-    "vendor/breakpoint/breakpoint",
+  "vendor/font-awesome/fontawesome",
+  "vendor/font-awesome/solid",
+  "vendor/font-awesome/brands";
 
-    "themes",
-    "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
-    "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",
+/* ==========================================================================
+   Fonts
+   ET Book (body text) from Tufte CSS, MIT licensed.
+   Cabin (names, navigation, page titles), SIL OFL 1.1.
+   ========================================================================== */
 
-    "include/mixins",
-    "vendor/susy/susy",
+@font-face { font-family: "et-book"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("{{ site.baseurl }}/assets/fonts/et-book/et-book-roman-line-figures.woff") format("woff"); }
+@font-face { font-family: "et-book"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("{{ site.baseurl }}/assets/fonts/et-book/et-book-bold-line-figures.woff") format("woff"); }
+@font-face { font-family: "et-book"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("{{ site.baseurl }}/assets/fonts/et-book/et-book-display-italic-old-style-figures.woff") format("woff"); }
 
-    "layout/reset",
-    "layout/base",
+@font-face { font-family: "Cabin"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("{{ site.baseurl }}/assets/fonts/cabin/cabin-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cabin"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("{{ site.baseurl }}/assets/fonts/cabin/cabin-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Cabin"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("{{ site.baseurl }}/assets/fonts/cabin/cabin-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cabin"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("{{ site.baseurl }}/assets/fonts/cabin/cabin-latin-700-normal.woff2") format("woff2"); }
 
-    "include/utilities",
-    "layout/tables",
-    "layout/buttons",
-    "layout/notices",
-    "layout/masthead",
-    "layout/navigation",
-    "layout/footer",
-    "syntax",
+/* ==========================================================================
+   Design tokens. Change colors and fonts here.
+   ========================================================================== */
 
-    "layout/forms",
+:root {
+  --bg:        #fffff8;
+  --ink:       #222222;
+  --muted:     #6b6b63;
+  --rule:      #ddd9c8;
+  --link:      #1f3a5f;   /* navy */
+  --accent:    #a63d2f;   /* brick */
+  --code-bg:   #f6f5e6;
 
-    "layout/page",
-    "layout/archive",
-    "layout/sidebar",
-    "layout/json_cv",
+  --font-serif: "et-book", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans:  "Gill Sans", "Gill Sans MT", "Cabin", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    "vendor/font-awesome/fontawesome",
-    "vendor/font-awesome/solid",
-    "vendor/font-awesome/brands"
-;
+  /* Section headings (h2, h3). Set to var(--font-sans) to use Cabin there too. */
+  --font-section: var(--font-serif);
+
+  --text-width: 38rem;
+  --page-width: 58rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 2.5rem 1.25rem 3rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: #e6d5cf; }
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba(31, 58, 95, 0.35);
+}
+a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+strong { font-weight: 700; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5rem 0; }
+img { max-width: 100%; height: auto; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+}
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  background: var(--bg); border: 1px solid var(--link); padding: 0.4rem 0.7rem;
+  font-family: var(--font-sans);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ==========================================================================
+   Page frame
+   ========================================================================== */
+
+.site { max-width: var(--page-width); margin: 0 auto; }
+
+.site-header { max-width: var(--text-width); margin-bottom: 2.25rem; }
+
+.site-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+.site-title a { color: var(--ink); text-decoration: none; }
+.site-title a:hover { color: var(--accent); }
+
+.site-nav { font-family: var(--font-sans); font-size: 1rem; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; }
+.site-nav a { text-decoration: none; color: var(--link); padding-bottom: 0.1rem; }
+.site-nav a:hover { color: var(--accent); }
+.site-nav .selected a { color: var(--ink); border-bottom: 2px solid var(--accent); }
+
+.site-footer {
+  max-width: var(--text-width);
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.site-footer ul { list-style: none; margin: 0 0 0.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.site-footer a { color: var(--link); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
+.site-footer i { margin-right: 0.3rem; }
+.site-footer p { margin: 0.2rem 0; }
+
+/* ==========================================================================
+   Content
+   ========================================================================== */
+
+.page__title, .archive > h1 {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.page__content > *,
+.archive > * { max-width: var(--text-width); }
+
+h2, h3, h4 {
+  font-family: var(--font-section);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+}
+h2 { font-size: 1.55rem; margin: 2.2rem 0 0.7rem; }
+h3 { font-size: 1.25rem; margin: 1.6rem 0 0.5rem; }
+h4 { font-size: 1.1rem; margin: 1.3rem 0 0.4rem; }
+
+p, ul, ol, dl, blockquote, pre, table, figure { margin: 0 0 1.1rem; }
+ul, ol { padding-left: 1.3rem; }
+li { margin-bottom: 0.3rem; }
+
+blockquote {
+  margin-left: 0;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--rule);
+  color: #444;
+  font-style: italic;
+}
+
+/* Home page headshot: floats beside the first paragraphs */
+.profile__photo {
+  float: right;
+  width: 9.5rem;
+  margin: 0.2rem 0 0.8rem 1.5rem;
+  border-radius: 2px;
+}
+.page__content:has(.profile__photo) { max-width: var(--text-width); }
+.page__content::after { content: ""; display: block; clear: both; }
+
+/* Publication and archive items */
+.list__item, .grid__item { margin-bottom: 1.4rem; }
+.archive__item-title {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.archive__item-title a { color: var(--ink); text-decoration: none; }
+.archive__item-title a:hover { color: var(--accent); }
+.archive__item p { margin: 0 0 0.4rem; }
+.archive__item .page__date, .archive__item .page__meta { font-family: var(--font-sans); font-size: 0.85rem; color: var(--muted); }
+.archive__item-excerpt { color: #333; }
+.archive hr { margin: 0.3rem 0 1.2rem; }
+
+.page__meta, .page__date { font-family: var(--font-sans); font-size: 0.85rem; color: var(--muted); }
+.citation, .downloads { font-size: 0.95rem; color: #333; }
+.page__taxonomy { font-family: var(--font-sans); font-size: 0.85rem; }
+
+/* ==========================================================================
+   Code, tables, figures
+   ========================================================================== */
+
+code, pre, kbd, samp { font-family: var(--font-mono); font-size: 0.85em; }
+code { background: var(--code-bg); padding: 0.05em 0.3em; border-radius: 2px; }
+pre, div.highlighter-rouge, figure.highlight {
+  background: var(--code-bg);
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  line-height: 1.45;
+  max-width: 100%;
+}
+pre code, .highlight pre, .highlight code { background: none; padding: 0; margin: 0; }
+div.highlighter-rouge, figure.highlight { margin: 0 0 1.1rem; }
+
+/* Rouge syntax colors, drawn from the site palette */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs { color: #7a7a70; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kt { color: #1f3a5f; font-weight: 600; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb { color: #a63d2f; }
+.highlight .mi, .highlight .mf, .highlight .m { color: #8a6d3b; }
+.highlight .nf, .highlight .nb { color: #1f3a5f; }
+.highlight .o, .highlight .ow { color: #555; }
+
+table { border-collapse: collapse; font-size: 0.95rem; max-width: 100%; }
+th, td { padding: 0.35rem 0.8rem 0.35rem 0; text-align: left; vertical-align: top; }
+thead th { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 400; }
+tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+
+figure { margin-left: 0; margin-right: 0; }
+figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+
+/* Wide figures (for ggplot output) break out of the text column */
+.page__content > figure.fullwidth,
+.page__content > .fullwidth { max-width: 100%; width: 100%; }
+.page__content > figure.fullwidth img { width: 100%; }
+
+/* ==========================================================================
+   Sidenotes and margin notes (from Tufte CSS)
+   Markup:  <label for="sn-1" class="margin-toggle sidenote-number"></label>
+            <input type="checkbox" id="sn-1" class="margin-toggle"/>
+            <span class="sidenote">Note text.</span>
+   ========================================================================== */
+
+.sidenote, .marginnote {
+  float: right;
+  clear: right;
+  width: 14rem;
+  margin-right: -16rem;
+  margin-top: 0.3rem;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  vertical-align: baseline;
+  position: relative;
+}
+.sidenote-number { counter-increment: sidenote-counter; }
+.sidenote-number::after, .sidenote::before {
+  font-family: var(--font-serif);
+  position: relative;
+  vertical-align: baseline;
+}
+.sidenote-number::after { content: counter(sidenote-counter); font-size: 0.75rem; top: -0.5rem; left: 0.1rem; }
+.sidenote::before { content: counter(sidenote-counter) " "; font-size: 0.75rem; top: -0.4rem; }
+.page__content { counter-reset: sidenote-counter; }
+input.margin-toggle { display: none; }
+label.margin-toggle:not(.sidenote-number) { display: none; }
+
+@media (max-width: 1100px) {
+  label.margin-toggle:not(.sidenote-number) { display: inline; }
+  .sidenote, .marginnote { display: none; }
+  .margin-toggle:checked + .sidenote,
+  .margin-toggle:checked + .marginnote {
+    display: block; float: left; clear: both; position: relative;
+    width: 95%; margin: 1rem 2.5%; vertical-align: baseline;
+  }
+  .sidenote-number { cursor: pointer; color: var(--link); }
+}
+
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  body { padding: 1.5rem 1rem 2rem; }
+  .site-title { font-size: 1.7rem; }
+  .profile__photo { float: none; display: block; margin: 0 0 1rem; width: 8rem; }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .site-nav, .site-footer ul { display: none; }
+}
+
+/* Previous / next links on posts */
+.pagination { display: flex; justify-content: space-between; max-width: var(--text-width); margin: 2rem 0; font-family: var(--font-sans); font-size: 0.95rem; }
+.pagination .disabled { visibility: hidden; }
+
+/* Writing index */
+.post-list { list-style: none; padding: 0; }
+.post-list li { margin-bottom: 1.4rem; }
+.post-list a { font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--ink); }
+.post-list a:hover { color: var(--accent); }
+.post-list .page__date { display: block; }
+.post-list p { margin: 0.3rem 0 0; }
