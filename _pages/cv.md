@@ -11,8 +11,9 @@ redirect_from:
 
 Education
 ======
-* MRes in Urban Spatial Science (Distinction), University College London, 2025-2026
-  - Dissertation: Operationalising England's Inclusive Cycling Design Standards at Network Scale, in partnership with Transport for West Midlands (TfWM); supervised by Prof. Duncan Smith
+* MRes in Urban Spatial Science (Distinction), Centre for Advanced Spatial Analysis (CASA), University College London, 2025-2026
+  - Distinction (overall mark 78.1/100), top 5% of the 2025–26 CASA master's cohort
+  - Dissertation (graded 80/100): Operationalising England's Inclusive Cycling Design Standards at Network Scale, in partnership with Transport for West Midlands (TfWM); supervised by Prof. Duncan Smith
 * BArch in Architecture, China University of Mining and Technology (Beijing), 2020-2025
   - Five consecutive years of school scholarships 2020-2025
   - National College Student Historical Building Research Competition 2024, Second Award
