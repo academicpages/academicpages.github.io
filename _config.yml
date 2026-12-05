@@ -1,354 +1,540 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your entire site, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve -l -H localhost`. If you change this file, please restart the 
-# server process.
-
-# Basic Site Settings
-locale                   : "en-US"
-site_theme               : "default" # Currently available options are "default", "air"
-title                    : "Momina's Homepage"
-title_separator          : "-"
-name                     : &name "Momina L. Ali"
-description              : &description "Momina's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
-url                      : https://mominalali.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
-                                                           # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
-baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "mominalali/mominalali.github.io"
-
-# Site Author - The following control what appear as part of the author content on the side bar.
-#               If a field is blank the icon and link will not appear, otherwise it will be shown.
-#               Additional customization can be done by editing /_includes/author-profile.html
-author:
-  # Biographic information
-  avatar           : "profilePic.png"
-  name             : "Momina Liaqat Ali"
-  pronouns         : # example: "she/her"  
-  bio              : "Medical Imaging | Deep Learning | Computer Vision"
-  location         : "Tennessee, USA"
-  employer         : "Middle Tennessee State University"
-  uri              : # URL
-  # email            : "none@example.org" 
-
-  # Academic websites
-  arxiv            : # URL - Update with the correct link to your profile
-  googlescholar    : "https://scholar.google.com/citations?user=FXrC-T4AAAAJ&hl=en"
-  impactstory      : # URL
-  orcid            : "https://orcid.org/my-orcid?orcid=0000-0003-0180-6965"
-  semantic         : # URL
-  pubmed           : # URL
-  researchgate     : "https://www.researchgate.net/profile/Momina-Liaqat-Ali-2?ev=hdr_xprf"
-  scopus           : # URL
-
-  # Repositories and software development
-  bitbucket        : # Username - Update with your username on the site
-  codepen          : # Username
-  dribbble         : # Username
-  github           : "MominaLAli"
-  kaggle           : # Username  
-  stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
-
-  # Social media
-  bluesky          : # Username # Replace this with you Bluesky username
-  facebook         : # Username
-  flickr           : # Username
-  foursquare       : # Username
-  goodreads        : # Username
-  google_plus      : # Username
-  keybase          : # Username
-  instagram        : # Username
-  lastfm           : # Username
-  linkedin         : "mominaliaqatali"
-  mastodon         : # URL
-  medium           : "https://medium.com/@ma2mp"
-  pinterest        : # Username
-  soundcloud       : # Username
-  steam            : # Username
-  telegram         : # URL
-  tumblr           : # Username
-  twitter          : # Username for X / Twitter
-  vine             : # Username
-  weibo            : # Username
-  wikipedia        : # Username
-  xing             : # Username
-  youtube          : # Username
-  zhihu            : # Username
-
-# Publication Category - The following the list of publication categories and their headings
-publication_category:
-  books:
-    title: 'Books'
-  manuscripts:
-    title: 'Journal Articles'    
-  conferences:
-    title: 'Conference Papers'
-
-# Site Settings
-teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
-breadcrumbs              : false # true, false (default)
-words_per_minute         : 160
-future                   : true
-read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
-talkmap_link             : false      #change to true to add link to talkmap on talks page
-comments:
-  provider               : # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
-  disqus:
-    shortname            :
-  discourse:
-    server               : # https://meta.discourse.org/t/embedding-discourse-comments-via-javascript/31963 , e.g.: meta.discourse.org
-  facebook:
-    appid                :
-    num_posts            : # 5 (default)
-    colorscheme          : # "light" (default), "dark"
-staticman:
-  allowedFields          : ['name', 'email', 'url', 'message']
-  branch                 : "gh-pages" # "master", "gh-pages"
-  commitMessage          : "New comment."
-  filename               : comment-{@timestamp}
-  format                 : "yml"
-  moderation             : true
-  path                   : "_data/comments/{options.slug}"
-  requiredFields         : ['name', 'email', 'message']
-  transforms:
-    email                : "md5"
-  generatedFields:
-    date:
-      type               : "date"
-      options:
-        format           : "iso8601" # "iso8601" (default), "timestamp-seconds", "timestamp-milliseconds"
-atom_feed:
-  hide                   : false     # change to true to hide the RSS feed in the footer
-  path                   : # blank (default) uses feed.xml
-
-
-# SEO Related
-google_site_verification :
-bing_site_verification   :
-alexa_site_verification  :
-yandex_site_verification :
-
-
-# Social Sharing
-twitter:
-  username               : &twitter
-facebook:
-  username               :
-  app_id                 :
-  publisher              :
-og_image                 :  # Open Graph/Twitter default site image
-# For specifying social profiles
-# - https://developers.google.com/structured-data/customize/social-profiles
-social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
-
-
-# Analytics
+---
+title: blank
+first_name: Momina
+middle_name: Liaqat
+last_name: Ali
+contact_note: You can reach me by email.
+description: Academic website of Momina Liaqat Ali, Ph.D. student at the University
+  of Tennessee, Knoxville.
+footer_text: Powered by <a href="https://jekyllrb.com/">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
+keywords: jekyll, jekyll-theme, academic-website, portfolio-website
+lang: en
+icon: momina-favicon.png
+apple_touch_icon: 
+url: https://mominalali.github.io
+baseurl: ''
+last_updated: false
+impressum_path: 
+back_to_top: true
+repo_theme_light: default
+repo_theme_dark: dark
+protect_email: false
+repo_trophies:
+  enabled: false
+  theme_light: flat
+  theme_dark: gitdimmed
+external_services:
+  github_readme_stats_url: https://github-stats-extended.vercel.app
+  github_profile_trophy_url: https://github-profile-trophy.vercel.app
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false
+  features:
+    cv:
+      enabled: true
+    distill:
+      enabled: true
+  compat:
+    bootstrap:
+      enabled: false
+      support_window: v1.0-v1.2
+      deprecates_in: v1.3
+      removed_in: v2.0
+  upgrade:
+    channel: stable
+    auto_apply_safe_fixes: false
+navbar_fixed: true
+footer_fixed: true
+search_enabled: true
+socials_in_search: true
+posts_in_search: true
+bib_search: true
+max_width: 930px
+serve_og_meta: false
+serve_schema_org: false
+og_image: 
 analytics:
-  provider               :  "false" # false (default), "google", "google-universal", "google-analytics-4", "custom"
-  google:
-    tracking_id          :
-
-
-# Reading Files
-include:
-  - .htaccess
-  - _pages
-  - files
-exclude:
-  - "*.sublime-project"
-  - "*.sublime-workspace"
-  - .asset-cache
-  - .bundle
-  - .github
-  - .jekyll-assets-cache
-  - .sass-cache
-  - assets/js/_main.js
-  - assets/js/plugins
-  - assets/js/vendor
-  - CHANGELOG
-  - Capfile
-  - config
-  - Dockerfile
-  - Gemfile
-  - Gruntfile.js
-  - gulpfile.js
-  - LICENSE
-  - local
-  - log
-  - node_modules
-  - package.json*
-  - Rakefile
-  - README
-  - tmp
-  - vendor
-keep_files:
-  - .git
-  - .svn
-encoding: "utf-8"
-markdown_ext: "markdown,mkdown,mkdn,mkd,md"
-
-
-# Conversion
+  google: 
+  cronitor: 
+  pirsch: 
+  openpanel: 
+  cloudflare: 
+enable_simple_analytics: false
+google_site_verification: 
+bing_site_verification: 
+blog_name: Momina’s blog
+blog_description: Articles and writing
+permalink: "/blog/:year/:title/"
+lsi: false
+pagination:
+  enabled: true
+related_blog_posts:
+  enabled: true
+  max_related: 5
+giscus:
+  repo: 
+  repo_id: 
+  category: Comments
+  category_id: 
+  mapping: title
+  strict: 1
+  reactions_enabled: 1
+  input_position: bottom
+  dark_theme: dark
+  light_theme: light
+  emit_metadata: 0
+  lang: en
+disqus_shortname: al-folio
+external_sources: []
+newsletter:
+  enabled: false
+  endpoint: 
+collections:
+  books:
+    output: true
+  news:
+    defaults:
+      layout: post
+    output: true
+  projects:
+    output: true
+  teachings:
+    output: true
 markdown: kramdown
 highlighter: rouge
-lsi: false
-excerpt_separator: "\n\n"
-incremental: false
-
-
-# Markdown Processing
 kramdown:
   input: GFM
-  hard_wrap: false
-  auto_ids: true
-  footnote_nr: 1
-  entity_output: as_char
-  toc_levels: 1..6
-  smart_quotes: lsquo,rsquo,ldquo,rdquo
-  enable_coderay: false
-
-
-# These settings control the types of collections used by the template
-collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
-  publications:
-    output: true
-    permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
-    output: true
-    permalink: /:collection/:path/
-
-
-# These settings control how pages and collections are included in the site
-defaults:
-  # _posts
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: true
-      share: true
-      related: true
-  # _pages
-  - scope:
-      path: ""
-      type: pages
-    values:
-      layout: single
-      author_profile: true
-  # _teaching
-  - scope:
-      path: ""
-      type: teaching
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _publications
-  - scope:
-      path: ""
-      type: publications
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
-  # _portfolio
-  - scope:
-      path: ""
-      type: portfolio
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comment: true
-  # _talks
-  - scope:
-      path: ""
-      type: talks
-    values:
-      layout: talk
-      author_profile: true
-      share: true
-
-
-# Sass/SCSS
-sass:
-  sass_dir: _sass
-  style: compressed # http://sass-lang.com/documentation/file.SASS_REFERENCE.html#output_style
-
-
-# Outputting
-permalink: /:categories/:title/
-# paginate: 5 # amount of posts to show
-# paginate_path: /page:num/
-timezone: Etc/UTC # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
-
-
-# Plugins
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: false
+      start_line: 1
+include:
+- _pages
+exclude:
+- AGENTS.md
+- al-folio-upgrade-report.md
+- bin/
+- CLAUDE.md
+- Dockerfile
+- docker-compose.yml
+- docker-compose-slim.yml
+- docs/
+- Gemfile
+- Gemfile.lock
+- LICENSE
+- lighthouse_results/
+- package.json
+- package-lock.json
+- _pages/about_einstein.md
+- purgecss.config.js
+- README.md
+- readme_preview/
+- gems/
+- migrations/
+- vendor
+keep_files:
+- CNAME
+- ".nojekyll"
+theme: al_folio_core
 plugins:
-  - jekyll-feed
-  - jekyll-gist
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-redirect-from
-  - jemoji
-
-# Mimic GitHub Pages with --safe
-whitelist:
-  - jekyll-feed
-  - jekyll-gist
-  - jekyll-paginate
-  - jekyll-sitemap
-  - jekyll-redirect-from
-  - jemoji
-
-
-# Archives
-#  Type
-#  - GitHub Pages compatible archive pages built with Liquid ~> type: liquid (default)
-#  - Jekyll Archives plugin archive pages ~> type: jekyll-archives
-#  Path (examples)
-#  - Archive page should exist at path when using Liquid method or you can
-#    expect broken links (especially with breadcrumbs enabled)
-#  - <base_path>/tags/my-awesome-tag/index.html ~> path: /tags/
-#  - <base_path/categories/my-awesome-category/index.html ~> path: /categories/
-#  - <base_path/my-awesome-category/index.html ~> path: /
-category_archive:
-  type: liquid
-  path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
-# https://github.com/jekyll/jekyll-archives
-# jekyll-archives:
-#   enabled:
-#     - categories
-#     - tags
-#   layouts:
-#     category: archive-taxonomy
-#     tag: archive-taxonomy
-#   permalinks:
-#     category: /categories/:name/
-#     tag: /tags/:name/
-
-
-# HTML Compression
-# - http://jch.penibelst.de/
-compress_html:
-  clippings: all
-  ignore:
-    envs: development
+- jekyll-3rd-party-libraries
+- jekyll-archives-v2
+- jekyll-cache-bust
+- jekyll-email-protect
+- jekyll-feed
+- jekyll-get-json
+- jekyll-imagemagick
+- jekyll-jupyter-notebook
+- jekyll-link-attributes
+- jekyll-minifier
+- jekyll-paginate-v2
+- jekyll-regex-replace
+- jekyll/scholar
+- jekyll-sitemap
+- jekyll-socials
+- jekyll-tabs
+- jekyll-terser
+- jekyll-toc
+- jekyll-twitter-plugin
+- jemoji
+- al_folio_core
+- al_icons
+- al_folio_cv
+- al_folio_distill
+- al_folio_upgrade
+- al_folio_bootstrap_compat
+- al_cookie
+- al_analytics
+- al_citations
+- al_ext_posts
+- al_img_tools
+- al_search
+- al_charts
+- al_math
+- al_comments
+- al_newsletter
+- al_email_protect
+- al_marimo
+- al_rtl
+defaults:
+- scope:
+    path: assets
+  values:
+    sitemap: false
+sass:
+  style: compressed
+jekyll-minifier:
+  compress_javascript: false
+  compress_css: false
+  exclude:
+  - robots.txt
+terser:
+  compress:
+    drop_console: true
+jekyll-archives:
+  posts:
+    enabled:
+    - year
+    - tags
+    - categories
+    permalinks:
+      year: "/blog/:year/"
+      tags: "/blog/:type/:name/"
+      categories: "/blog/:type/:name/"
+  books:
+    enabled:
+    - year
+    - tags
+    - categories
+display_tags:
+- formatting
+- images
+- links
+- math
+- code
+- blockquotes
+display_categories:
+- external-services
+scholar:
+  last_name:
+  - Ali
+  first_name:
+  - Momina Liaqat
+  - M. L.
+  - Momina
+  style: apa
+  locale: en
+  source: "/_bibliography/"
+  bibliography: papers.bib
+  bibliography_template: bib
+  bibtex_filters:
+  - latex
+  - smallcaps
+  - superscript
+  replace_strings: true
+  join_strings: true
+  details_dir: bibliography
+  details_link: Details
+  query: "@*"
+  group_by: year
+  group_order: descending
+  sort_by: year
+  order: descending
+enable_publication_badges:
+  altmetric: true
+  dimensions: true
+  google_scholar: true
+  inspirehep: true
+filtered_bibtex_keywords:
+- abbr
+- abstract
+- additional_info
+- altmetric
+- annotation
+- arxiv
+- award
+- award_name
+- bibtex_show
+- blog
+- code
+- dimensions
+- eprint
+- google_scholar_id
+- hal
+- html
+- inspirehep_id
+- pdf
+- pmid
+- poster
+- preview
+- selected
+- slides
+- supp
+- video
+- website
+max_author_limit: 3
+more_authors_animation_delay: 10
+enable_publication_thumbnails: true
+external_links:
+  enabled: true
+  rel: external nofollow noopener
+  target: _blank
+  exclude: 
+imagemagick:
+  enabled: true
+  widths:
+  - 480
+  - 800
+  - 1400
+  input_directories:
+  - assets/img/
+  input_formats:
+  - ".jpg"
+  - ".jpeg"
+  - ".png"
+  - ".tiff"
+  - ".gif"
+  output_formats:
+    webp: "-auto-orient -quality 85"
+lazy_loading_images: true
+enable_google_verification: false
+enable_bing_verification: false
+enable_cookie_consent: false
+enable_masonry: false
+enable_math: true
+enable_tooltips: false
+enable_darkmode: true
+enable_navbar_social: false
+enable_project_categories: false
+enable_medium_zoom: true
+enable_progressbar: true
+enable_video_embedding: false
+third_party_libraries:
+  download: false
+  bootstrap-table:
+    integrity:
+      css: sha256-uRX+PiRTR4ysKFRCykT8HLuRCub26LgXJZym3Yeom1c=
+      js: sha256-4rppopQE9POKfukn2kEvhJ9Um25Cf6+IDVkARD0xh78=
+    url:
+      css: https://cdn.jsdelivr.net/npm/bootstrap-table@{{version}}/dist/bootstrap-table.min.css
+      js: https://cdn.jsdelivr.net/npm/bootstrap-table@{{version}}/dist/bootstrap-table.min.js
+    version: 1.22.4
+  fontawesome:
+    integrity:
+      css: sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=
+    url:
+      css: https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@{{version}}/css/all.min.css
+    version: 7.2.0
+  academicons:
+    integrity:
+      css: sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=
+    url:
+      css: https://cdn.jsdelivr.net/npm/academicons@{{version}}/css/academicons.min.css
+    version: 1.9.5
+  chartjs:
+    integrity:
+      js: sha256-0q+JdOlScWOHcunpUk21uab1jW7C1deBQARHtKMcaB4=
+    url:
+      js: https://cdn.jsdelivr.net/npm/chart.js@{{version}}/dist/chart.umd.min.js
+    version: 4.4.1
+  d3:
+    integrity:
+      js: sha256-1rA678n2xEx7x4cTZ5x4wpUCj6kUMZEZ5cxLSVSFWxw=
+    url:
+      js: https://cdn.jsdelivr.net/npm/d3@{{version}}/dist/d3.min.js
+    version: 7.8.5
+  diff2html:
+    integrity:
+      css: sha256-IMBK4VNZp0ivwefSn51bswdsrhk0HoMTLc2GqFHFBXg=
+      js: sha256-eU2TVHX633T1o/bTQp6iIJByYJEtZThhF9bKz/DcbbY=
+    url:
+      css: https://cdn.jsdelivr.net/npm/diff2html@{{version}}/bundles/css/diff2html.min.css
+      js: https://cdn.jsdelivr.net/npm/diff2html@{{version}}/bundles/js/diff2html-ui.min.js
+    version: 3.4.47
+  echarts:
+    integrity:
+      js:
+        library: sha256-QvgynZibb2U53SsVu98NggJXYqwRL7tg3FeyfXvPOUY=
+        dark_theme: sha256-sm6Ui9w41++ZCWmIWDLC18a6ki72FQpWDiYTDxEPXwU=
+    url:
+      js:
+        library: https://cdn.jsdelivr.net/npm/echarts@{{version}}/dist/echarts.min.js
+        dark_theme: https://cdn.jsdelivr.net/npm/echarts@{{version}}/theme/dark-fresh-cut.js
+    version: 5.5.0
+  google_fonts:
+    url:
+      fonts: https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&display=swap
+  highlightjs:
+    integrity:
+      css:
+        light: sha256-Oppd74ucMR5a5Dq96FxjEzGF7tTw2fZ/6ksAqDCM8GY=
+        dark: sha256-nyCNAiECsdDHrr/s2OQsp5l9XeY2ZJ0rMepjCT2AkBk=
+    url:
+      css:
+        light: https://cdn.jsdelivr.net/npm/highlight.js@{{version}}/styles/github.min.css
+        dark: https://cdn.jsdelivr.net/npm/highlight.js@{{version}}/styles/github-dark.min.css
+    version: 11.9.0
+  imagesloaded:
+    integrity:
+      js: sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=
+    url:
+      js: https://cdn.jsdelivr.net/npm/imagesloaded@{{version}}/imagesloaded.pkgd.min.js
+    version: 5.0.0
+  jquery:
+    integrity:
+      js: sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=
+    url:
+      js: https://cdn.jsdelivr.net/npm/jquery@{{version}}/dist/jquery.min.js
+    version: 3.6.0
+  leaflet:
+    integrity:
+      css: sha256-q9ba7o845pMPFU+zcAll8rv+gC+fSovKsOoNQ6cynuQ=
+      js: sha256-MgH13bFTTNqsnuEoqNPBLDaqxjGH+lCpqrukmXc8Ppg=
+      js_map: sha256-YAoQ3FzREN4GmVENMir8vgHHypC0xfSK3CAxTHCqx1M=
+    local:
+      images: images/
+    url:
+      css: https://cdn.jsdelivr.net/npm/leaflet@{{version}}/dist/leaflet.min.css
+      images: https://cdn.jsdelivr.net/npm/leaflet@{{version}}/dist/images/
+      js: https://cdn.jsdelivr.net/npm/leaflet@{{version}}/dist/leaflet.min.js
+      js_map: https://cdn.jsdelivr.net/npm/leaflet@{{version}}/dist/leaflet.js.map
+    version: 1.9.4
+  masonry:
+    integrity:
+      js: sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=
+    url:
+      js: https://cdn.jsdelivr.net/npm/masonry-layout@{{version}}/dist/masonry.pkgd.min.js
+    version: 4.2.2
+  mdb:
+    integrity:
+      css: sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=
+      css_map: sha256-iYYMNfsJdVZjvsebJulg09miBXM4/GMTJgv1u5EZFFM=
+      js: sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=
+      js_map: sha256-UPgyn4YNsT0khkBK5553QwhnlbTlU0aa+igyc6qP1bE=
+    url:
+      css: https://cdn.jsdelivr.net/npm/mdbootstrap@{{version}}/css/mdb.min.css
+      css_map: https://cdn.jsdelivr.net/npm/mdbootstrap@{{version}}/css/mdb.min.css.map
+      js: https://cdn.jsdelivr.net/npm/mdbootstrap@{{version}}/js/mdb.min.js
+      js_map: https://cdn.jsdelivr.net/npm/mdbootstrap@{{version}}/js/mdb.min.js.map
+    version: 4.20.0
+  mermaid:
+    integrity:
+      js: sha256-TtLOdUA8mstPoO6sGvHIGx2ceXrrX4KgIItO06XOn8A=
+    url:
+      js: https://cdn.jsdelivr.net/npm/mermaid@{{version}}/dist/mermaid.min.js
+    version: 10.7.0
+  mathjax:
+    integrity:
+      js: sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=
+    local:
+      fonts: output/chtml/fonts/woff-v2/
+    url:
+      fonts: https://cdn.jsdelivr.net/npm/mathjax@{{version}}/es5/output/chtml/fonts/woff-v2/
+      js: https://cdn.jsdelivr.net/npm/mathjax@{{version}}/es5/tex-mml-chtml.js
+    version: 3.2.2
+  tikzjax:
+    integrity:
+      css: sha256-p+CQrhSq3dnLHELDcVBFDf4whOor3w8gzLuc/pwRLyQ=
+      js: sha256-7SCmUR11IG4MkSoeLUq0pombv7oeV7yZuu7Z82e4Uy4=
+    url:
+      css: https://cdn.jsdelivr.net/npm/@planktimerr/tikzjax@{{version}}/dist/fonts.css
+      js: https://cdn.jsdelivr.net/npm/@planktimerr/tikzjax@{{version}}/dist/tikzjax.js
+    version: 1.0.8
+  tocbot:
+    integrity:
+      css: sha256-zTN0r+0OKaIv2xqeNNIYxNk0pWJ6+IqPGc1iDgVzWF0=
+      js: sha256-lo/r+jQ81wWrxdIiiiEEd538z4+dTJTt+leOuAS7GCw=
+    url:
+      css: https://cdn.jsdelivr.net/npm/tocbot@{{version}}/dist/tocbot.css
+      js: https://cdn.jsdelivr.net/npm/tocbot@{{version}}/dist/tocbot.min.js
+    version: 4.36.4
+  plotly:
+    integrity:
+      js: sha256-oy6Be7Eh6eiQFs5M7oXuPxxm9qbJXEtTpfSI93dW16Q=
+    url:
+      js: https://cdn.jsdelivr.net/npm/plotly.js@{{version}}/dist/plotly.min.js
+    version: 3.0.1
+  pseudocode:
+    integrity:
+      css: sha256-VwMV//xgBPDyRFVSOshhRhzJRDyBmIACniLPpeXNUdc=
+      js: sha256-aVkDxqyzrB+ExUsOY9PdyelkDhn/DfrjWu08aVpqNlo=
+    url:
+      css: https://cdn.jsdelivr.net/npm/pseudocode@{{version}}/build/pseudocode.min.css
+      js: https://cdn.jsdelivr.net/npm/pseudocode@{{version}}/build/pseudocode.min.js
+    version: 2.4.1
+  scholar-icons:
+    integrity:
+      css: sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=
+    url:
+      css: https://cdn.jsdelivr.net/npm/scholar-icons@{{version}}/css/scholar-icons.css
+    version: 1.0.3
+  vanilla-back-to-top:
+    integrity:
+      js: sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=
+    url:
+      js: https://cdn.jsdelivr.net/npm/vanilla-back-to-top@{{version}}/dist/vanilla-back-to-top.min.js
+    version: 7.2.1
+  vanilla-cookieconsent:
+    integrity:
+      css: sha256-ygRrixsQlBByBZiOcJamh7JByO9fP+/l5UPtKNJmRsE=
+      js: sha256-vG4vLmOB/AJbJ6awr7Wg4fxonG+fxAp4cIrbIFTvRXU=
+    url:
+      css: https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@{{version}}/dist/cookieconsent.css
+      js: https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@{{version}}/dist/cookieconsent.umd.js
+    version: 3.1.0
+  vega:
+    integrity:
+      js: sha256-Yot/cfgMMMpFwkp/5azR20Tfkt24PFqQ6IQS+80HIZs=
+      js_map: sha256-z0x9ICA65dPkZ0JVa9wTImfF6n7AJsKc6WlFE96/wNA=
+    url:
+      js: https://cdn.jsdelivr.net/npm/vega@{{version}}/build/vega.min.js
+      js_map: https://cdn.jsdelivr.net/npm/vega@{{version}}/build/vega.min.js.map
+    version: 5.27.0
+  vega-embed:
+    integrity:
+      js: sha256-FPCJ9JYCC9AZSpvC/t/wHBX7ybueZhIqOMjpWqfl3DU=
+      js_map: sha256-VBbfSEFYSMdX/rTdGrONEHNP6BprCB7H/LpMMNt/cPA=
+    url:
+      js: https://cdn.jsdelivr.net/npm/vega-embed@{{version}}/build/vega-embed.min.js
+      js_map: https://cdn.jsdelivr.net/npm/vega-embed@{{version}}/build/vega-embed.min.js.map
+    version: 6.24.0
+  vega-lite:
+    integrity:
+      js: sha256-TvBvIS5jUN4BSy009usRjNzjI1qRrHPYv7xVLJyjUyw=
+      js_map: sha256-l2I4D5JC23Ulsu6e3sKVe5AJ+r+DFkzkKnZS8nUGz28=
+    url:
+      js: https://cdn.jsdelivr.net/npm/vega-lite@{{version}}/build/vega-lite.min.js
+      js_map: https://cdn.jsdelivr.net/npm/vega-lite@{{version}}/build/vega-lite.min.js.map
+    version: 5.16.3
+jekyll_get_json:
+- data: resume
+  json: assets/json/resume.json
+jsonresume:
+- basics
+- work
+- education
+- publications
+- projects
+- volunteer
+- awards
+- certificates
+- skills
+- languages
+- interests
+- references
+enable_google_analytics: false
+announcements:
+  enabled: false
+latest_posts:
+  enabled: false

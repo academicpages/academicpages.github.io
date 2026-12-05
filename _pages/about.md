@@ -1,34 +1,38 @@
 ---
+layout: about
+title: About
 permalink: /
-title: "Momina Liaqat Ali"
-author_profile: true
-redirect_from: 
-  - /about/
-  - /about.html
+subtitle: ""
+profile:
+  align: right
+  image: momina.jpg
+  image_circular: false
+  more_info: ""
+selected_papers: false
+social: true
+announcements:
+  enabled: false
+latest_posts:
+  enabled: false
 ---
 
-# About Me
+I am a Ph.D. student in Industrial and Systems Engineering at the [University of Tennessee, Knoxville](https://ise.utk.edu/), under the supervision of [Prof. Xueping Li](https://xli.tennessee.edu) and co-advised by [Dr. Usman Ahmed](https://usmanahmed.net).
 
-I'm Momina L. Ali, passionate about leveraging data science, deep learning, and immersive technologies to advance innovation in **medical imaging**, and **healthcare training**.
+I hold an M.S. in Data Science from Middle Tennessee State University and an M.S. in Computer Science from the Pakistan Institute of Engineering and Applied Sciences (PIEAS), where I graduated with a Gold Medal.
 
-My research focuses on the intersection of **computational methods**, **human-centered computing**, and **healthcare innovation**, where I design intelligent, data-driven systems that improve decision-making, enhance learning, and support clinical and educational outcomes.
+My research interests lie at the intersection of artificial intelligence, machine learning, data science, optimization, and industrial and systems engineering. My previous research focused on medical image analysis, deep learning, and gesture recognition for immersive learning environments.
 
-I specialize in applying **deep learning**, **computer vision**, and **immersive technologies (VR/AR)** to tackle complex problems in **medical imaging analysis** and **STEM education**. My portfolio includes projects ranging from **disease detection and tissue analysis using deep learning** to **virtual reality applications** that allow users to interact with lab or clinical environments through natural hand gestures, creating intuitive and immersive experiences.
+## Research interests
 
----
+- Data-driven decision-making and optimization
+- Machine learning and deep learning
+- Medical imaging and computer vision
+- Human-centered computing and immersive technologies
 
-## Current Research Interests
+I am interested in interdisciplinary collaboration and mentoring students in computing and data science.
 
-- **Medical Imaging & Computational Health:** applying deep learning and computer vision to detect, segment, and analyze biomedical images, including histopathology and MRI data  
-- **Immersive Technologies for Education and Training:** using VR/AR and human-computer interaction techniques to create interactive, high-fidelity learning environments  
-- **Machine Learning for Decision Support:** designing AI-driven models to assist in clinical, educational, and research decision-making  
-- **Multimodal Data Integration:** combining imaging, interaction, and behavioral data to develop predictive and interpretable models for healthcare and educational applications  
+<h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit; text-transform: none;">Selected Publications</a></h2>
 
----
-
-## Beyond Research
-
-I am committed to **collaboration, interdisciplinary research, and mentorship**. I actively seek opportunities to engage with researchers, educators, and healthcare professionals to co-create impactful solutions. Whether it’s developing intelligent medical imaging tools, immersive educational platforms, or mentoring students in computational research, I strive to contribute to communities that push the boundaries of technology, healthcare, and learning.
-
-
----
+<div class="publications">
+{% bibliography -f papers -q @*[selected=true] %}
+</div>

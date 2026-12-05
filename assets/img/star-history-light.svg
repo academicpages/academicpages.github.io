@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="420" viewBox="0 0 820 420" role="img" aria-label="Star history for alshedivat/al-folio: 16394 stars">
+  <title>Star history for alshedivat/al-folio</title>
+  <defs>
+    <linearGradient id="fill-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(181,9,172,0.28)" />
+      <stop offset="100%" stop-color="rgba(181,9,172,0.02)" />
+    </linearGradient>
+    <clipPath id="plot-light">
+      <rect x="68" y="64" width="724" height="308" />
+    </clipPath>
+  </defs>
+  <style>
+    .ttl { font: 600 16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; fill: #000000; }
+    .sub { font: 400 12px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; fill: #828282; }
+    .ax  { font: 400 11px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; fill: #828282; }
+    .tot { font: 700 15px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; fill: #b509ac; }
+  </style>
+  <rect width="820" height="420" fill="#ffffff" rx="6" />
+  <text x="56" y="30" class="ttl">Star History</text>
+  <text x="56" y="48" class="sub">alshedivat/al-folio</text>
+  <text x="792" y="34" text-anchor="end" class="tot">★ 16,394</text>
+  <g stroke="rgba(0,0,0,0.10)" stroke-width="1" shape-rendering="crispEdges">
+    <line x1="68" y1="372.00" x2="792" y2="372.00" />
+    <line x1="68" y1="295.00" x2="792" y2="295.00" />
+    <line x1="68" y1="218.00" x2="792" y2="218.00" />
+    <line x1="68" y1="141.00" x2="792" y2="141.00" />
+    <line x1="68" y1="64.00" x2="792" y2="64.00" />
+  </g>
+  <g>
+    <text x="56" y="376.00" text-anchor="end" class="ax">0</text>
+    <text x="56" y="299.00" text-anchor="end" class="ax">5k</text>
+    <text x="56" y="222.00" text-anchor="end" class="ax">10k</text>
+    <text x="56" y="145.00" text-anchor="end" class="ax">15k</text>
+    <text x="56" y="68.00" text-anchor="end" class="ax">20k</text>
+  </g>
+  <g>
+    <text x="87.67" y="398" text-anchor="middle" class="ax">2017</text>
+    <text x="158.68" y="398" text-anchor="middle" class="ax">2018</text>
+    <text x="229.69" y="398" text-anchor="middle" class="ax">2019</text>
+    <text x="300.69" y="398" text-anchor="middle" class="ax">2020</text>
+    <text x="371.90" y="398" text-anchor="middle" class="ax">2021</text>
+    <text x="442.90" y="398" text-anchor="middle" class="ax">2022</text>
+    <text x="513.91" y="398" text-anchor="middle" class="ax">2023</text>
+    <text x="584.92" y="398" text-anchor="middle" class="ax">2024</text>
+    <text x="656.12" y="398" text-anchor="middle" class="ax">2025</text>
+    <text x="727.13" y="398" text-anchor="middle" class="ax">2026</text>
+  </g>
+  <g clip-path="url(#plot-light)">
+    <path d="M 68.00,371.98 C 115.90,370.44 300.27,365.82 355.39,362.74 C 410.52,359.66 387.07,356.58 398.73,353.50 C 410.39,350.42 416.50,347.34 425.36,344.26 C 434.21,341.18 443.76,338.10 451.86,335.02 C 459.97,331.94 467.12,328.86 473.97,325.78 C 480.83,322.70 486.79,319.62 493.02,316.54 C 499.24,313.46 505.58,310.38 511.31,307.30 C 517.04,304.22 522.25,301.14 527.40,298.06 C 532.56,294.98 537.48,291.90 542.25,288.82 C 547.01,285.74 551.48,282.66 555.99,279.58 C 560.49,276.50 565.12,273.42 569.28,270.34 C 573.43,267.26 576.99,264.18 580.92,261.10 C 584.84,258.02 588.80,255.20 592.83,251.86 C 596.87,248.53 601.28,244.42 605.14,241.08 C 609.00,237.75 612.25,234.92 616.00,231.84 C 619.74,228.76 623.67,225.68 627.61,222.60 C 631.55,219.52 635.95,216.44 639.63,213.36 C 643.30,210.28 646.12,207.20 649.65,204.12 C 653.18,201.04 657.05,197.96 660.81,194.88 C 664.57,191.80 667.99,188.72 672.18,185.64 C 676.37,182.56 681.31,179.48 685.94,176.40 C 690.56,173.32 695.53,170.24 699.94,167.16 C 704.36,164.08 707.84,161.00 712.40,157.92 C 716.96,154.84 722.26,151.76 727.32,148.68 C 732.38,145.60 736.57,142.52 742.74,139.44 C 748.92,136.36 756.83,133.28 764.37,130.20 C 771.91,127.12 783.36,122.74 787.96,120.96 C 792.57,119.19 791.33,119.77 792.00,119.53 L 792.00,372.00 L 68.00,372.00 Z" fill="url(#fill-light)" />
+    <path d="M 68.00,371.98 C 115.90,370.44 300.27,365.82 355.39,362.74 C 410.52,359.66 387.07,356.58 398.73,353.50 C 410.39,350.42 416.50,347.34 425.36,344.26 C 434.21,341.18 443.76,338.10 451.86,335.02 C 459.97,331.94 467.12,328.86 473.97,325.78 C 480.83,322.70 486.79,319.62 493.02,316.54 C 499.24,313.46 505.58,310.38 511.31,307.30 C 517.04,304.22 522.25,301.14 527.40,298.06 C 532.56,294.98 537.48,291.90 542.25,288.82 C 547.01,285.74 551.48,282.66 555.99,279.58 C 560.49,276.50 565.12,273.42 569.28,270.34 C 573.43,267.26 576.99,264.18 580.92,261.10 C 584.84,258.02 588.80,255.20 592.83,251.86 C 596.87,248.53 601.28,244.42 605.14,241.08 C 609.00,237.75 612.25,234.92 616.00,231.84 C 619.74,228.76 623.67,225.68 627.61,222.60 C 631.55,219.52 635.95,216.44 639.63,213.36 C 643.30,210.28 646.12,207.20 649.65,204.12 C 653.18,201.04 657.05,197.96 660.81,194.88 C 664.57,191.80 667.99,188.72 672.18,185.64 C 676.37,182.56 681.31,179.48 685.94,176.40 C 690.56,173.32 695.53,170.24 699.94,167.16 C 704.36,164.08 707.84,161.00 712.40,157.92 C 716.96,154.84 722.26,151.76 727.32,148.68 C 732.38,145.60 736.57,142.52 742.74,139.44 C 748.92,136.36 756.83,133.28 764.37,130.20 C 771.91,127.12 783.36,122.74 787.96,120.96 C 792.57,119.19 791.33,119.77 792.00,119.53" fill="none" stroke="#b509ac" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <circle cx="792.00" cy="119.53" r="7" fill="#b509ac" opacity="0.18" />
+  <circle cx="792.00" cy="119.53" r="3.5" fill="#b509ac" stroke="#ffffff" stroke-width="1.5" />
+</svg>

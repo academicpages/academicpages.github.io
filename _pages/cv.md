@@ -1,64 +1,45 @@
 ---
-layout: archive
-title: "CV"
+layout: page
+title: CV
 permalink: /cv/
-author_profile: true
-redirect_from:
-  - /resume
+nav: true
+nav_order: 5
+description: Education, experience, awards, and service.
 ---
 
-{% include base_path %}
+## Education
 
-Education
-======
-* Ph.D in Version Control Theory, GitHub University, 2018 (expected)
-* M.S. in Jekyll, GitHub University, 2014
-* B.S. in GitHub, GitHub University, 2012
+- **University of Tennessee, Knoxville** — Ph.D., Industrial and Systems Engineering (2026–2030, expected)
+  - Advisor: [Prof. Xueping Li](https://xli.tennessee.edu)
+  - Co-advisor: [Dr. Usman Ahmed](https://usmanahmed.net)
+- **Middle Tennessee State University** — M.S., Data Science (2024–2026), GPA 4.0/4.0
+- **PIEAS** — M.S., Computer Science (2021–2022), GPA 4.0/4.0, Gold Medal
+- **PIEAS** — B.S., Computer and Information Science (2015–2020)
+- **Stephen F. Austin State University** — Exchange student (2018), Dean’s List
 
-Work experience
-======
-* Spring 2024: Academic Pages Collaborator
-  * GitHub University
-  * Duties includes: Updates and improvements to template
-  * Supervisor: The Users
+## Experience
 
-* Fall 2015: Research Assistant
-  * GitHub University
-  * Duties included: Merging pull requests
-  * Supervisor: Professor Hub
+- Graduate Research Assistant, University of Tennessee, Knoxville (2026–Present)
+- Graduate Teaching Assistant, MTSU (2024–2026)
+- Graduate Research Assistant, MTSU (2023–2024)
+- Research Assistant, PIEAS (2021–2022)
 
-* Summer 2015: Research Assistant
-  * GitHub University
-  * Duties included: Tagging issues
-  * Supervisor: Professor Git
-  
-Skills
-======
-* Skill 1
-* Skill 2
-  * Sub-skill 2.1
-  * Sub-skill 2.2
-  * Sub-skill 2.3
-* Skill 3
+## Awards and honours
 
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Service and leadership
-======
-* Currently signed in to 43 different slack teams
+- Best Thesis Research Award, PIEAS (2022)
+- Outstanding Performance Award, PIEAS (2022)
+- Gold Medal, PIEAS (2022)
+- HEC Fellowship (2021)
+- Dean’s List, Stephen F. Austin State University (2018)
+
+## Technical skills
+
+Python, C/C++, Java, C#, R, PyTorch, TensorFlow, Transformers, YOLO, OpenCV, scikit-learn, Pandas, NumPy, HPC/SLURM, Docker, Git, AWS, and federated learning.
+
+## Leadership and service
+
+- WiTT Collegiate Mentoring Program (2025–2026)
+- Chairperson, IEEE Women in Engineering, PIEAS (2018)
+- Co-Founder, Girls in Coding (2017–2021)
+- City Manager, Project50Kids (2015–2017)
+
