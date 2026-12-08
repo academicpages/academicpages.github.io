@@ -1,38 +1,18 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-#
-# NOTE that only one of the CV options should be selected, the first is for the
-#      Markdown formatted page while the second is generated using JSON.
-
+# Navigation for the research identity; supplemental pages live under Explore.
 main:
-  - title: "CV"
-    url: /files/cv.pdf
-
-  - title: "Publications"
+  - title: Research
+    url: /#research
+  - title: Publications
     url: /publications/
-
-  - title: "Teaching"
-    url: /teaching/ 
-
-  - title: "Industry"
-    url: /industry/
-
-  - title: "Talks"
-    url: /talks/       
-    
-  - title: "Portfolio"
+  - title: Experience
+    url: /experience/
+  - title: Teaching
+    url: /teaching/
+  - title: Talks
+    url: /talks/
+  - title: Academic life
     url: /portfolio/
-        
-  - title: "Blog Posts"
+  - title: Notes & essays
     url: /year-archive/
-    
-
-    
-  # - title: "CV"
-  #   url: /cv-json/
-    
-  # - title: "Guide"
-  #   url: /markdown/
+  - title: Curriculum vitae
+    url: /files/cv.pdf

@@ -9,10 +9,10 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default"
-title                    : "My Homepage"
+title                    : "Aswini Kumar Padhi"
 title_separator          : "-"
 name                     : &name "Aswini Kumar Padhi"
-description              : &description "personal description"
+description              : &description "Doctoral researcher at IIT Delhi studying controllable language generation, counterspeech, evaluation, and safer language models."
 url                      : https://aswininlp.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io" or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "aswininlp/aswininlp.github.io"
@@ -25,7 +25,7 @@ author:
   avatar           : "profile_photo.jpg"
   name             : "Aswini Kumar Padhi"
   pronouns         : # example: "she/her" "He" 
-  bio              : "Dynamic Systems | Controllable-Text Generation | DiffusionLM | AI for Safety | LLMs | Music Intrumentalist"
+  bio              : "Language models, controllable generation, and AI safety. Doctoral researcher at IIT Delhi. Music instrumentalist."
   location         : "New Delhi, India"
   employer         : "Indian Institute of Technology, Delhi"
   uri              : # URL
@@ -181,6 +181,16 @@ exclude:
   - log
   - node_modules
   - package.json*
+  - scripts
+  - "*.ipynb"
+  - talkmap.py
+  - talkmap
+  - docker-compose.yaml
+  - markdown_generator
+  - CONTRIBUTING.md
+  - Gemfile.lock
+  - SITE_GUIDE.md
+  - .jekyll-cache
   - Rakefile
   - README
   - tmp
@@ -307,7 +317,7 @@ sass:
 permalink: /:categories/:title/
 # paginate: 5 # amount of posts to show
 # paginate_path: /page:num/
-timezone: Etc/UTC # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: Asia/Kolkata # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins

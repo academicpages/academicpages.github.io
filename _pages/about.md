@@ -1,28 +1,37 @@
 ---
+layout: research
 permalink: /
-title: "Hello there, I'm Aswini Kumar 🙂"
-author_profile: true
-redirect_from: 
+title: "Aswini Kumar Padhi — Language Models, Alignment & AI Safety"
+description: "Aswini Kumar Padhi is a doctoral researcher at IIT Delhi studying controllable language generation, counterspeech, evaluation, and safer language models."
+home: true
+redirect_from:
   - /about/
   - /about.html
 ---
-
-I am a computer science researcher passionate about developing robust large language models (LLMs) and exploring the exciting potential of Diffusion Language Models. My curiosity drives me to push the boundaries of what AI can safely and reliably achieve.
-
-**What am I working on now?**
-
-Currently, I am a doctoral fellow under the guidance of [Prof. Tanmoy Chakraborty](https://tanmoychak.com/) at [Laboratory for Computational Social Systems (LCS2)](https://www.lcs2.in/), [Indian Institute of Technology, Delhi](https://home.iitd.ac.in/). My PhD thesis asks a crucial question: How can we counter harmful prompts and prevent language models from generating unsafe or damaging responses? My research delves deep into the vulnerabilities of natural language processing systems, seeking innovative solutions to make conversational AI more trustworthy and secure.
-
-**Where have I come from?**
-
-My academic journey began at [Veer Surendra Sai University of Technology, Burla](https://www.vssut.ac.in/), where I earned my bachelor’s degree. I then pursued my master’s at [ABV Indian Institute of Information Technology, Gwalior](https://www.iiitm.ac.in/index.php/en/), where I was honored with the Best Postgraduate Merit Award by the Hon’ble President of India, Smt. Droupadi Murmu. Each step has fueled my commitment to impactful research and academic excellence.
-
-**What’s next?**
-
-As I continue my doctoral research, I am eager to collaborate, learn, and contribute to the evolving landscape of AI safety and language technologies.
-
-
-
-<a href="https://info.flagcounter.com/1dGf"><img src="https://s01.flagcounter.com/count2/1dGf/bg_FFFFFF/txt_000000/border_CC0808/columns_4/maxflags_20/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
-
-
+<div class="home-shell">
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> Natural language processing · AI safety</p>
+      <h1 id="hero-name">Aswini Kumar<br>Padhi<span class="name-period">.</span></h1>
+      <p class="hero-role">Doctoral researcher at <a href="https://home.iitd.ac.in/">IIT Delhi</a><br><a href="https://www.lcs2.in/">Laboratory for Computational Social Systems</a></p>
+      <p class="hero-statement">How can we make language models<br class="desktop-break"> respond with <em>care and purpose?</em></p>
+      <p class="hero-description">I study how to guide what language models say, evaluate how well they say it, and align their responses with the people they affect.</p>
+      <div class="hero-actions"><a class="button button-primary" href="{{ '/publications/' | relative_url }}">Explore my research</a><a class="text-link" href="mailto:{{ site.author.email }}">Get in touch</a></div>
+    </div>
+    <figure class="hero-portrait">
+      <div class="portrait-frame"><img src="{{ '/images/optimized/profile_photo.webp' | relative_url }}" alt="Aswini Kumar Padhi smiling outdoors among palm trees" width="1119" height="1027" fetchpriority="high"><span class="portrait-corner" aria-hidden="true"></span></div>
+      <figcaption><span>Based in New Delhi, India</span><span class="portrait-caption-mark" aria-hidden="true">✳</span></figcaption>
+      <div class="portrait-note"><span class="small-label">Research focus</span><p>Language. Alignment.<br>Human impact.</p></div>
+    </figure>
+  </section>
+  <div class="scholar-strip"><span>Find my work</span><a href="{{ site.author.googlescholar }}">Google Scholar</a><a href="https://github.com/AswiniNLP">GitHub</a><a href="{{ site.author.orcid }}">ORCID</a><a href="{{ '/files/cv.pdf' | relative_url }}">Full curriculum vitae</a></div>
+  <section class="recognition-strip" aria-label="Selected recognition"><div><span class="small-label">Fellowship · 2025</span><p>Microsoft Research India<br>PhD Fellowship</p></div><div><span class="small-label">Academic recognition · 2023</span><p>Best Postgraduate Merit Award<br>IIITM Gwalior</p></div><div><span class="small-label">Research community</span><p>Work published at<br>ACL & NAACL</p></div></section>
+  <section class="research-section" id="research" aria-labelledby="research-title">
+    <div class="research-intro"><div><p class="eyebrow">Research statement</p><h2 id="research-title">Beyond fluent.<br><em>Towards responsible.</em></h2></div><div class="research-prose"><p>A fluent response is only a starting point. In a difficult conversation, a useful language model must also understand intent, avoid escalating harm, and offer a constructive way forward.</p><p>My doctoral work at <a href="https://www.lcs2.in/">LCS2, IIT Delhi</a>, advised by <a href="https://tanmoychak.com/">Prof. Tanmoy Chakraborty</a>, studies this problem through counterspeech, controllable generation, and evaluation. I am also interested in diffusion language models and the learning dynamics behind model behaviour.</p></div></div>
+    <div class="research-map"><div class="research-loop"><svg viewBox="0 0 420 260" role="img" aria-labelledby="loop-title"><title id="loop-title">Generation, evaluation, and alignment inform one another in the study of safer language models</title><defs><pattern id="research-grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".14"/></pattern></defs><rect width="420" height="260" fill="url(#research-grid)"/><circle cx="210" cy="126" r="83" fill="none" stroke="currentColor" stroke-opacity=".28"/><circle cx="210" cy="126" r="56" fill="none" stroke="currentColor" stroke-opacity=".13"/><path d="M210 43 282 168 138 168Z" fill="none" stroke="#dca36a" stroke-width="1.5"/><circle cx="210" cy="43" r="6" fill="#dca36a"/><circle cx="282" cy="168" r="6" fill="#dca36a"/><circle cx="138" cy="168" r="6" fill="#dca36a"/><text x="210" y="21" text-anchor="middle">GENERATE</text><text x="310" y="194" text-anchor="middle">EVALUATE</text><text x="102" y="194" text-anchor="middle">ALIGN</text><text class="loop-center" x="210" y="126" text-anchor="middle">Human</text><text class="loop-center" x="210" y="148" text-anchor="middle">impact</text></svg><p>A connected research agenda</p></div><div class="research-directions">{% for direction in site.data.research %}<article><span class="direction-marker" aria-hidden="true"></span><div><h3>{{ direction.title }}</h3><p>{{ direction.description }}</p></div></article>{% endfor %}</div></div>
+  </section>
+  <section class="content-section selected-work" aria-labelledby="selected-title"><div class="section-heading"><div><p class="eyebrow">Selected publications</p><h2 id="selected-title">Ideas, put to the test.</h2></div><a class="text-link" href="{{ '/publications/' | relative_url }}">All publications</a></div><div class="paper-list">{% assign selected_papers = site.publications | where: 'selected', true | sort: 'date' | reverse %}{% for paper in selected_papers %}{% include paper-entry.html compact=true %}{% endfor %}</div></section>
+  <section class="content-section journey-preview" aria-labelledby="journey-title"><div class="journey-intro"><p class="eyebrow">Across labs & disciplines</p><h2 id="journey-title">Research shaped<br>by different perspectives.</h2><p>My path connects applied machine learning in industry with doctoral research on language and safety. Research visits and collaborations have brought new questions into that work.</p><a class="text-link" href="{{ '/experience/' | relative_url }}">Academic & industry experience</a></div><div class="compact-timeline">{% for position in site.data.profile.positions limit: 4 %}<article><span class="timeline-date">{{ position.period }}</span><div><h3>{{ position.institution }}</h3><p>{{ position.role }}</p></div></article>{% endfor %}</div></section>
+  <section class="content-section highlights-section" aria-labelledby="highlights-title"><div class="section-heading"><div><p class="eyebrow">Academic life</p><h2 id="highlights-title">People, places & milestones.</h2></div><a class="text-link" href="{{ '/portfolio/' | relative_url }}">View the gallery</a></div><div class="highlight-grid"><a class="highlight-card" href="{{ '/portfolio/' | relative_url }}"><div class="highlight-image"><img src="{{ '/images/optimized/ACL.webp' | relative_url }}" width="1587" height="1002" loading="lazy" alt="Aswini presenting research at ACL 2025 in Vienna"></div><span class="small-label">ACL 2025 · Vienna</span><h3>Sharing work with the NLP community.</h3></a><a class="highlight-card" href="{{ '/portfolio/' | relative_url }}"><div class="highlight-image"><img src="{{ '/images/optimized/msri.webp' | relative_url }}" width="1240" height="1240" loading="lazy" alt="Microsoft Research India PhD Fellowship recognition"></div><span class="small-label">Microsoft Research India · 2025</span><h3>A fellowship for the next questions.</h3></a><a class="highlight-card" href="{{ '/portfolio/' | relative_url }}"><div class="highlight-image"><img src="{{ '/images/optimized/award_1.webp' | relative_url }}" width="6048" height="4024" loading="lazy" alt="Receiving the Best Postgraduate Merit Award from the President of India"></div><span class="small-label">IIITM Gwalior · 2023</span><h3>A milestone in my academic journey.</h3></a></div></section>
+  <section class="community-section"><div><p class="eyebrow">Teaching & service</p><h2>Ideas become stronger<br>when they are shared.</h2><p>I have served as a teaching assistant in machine learning, deep learning for NLP, and related courses at IIT Delhi and IIITM Gwalior. I also review for the ACL family of conferences.</p><a class="text-link" href="{{ '/teaching/' | relative_url }}">Teaching & mentorship</a></div><div class="personal-note"><span class="music-mark" aria-hidden="true">♮</span><p class="eyebrow">Beyond research</p><h3>A different kind of practice.</h3><p>Music is another part of my life. Away from language models and research papers, I enjoy being an instrumentalist.</p><a class="text-link" href="https://www.youtube.com/@{{ site.author.youtube }}">Music on YouTube</a></div></section>
+</div>

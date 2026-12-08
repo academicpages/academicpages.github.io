@@ -1,36 +1,12 @@
 ---
-layout: archive
+layout: research
 title: "Publications"
+eyebrow: "Research in detail"
+description: "Controllable language generation, counterspeech evaluation, and learning systems with human impact."
 permalink: /publications/
-author_profile: true
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
-{% include base_path %}
-
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+<div class="publication-intro"><p>Each paper below includes a short account of the problem and approach, with links to the original work and available research artifacts.</p><a class="text-link" href="{{ site.author.googlescholar }}">Google Scholar profile</a></div>
+<div class="publication-tools"><div class="search-field"><label for="publication-search">Search publications</label><input type="search" id="publication-search" placeholder="Search title, author, or research topic…" autocomplete="off"></div><div class="publication-filters" aria-label="Filter publications by year"><button type="button" data-filter="all" aria-pressed="true">All years</button>{% assign publication_years = site.publications | group_by_exp: 'paper', "paper.date | date: '%Y'" | sort: 'name' | reverse %}{% for year in publication_years %}<button type="button" data-filter="{{ year.name }}" aria-pressed="false">{{ year.name }}</button>{% endfor %}</div></div>
+<p class="result-count" id="publication-count" role="status">{{ site.publications.size }} publications</p>
+<div class="paper-list">{% assign papers = site.publications | sort: 'date' | reverse %}{% for paper in papers %}{% include paper-entry.html %}{% endfor %}</div>
+<div class="empty-state" id="no-publications" hidden><h2>No matching publications</h2><p>Try a different search term or select “All years”.</p></div>

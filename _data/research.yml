@@ -1,0 +1,11 @@
+- title: "Controllable language generation"
+  question: "How can a model follow intent without losing context?"
+  description: "I study instruction tuning, parameter-efficient adaptation, and preference optimization for shaping what a language model says and how it responds. Counterspeech provides a concrete setting in which strategy, tone, and context must work together."
+
+- title: "Evaluation grounded in human judgment"
+  question: "What makes a generated response useful and appropriate?"
+  description: "I build evaluation methods that distinguish qualities such as relevance, coherence, and suitability. My work examines how human annotations and calibrated language-model evaluators can reveal failures that a single similarity score misses."
+
+- title: "Safer language models"
+  question: "How can language models respond constructively to harmful content?"
+  description: "My doctoral research connects the analysis of online hate with methods for generating constructive responses. I am also interested in the learning dynamics of language models and the possibilities of diffusion-based text generation."

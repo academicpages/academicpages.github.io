@@ -1,12 +1,20 @@
 ---
-title: "Associate Consultant on Machine Learning for Client: Chevron USA"
-collection: job
-type: "Machine Learning Engineer"
+layout: research
+title: Predictive maintenance for oil equipment
+collection: industry
+type: Associate Consultant · Machine Learning
+eyebrow: Applied machine learning
 permalink: /industry/chevron
-venue: "Wipro Technologies"
-date: 2016-12-26
-location: "Hyderabad, India"
+venue: Wipro Technologies
+client: Chevron USA
+date: '2016-12-26'
+period: Dec 2016–Jun 2019
+location: Bengaluru, India
+description: Machine learning for early detection of equipment failures using industrial sensor data.
 ---
-*Job Role: Machine Learning-Based Predictive Maintenance System for Oil Equipment:*
 
- Remotely led the development of a machine learning model for Chevron’s oil equipment monitoring from the offshore delivery center in India. Collaborated virtually with on-site engineers to understand the data collected from IoT sensors on approximately 1,000 pieces of rotating equipment. Developed and fine-tuned a random forest algorithm using Python and scikit-learn to predict potential equipment failures based on historical sensor data. The model analyzed parameters such as vibration patterns, temperature fluctuations, and pressure readings to identify early signs of malfunction.
+At Wipro Technologies, I worked on a predictive maintenance system for Chevron USA, collaborating remotely with on-site engineering teams.
+
+The project used IoT telemetry from approximately 1,000 rotating assets. I developed random forest models in Python and scikit-learn to identify early signs of equipment failure from vibration, temperature, and pressure measurements. The work connected engineering knowledge with feature design and analysis of historical sensor data.
+
+[View industry experience]({{ '/industry/' | relative_url }})

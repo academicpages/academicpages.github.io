@@ -1,14 +1,23 @@
 ---
-layout: archive
-title: "Portfolio"
+layout: research
+title: "A life in research"
 permalink: /portfolio/
-author_profile: true
+eyebrow: "Visits, conferences & recognition"
+description: "A few moments from the people, places, and conversations that shape my work."
 ---
 
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<section class="content-section" aria-label="Research highlights gallery">
+  <div class="gallery-grid">
+    {% assign highlights = site.portfolio | sort: 'date' | reverse %}
+    {% for highlight in highlights %}
+    <article class="gallery-card">
+      <img class="gallery-image" src="{{ highlight.image | relative_url }}" alt="{{ highlight.image_alt | escape }}" loading="lazy" width="{{ highlight.image_width }}" height="{{ highlight.image_height }}">
+      <div class="gallery-body">
+        <p class="entry-meta">{{ highlight.label }} · {{ highlight.display_date }}</p>
+        <h2 class="entry-title"><a href="{{ highlight.url | relative_url }}">{{ highlight.title }}</a></h2>
+        <p>{{ highlight.description }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

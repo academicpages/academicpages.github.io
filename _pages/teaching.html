@@ -1,12 +1,34 @@
 ---
-layout: archive
+layout: research
 title: "Teaching"
 permalink: /teaching/
-author_profile: true
+eyebrow: "Learning & mentorship"
+description: "Teaching assistantships in machine learning, language technology, and engineering at IIT Delhi and IIITM Gwalior."
 ---
 
-{% include base_path %}
+<section class="content-section" aria-labelledby="courses-heading">
+  <div class="section-heading">
+    <h2 id="courses-heading">Courses</h2>
+    <p class="section-description">From the foundations of electrical engineering to graduate study in language models.</p>
+  </div>
+  <div class="timeline">
+    {% assign courses = site.teaching | sort: 'date' | reverse %}
+    {% for course in courses %}
+    <article class="timeline-item">
+      <div class="timeline-date">{{ course.term }}</div>
+      <div class="timeline-body">
+        <p class="entry-meta">{{ course.venue }}</p>
+        <h3 class="entry-title"><a href="{{ course.url | relative_url }}">{{ course.title }}</a></h3>
+        <p>{{ course.type }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<section class="content-section prose" aria-labelledby="mentorship-heading">
+  <p class="eyebrow">Research as a shared practice</p>
+  <h2 id="mentorship-heading">Mentorship & service</h2>
+  <p>My mentoring experience includes working with three master's students, two bachelor's students, and two research assistants. I value the exchange of questions and perspectives that comes with working through a research problem together.</p>
+  <p>I also serve as a reviewer for ACL, EMNLP, EACL, AACL, and NAACL.</p>
+</section>

@@ -1,12 +1,49 @@
 ---
-layout: archive
-title: "Industry"
+layout: research
+title: "Research in practice"
 permalink: /industry/
-author_profile: true
+eyebrow: "Industry experience"
+description: "Work across applied language technology, online safety, and machine learning for industrial systems."
 ---
 
-{% include base_path %}
+<section class="content-section" aria-labelledby="research-roles-heading">
+  <div class="section-heading"><h2 id="research-roles-heading">Language technology & online safety</h2></div>
+  <div class="timeline">
+    <article class="timeline-item">
+      <div class="timeline-date">Sep–Dec 2025</div>
+      <div class="timeline-body">
+        <p class="entry-meta">Microsoft Research India · Bengaluru</p>
+        <h3 class="entry-title">Research Intern</h3>
+        <p>Developed evaluation strategies for LLM agents, examining reasoning failures and bottlenecks in real-world execution.</p>
+      </div>
+    </article>
+    <article class="timeline-item">
+      <div class="timeline-date">Jun 2023–May 2025</div>
+      <div class="timeline-body">
+        <p class="entry-meta">Logically AI · New Delhi</p>
+        <h3 class="entry-title">Research Engineer</h3>
+        <p>Worked on counterspeech evaluation and mitigation of harmful online content, connecting dataset development with language-model assessment.</p>
+      </div>
+    </article>
+  </div>
+</section>
 
-{% for post in site.industry reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<section class="content-section" aria-labelledby="industrial-ml-heading">
+  <div class="section-heading">
+    <h2 id="industrial-ml-heading">Earlier work in applied machine learning</h2>
+    <p class="section-description">At Wipro Technologies, I worked with industrial teams on forecasting and predictive maintenance.</p>
+  </div>
+  <div class="timeline">
+    {% assign roles = site.industry | sort: 'date' | reverse %}
+    {% for role in roles %}
+    <article class="timeline-item">
+      <div class="timeline-date">{{ role.period }}</div>
+      <div class="timeline-body">
+        <p class="entry-meta">{{ role.venue }} · {{ role.client }}</p>
+        <h3 class="entry-title"><a href="{{ role.url | relative_url }}">{{ role.title }}</a></h3>
+        <p>{{ role.description }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

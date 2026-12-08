@@ -1,19 +1,26 @@
 ---
-layout: archive
+layout: research
 permalink: /year-archive/
-title: "Blog posts"
-author_profile: true
+title: "Notes & essays"
+eyebrow: "Writing beyond the paper"
+description: "Explanations and everyday intuitions from probability, statistics, and machine learning."
 redirect_from:
   - /wordpress/blog-posts/
 ---
 
-{% include base_path %}
-{% capture written_year %}'None'{% endcapture %}
-{% for post in site.posts %}
-  {% capture year %}{{ post.date | date: '%Y' }}{% endcapture %}
-  {% if year != written_year %}
-    <h2 id="{{ year | slugify }}" class="archive__subtitle">{{ year }}</h2>
-    {% capture written_year %}{{ year }}{% endcapture %}
-  {% endif %}
-  {% include archive-single.html %}
-{% endfor %}
+<section class="content-section" aria-label="Writing archive">
+  <div class="timeline">
+    {% for post in site.posts %}
+    <article class="timeline-item">
+      <div class="timeline-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %Y' }}</time></div>
+      <div class="timeline-body">
+        <p class="entry-meta">{{ post.tags | join: ' · ' }}</p>
+        <h2 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        <p>{{ post.description }}</p>
+      </div>
+    </article>
+    {% else %}
+    <p class="empty-state">There are no published essays in the archive yet.</p>
+    {% endfor %}
+  </div>
+</section>
