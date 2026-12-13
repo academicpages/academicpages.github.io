@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shakiba Baharvand — Computational Neuroscience &amp; NeuroAI</title>
+  <meta name="description" content="Shakiba Baharvand — M.Sc. Student in Information Technology (Network Science) at University of Tehran. Research in Computational Neuroscience, NeuroAI, HD-MEA, Reservoir Computing, RSA, and Biologically Inspired LLMs." />
+  <link rel="icon" href="images/a.png" type="image/png" />
+
+  <!-- Editorial & Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       LIGHT EDITORIAL PALETTE
+       Built directly from Shakiba's selected 5-color palette:
+         Navy:        #06065D
+         Royal Blue:  #0E49B5
+         Ice Cyan:    #A2DAE0
+         Signal Red:  #ED0101
+         Deep Ruby:   #A70107
+       ========================================================================= */
+    :root {
+      --navy: #06065D;
+      --royal: #0E49B5;
+      --cyan: #A2DAE0;
+      --red-bright: #ED0101;
+      --red-deep: #A70107;
+
+      /* Light Surfaces & Typography */
+      --bg: #F6FAFD;
+      --bg-cyan-soft: #EBF7F9;
+      --bg-blue-soft: #EEF3FC;
+      --bg-red-soft: #FDF1F2;
+      --surface: #FFFFFF;
+
+      --ink: #06065D;
+      --ink-body: #222645;
+      --muted: #565D80;
+
+      --border: rgba(6, 6, 93, 0.10);
+      --border-strong: rgba(14, 73, 181, 0.22);
+      --nav-bg: rgba(246, 250, 253, 0.88);
+
+      --shadow-sm: 0 4px 18px rgba(6, 6, 93, 0.045);
+      --shadow-md: 0 14px 36px rgba(6, 6, 93, 0.08);
+      --shadow-lg: 0 24px 60px rgba(6, 6, 93, 0.10);
+
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 4%, rgba(162, 218, 224, 0.28) 0%, transparent 34%),
+        radial-gradient(circle at 94% 12%, rgba(14, 73, 181, 0.06) 0%, transparent 30%);
+      color: var(--ink-body);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .serif { font-family: 'Newsreader', Georgia, serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    a {
+      color: var(--royal);
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    a:hover { color: var(--red-deep); }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Top Palette Accent Hairline ---------- */
+    .palette-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        var(--navy) 0%,
+        var(--navy) 22%,
+        var(--royal) 22%,
+        var(--royal) 48%,
+        var(--cyan) 48%,
+        var(--cyan) 76%,
+        var(--red-bright) 76%,
+        var(--red-bright) 88%,
+        var(--red-deep) 88%,
+        var(--red-deep) 100%
+      );
+    }
+
+    /* ---------- Sticky Navigation ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.015em;
+    }
+
+    .brand:hover { color: var(--royal); }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .brand-mark .b1 { width: 9px; height: 9px; border-radius: 50%; background: var(--royal); }
+    .brand-mark .b2 { width: 6px; height: 6px; border-radius: 50%; background: var(--red-bright); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.87rem;
+      font-weight: 600;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--navy);
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--royal), var(--red-bright));
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--royal);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Hero Section ---------- */
+    .hero {
+      position: relative;
+      padding: 42px 0 32px;
+    }
+
+    .hero-shell {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 48px 46px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .hero-shell::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy), var(--royal), var(--cyan), var(--red-bright), var(--red-deep));
+    }
+
+    #neural-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg-cyan-soft);
+      border: 1px solid rgba(14, 73, 181, 0.20);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .status-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red-bright);
+      box-shadow: 0 0 0 3px rgba(237, 1, 1, 0.16);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(2.25rem, 4.3vw, 3.3rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--royal);
+    }
+
+    .hero h1 .red-dot {
+      color: var(--red-bright);
+    }
+
+    .hero-role {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--red-deep);
+      margin-bottom: 14px;
+    }
+
+    .hero-bio {
+      font-size: 0.96rem;
+      color: var(--muted);
+      max-width: 610px;
+      margin-bottom: 24px;
+    }
+
+    .hero-bio strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 19px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--royal);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(14, 73, 181, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-red {
+      background: var(--red-deep);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(167, 1, 7, 0.18);
+    }
+
+    .btn-red:hover {
+      background: var(--red-bright);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-cyan-soft);
+      border-color: var(--royal);
+      color: var(--royal);
+      transform: translateY(-1px);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .social-chip:hover {
+      border-color: var(--royal);
+      color: var(--royal);
+      background: var(--bg-cyan-soft);
+    }
+
+    .social-chip svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Profile Card Column */
+    .profile-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      border-radius: 34px;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 48%, var(--cyan) 82%, var(--red-bright) 100%);
+      box-shadow: var(--shadow-md);
+      transform: rotate(1.2deg);
+      transition: transform 0.35s ease;
+    }
+
+    .avatar-ring:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 29px;
+      display: block;
+      background: var(--bg-cyan-soft);
+    }
+
+    .quick-facts {
+      width: 100%;
+      max-width: 266px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.81rem;
+    }
+
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .fact-row strong {
+      color: var(--navy);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Research Interests Ribbon */
+    .interests-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .strip-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red-deep);
+      margin-right: 6px;
+    }
+
+    .topic-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg-cyan-soft);
+      border: 1px solid rgba(162, 218, 224, 0.75);
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .topic-pill:hover {
+      background: var(--royal);
+      color: #FFFFFF;
+      border-color: var(--royal);
+    }
+
+    /* ---------- Section Framing ---------- */
+    section.section {
+      padding: 36px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red-deep);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      max-width: 670px;
+      margin-top: 6px;
+    }
+
+    /* ---------- Current Research Focus (2 Cards) ---------- */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .focus-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--royal);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .focus-card.alt {
+      border-top-color: var(--red-deep);
+    }
+
+    .focus-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .focus-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .focus-icon.blue { background: var(--bg-blue-soft); color: var(--royal); }
+    .focus-icon.red { background: var(--bg-red-soft); color: var(--red-deep); }
+
+    .focus-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .focus-card p {
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
+
+    .focus-card p strong { color: var(--navy); }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .mini-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-cyan-soft);
+      color: var(--navy);
+      border: 1px solid rgba(162, 218, 224, 0.7);
+    }
+
+    /* ---------- Publications ---------- */
+    .pub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red-deep);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pub-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+    }
+
+    .venue-badge {
+      background: var(--bg-red-soft);
+      color: var(--red-deep);
+      border: 1px solid rgba(167, 1, 7, 0.16);
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .pub-date { color: var(--muted); }
+
+    .pub-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .pub-authors {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .pub-authors strong {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: var(--red-bright);
+      text-underline-offset: 3px;
+    }
+
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .small-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .small-btn:hover {
+      border-color: var(--royal);
+      background: var(--bg-cyan-soft);
+      color: var(--royal);
+    }
+
+    /* ---------- Projects with Filter ---------- */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .project-card.hidden { display: none; }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .award-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-red-soft);
+      color: var(--red-deep);
+      border: 1px solid rgba(167, 1, 7, 0.16);
+    }
+
+    .award-chip.blue {
+      background: var(--bg-blue-soft);
+      color: var(--royal);
+      border-color: rgba(14, 73, 181, 0.16);
+    }
+
+    .project-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.38;
+    }
+
+    .project-card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .project-card p strong { color: var(--navy); }
+
+    .metrics-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .metric-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg-blue-soft);
+      border: 1px solid rgba(14, 73, 181, 0.14);
+      color: var(--navy);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-link {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--royal);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ---------- Experience & Education Timeline ---------- */
+    .exp-edu-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .col-heading {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--royal);
+      margin-bottom: 18px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px solid var(--cyan);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .tl-item { position: relative; }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2.5px solid var(--royal);
+    }
+
+    .tl-item.secondary::before {
+      border-color: var(--red-deep);
+    }
+
+    .tl-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--royal);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .tl-item.secondary .tl-date { color: var(--red-deep); }
+
+    .tl-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .tl-org {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-body);
+      margin-bottom: 4px;
+    }
+
+    .tl-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Skills Matrix ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-box h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--royal);
+    }
+
+    .skill-dot.red { background: var(--red-bright); }
+    .skill-dot.cyan { background: var(--cyan); border: 1.5px solid var(--royal); }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--navy);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* ---------- Creative Explorations (Separate Interest-Only Section) ---------- */
+    .creative-wrapper {
+      background: linear-gradient(155deg, #FFFFFF 0%, var(--bg-cyan-soft) 100%);
+      border: 1px solid rgba(14, 73, 181, 0.18);
+      border-radius: var(--radius-xl);
+      padding: 34px 36px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .creative-note-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid rgba(167, 1, 7, 0.22);
+      color: var(--red-deep);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .creative-interests-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .creative-interest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .creative-interest-card h3 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .creative-interest-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .portfolio-showcase-card {
+      background: var(--surface);
+      border: 1.5px solid rgba(14, 73, 181, 0.24);
+      border-left: 5px solid var(--royal);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .showcase-copy {
+      max-width: 630px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .showcase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--royal);
+      background: var(--bg-blue-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .showcase-copy h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.48rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .showcase-copy p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .showcase-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 210px;
+    }
+
+    .showcase-actions .btn {
+      justify-content: center;
+    }
+
+    /* ---------- Beyond the Lab ---------- */
+    .beyond-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .beyond-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .hobby-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hobby-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--royal);
+      background: var(--bg-cyan-soft);
+    }
+
+    .hobby-emoji {
+      font-size: 1.55rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .hobby-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .hobby-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+      background: var(--surface);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--red-deep); }
+
+    /* ---------- Modal Preview (Portfolio & CV) ---------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(6, 6, 93, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-window {
+      width: min(1180px, 95vw);
+      height: min(88vh, 880px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 80px rgba(6, 6, 93, 0.35);
+    }
+
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .modal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Subtle Scroll Reveal ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero-shell { padding: 32px 24px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: left; }
+      .profile-col { order: -1; align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+      .avatar-ring { width: 136px; height: 136px; border-radius: 24px; }
+      .avatar-ring img { border-radius: 19px; }
+      .focus-grid, .projects-grid, .exp-edu-grid, .skills-grid, .creative-interests-grid {
+        grid-template-columns: 1fr;
+      }
+      .creative-wrapper { padding: 26px 22px; }
+      .showcase-actions { width: 100%; flex-direction: row; flex-wrap: wrap; }
+      .beyond-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      .beyond-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="palette-bar" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"><span class="b1"></span><span class="b2"></span></span>
+        <span>Shakiba Baharvand</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#creative">Creative Corner</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="files/Shakiba_Baharvand_CV.pdf" target="_blank" rel="noopener" class="nav-cta">
+          CV (PDF) ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-shell">
+          <canvas id="neural-canvas" aria-hidden="true"></canvas>
+
+          <div class="hero-grid">
+            <div>
+              <div class="status-pill">
+                <span class="status-pulse"></span>
+                <span>M.Sc. in IT (Network Science) • University of Tehran</span>
+              </div>
+
+              <h1>
+                Bridging <em>biological neural computation</em> &amp; artificial intelligence<span class="red-dot">.</span>
+              </h1>
+
+              <p class="hero-role">
+                Shakiba Baharvand — Computational Neuroscience &amp; NeuroAI
+              </p>
+
+              <p class="hero-bio">
+                Computer engineer and M.Sc. student in Information Technology at the
+                <strong>University of Tehran</strong>, and Research Intern at the <strong>Royan Institute</strong>.
+                Currently investigating in-vitro biological neural networks using <strong>HD-MEA recordings</strong>,
+                <strong>reservoir computing</strong>, and <strong>representational similarity analysis (RSA)</strong>,
+                with a strong interest in biologically and cognitively inspired mechanisms for large language models.
+              </p>
+
+              <div class="hero-actions">
+                <a href="files/Shakiba_Baharvand_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+                  View / Download CV (PDF) ↗
+                </a>
+                <a href="#projects" class="btn btn-secondary">Explore Research</a>
+                <button class="btn btn-secondary" onclick="copyText('baharvand79f@gmail.com', 'Email copied to clipboard!')">
+                  Copy Email
+                </button>
+              </div>
+
+              <div class="social-row">
+                <a class="social-chip" href="https://scholar.google.com/citations?user=NYBesLUAAAAJ" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
+                  Google Scholar
+                </a>
+                <a class="social-chip" href="https://github.com/baharvand79" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                  GitHub
+                </a>
+                <a class="social-chip" href="https://t.me/shb_12345" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 1 0 24 12 12.01 12.01 0 0 0 11.944 0zm5.82 8.21-1.95 9.19c-.147.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.643-.204-.657-.643.136-.953l11.566-4.458c.537-.194 1.006.131.812 1.029z"/></svg>
+                  Telegram
+                </a>
+                <a class="social-chip" href="mailto:baharvand79f@gmail.com">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                  Email
+                </a>
+              </div>
+            </div>
+
+            <div class="profile-col">
+              <div class="avatar-ring">
+                <img src="images/a.png" onerror="this.onerror=null; this.src='a.png';" alt="Shakiba Baharvand" />
+              </div>
+              <div class="quick-facts">
+                <div class="fact-row"><span>Location</span><strong>Tehran, Iran</strong></div>
+                <div class="fact-row"><span>Affiliation</span><strong>Univ. of Tehran &amp; Royan</strong></div>
+                <div class="fact-row"><span>Focus</span><strong>NeuroAI &amp; Neural Coding</strong></div>
+                <div class="fact-row"><span>Award</span><strong>Best B.Sc. Thesis (2025)</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="interests-strip">
+            <span class="strip-label">Research Interests</span>
+            <span class="topic-pill">NeuroAI</span>
+            <span class="topic-pill">Biologically &amp; Cognitively Inspired LLMs</span>
+            <span class="topic-pill">Computational Neuroscience</span>
+            <span class="topic-pill">Neural Representation (RSA)</span>
+            <span class="topic-pill">Reservoir Computing</span>
+            <span class="topic-pill">Spiking Neural Networks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / Current Research -->
+    <section id="research" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">01 / Current Research</div>
+            <h2 class="section-title">What I Am Working On Now</h2>
+            <p class="section-desc">
+              My research connects experimental neural recordings with machine learning theory to understand how biological and artificial networks represent and process information.
+            </p>
+          </div>
+        </div>
+
+        <div class="focus-grid">
+          <article class="focus-card">
+            <div class="focus-icon blue">✦</div>
+            <h3>In-Vitro Biological Neural Networks &amp; Reservoir Computing</h3>
+            <p>
+              At the <strong>Royan Institute</strong> (supervised by Dr. Mohammadreza Abolghasemi Dehaqani), I analyze
+              high-density microelectrode array (<strong>HD-MEA</strong>) recordings to investigate neural population
+              activity, stimulus representation, and in-vitro networks as computational reservoirs—comparing their
+              representational performance against artificial neural networks via shared linear decoding and <strong>RSA</strong>.
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag">HD-MEA</span>
+              <span class="mini-tag">Spike Detection &amp; Sorting</span>
+              <span class="mini-tag">Reservoir Computing</span>
+              <span class="mini-tag">RSA</span>
+            </div>
+          </article>
+
+          <article class="focus-card alt">
+            <div class="focus-icon red">◈</div>
+            <h3>Biologically &amp; Cognitively Inspired LLMs</h3>
+            <p>
+              Alongside my M.Sc. studies in <strong>Network Science &amp; Technology</strong> at the University of Tehran,
+              I explore how biological computation, spiking dynamics, and cognitive principles can inform modern
+              <strong>large language models</strong> and interpretable deep learning architectures.
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag">NeuroAI</span>
+              <span class="mini-tag">Bio-Inspired LLMs</span>
+              <span class="mini-tag">snnTorch</span>
+              <span class="mini-tag">Hugging Face Transformers</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Publications -->
+    <section id="publications" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">02 / Publications</div>
+            <h2 class="section-title">Peer-Reviewed Research</h2>
+          </div>
+          <a class="small-btn" href="https://scholar.google.com/citations?user=NYBesLUAAAAJ" target="_blank" rel="noopener">
+            Google Scholar Profile ↗
+          </a>
+        </div>
+
+        <article class="pub-card">
+          <div class="pub-meta">
+            <span class="venue-badge">Leukemia (Nature Portfolio)</span>
+            <span class="pub-date">May 2024 • Vol. 38, No. 5, pp. 969–980</span>
+          </div>
+          <h3 class="pub-title">
+            The Eμ-Ret mouse is a novel model of hyperdiploid B-cell acute lymphoblastic leukemia
+          </h3>
+          <p class="pub-authors">
+            Farrokhi A, Atre T, Rever J, Fidanza M, Duey W, Salitra S, Myung J, Guo M, Jo S, Uzozie A, <strong>Baharvand F</strong>.
+          </p>
+          <div class="pub-actions">
+            <a class="small-btn" href="https://doi.org/10.1038/s41375-024-02221-x" target="_blank" rel="noopener">
+              DOI: 10.1038/s41375-024-02221-x ↗
+            </a>
+            <button class="small-btn" onclick="copyBibtex()">Copy BibTeX</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 / Selected Projects -->
+    <section id="projects" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">03 / Selected Projects</div>
+            <h2 class="section-title">Research &amp; Engineering Highlights</h2>
+          </div>
+          <div class="filter-pills" role="tablist" aria-label="Filter projects">
+            <button class="filter-pill active" onclick="filterProjects('all', this)">All</button>
+            <button class="filter-pill" onclick="filterProjects('neuro', this)">NeuroAI &amp; Neuro</button>
+            <button class="filter-pill" onclick="filterProjects('ml', this)">ML &amp; Health</button>
+            <button class="filter-pill" onclick="filterProjects('bio', this)">Bioinformatics</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-cat="neuro">
+            <div class="project-top">
+              <span class="award-chip blue">Ongoing • Royan Institute</span>
+              <span class="project-year">2024 – Present</span>
+            </div>
+            <h3>Neural Computation &amp; Reservoir Dynamics in HD-MEA Recordings</h3>
+            <p>
+              Developed computational pipelines for neural data preprocessing, spike detection, spike sorting, and
+              population-level activity analysis. Investigated biological neural networks as computational reservoirs
+              for binary pattern recognition and compared them with artificial neural networks via linear decoding and RSA.
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag">Python</span>
+              <span class="mini-tag">HD-MEA</span>
+              <span class="mini-tag">RSA</span>
+              <span class="mini-tag">Reservoir Computing</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="ml">
+            <div class="project-top">
+              <span class="award-chip">★ Best B.Sc. Project — UT</span>
+              <span class="project-year">Summer 2025</span>
+            </div>
+            <h3>MPD-Net: Voice-Based Parkinson’s Disease Diagnosis</h3>
+            <p>
+              Designed <strong>MPD-Net</strong>, a hybrid <strong>CNN–LSTM–Attention</strong> architecture for voice-based
+              Parkinson’s detection. Applied <strong>Grad-CAM</strong> and <strong>SHAP</strong> to investigate model
+              interpretability and robustness limits under noisy, real-world conditions.
+            </p>
+            <div class="metrics-bar">
+              <span class="metric-pill">IPVS AUC 1.00</span>
+              <span class="metric-pill">UAMS AUC 0.87</span>
+              <span class="metric-pill">mPower AUC 0.65</span>
+            </div>
+            <div class="project-footer">
+              <div class="tag-row" style="padding-top:0; margin-top:0;">
+                <span class="mini-tag">PyTorch</span>
+                <span class="mini-tag">SHAP</span>
+                <span class="mini-tag">Grad-CAM</span>
+              </div>
+              <a class="project-link" href="https://github.com/baharvand79/MPD-Net-Parkinsons-Voice-Diagnosis" target="_blank" rel="noopener">
+                GitHub Code ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="neuro">
+            <div class="project-top">
+              <span class="award-chip blue">Neuromatch Academy</span>
+              <span class="project-year">Summer 2024</span>
+            </div>
+            <h3>Supervised Behavioral Prediction on CalMS21</h3>
+            <p>
+              Developed a supervised behavioral prediction model using keypoint-based spatiotemporal features from the
+              CalMS21 dataset, applying machine learning, dynamical systems, and probabilistic modeling in neuroscience.
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag">CalMS21</span>
+              <span class="mini-tag">Dynamical Systems</span>
+              <span class="mini-tag">scikit-learn</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-cat="bio">
+            <div class="project-top">
+              <span class="award-chip blue">BCCHR &amp; UBC • Vancouver</span>
+              <span class="project-year">2022 – 2024</span>
+            </div>
+            <h3>Transcriptomic Profiling of Hyperdiploid B-Cell Leukemia</h3>
+            <p>
+              Analyzed bulk RNA-sequencing data in R to characterize molecular differences between pre-leukemic and
+              leukemic B-cell populations via differential gene expression and pathway enrichment analysis, culminating
+              in a scientific poster and publication in <em>Leukemia</em>.
+            </p>
+            <div class="tag-row">
+              <span class="mini-tag">R</span>
+              <span class="mini-tag">DESeq2</span>
+              <span class="mini-tag">clusterProfiler</span>
+              <span class="mini-tag">Bulk RNA-seq</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Background: Experience, Education & CV -->
+    <section id="background" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">04 / Background</div>
+            <h2 class="section-title">Experience, Education &amp; Teaching</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="small-btn" href="files/Shakiba_Baharvand_CV.pdf" target="_blank" rel="noopener">
+              Download Full CV (PDF) ↗
+            </a>
+            <button class="small-btn" onclick="openPreviewModal('files/Shakiba_Baharvand_CV.pdf', 'Curriculum Vitae — Shakiba Baharvand')">
+              Quick Preview CV
+            </button>
+          </div>
+        </div>
+
+        <div class="exp-edu-grid">
+          <div class="timeline-card">
+            <div class="col-heading">Research &amp; Teaching Experience</div>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-date">2024 – Present • Tehran, Iran</div>
+                <div class="tl-title">Research Intern — Computational Neuroscience &amp; NeuroAI</div>
+                <div class="tl-org">Royan Institute (Supervisor: Dr. Mohammadreza Abolghasemi Dehaqani)</div>
+                <p class="tl-desc">
+                  HD-MEA neural population analysis, in-vitro biological reservoir computing, ANN linear decoding comparisons, and RSA pipelines.
+                </p>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-date">Spring 2025 • Tehran, Iran</div>
+                <div class="tl-title">Teaching Assistant — Computer Networks</div>
+                <div class="tl-org">University of Tehran (Instructor: Dr. Naser Yazdani)</div>
+                <p class="tl-desc">
+                  Designed course assignments and assisted with grading, assessment, and evaluation for more than 60 undergraduate students.
+                </p>
+              </div>
+
+              <div class="tl-item">
+                <div class="tl-date">Summer 2022 • Vancouver, Canada</div>
+                <div class="tl-title">Research Intern — Computational Biology &amp; Bioinformatics</div>
+                <div class="tl-org">BC Children’s Hospital Research Institute (BCCHR) &amp; UBC</div>
+                <p class="tl-desc">
+                  Supervisors: Dr. Gregor Reid &amp; Dr. Ali Farrokhi. Bulk RNA-seq analysis in R, differential gene expression, pathway enrichment, spleen cell sorting assistance, weekly updates, and scientific poster.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-card">
+            <div class="col-heading">Education &amp; Training</div>
+            <div class="timeline">
+              <div class="tl-item secondary">
+                <div class="tl-date">2026 – Present</div>
+                <div class="tl-title">M.Sc. in Information Technology Engineering</div>
+                <div class="tl-org">University of Tehran — Faculty of Interdisciplinary Sciences &amp; Technologies</div>
+                <p class="tl-desc">Specialization: Network Science and Technology.</p>
+              </div>
+
+              <div class="tl-item secondary">
+                <div class="tl-date">2019 – 2025</div>
+                <div class="tl-title">B.Sc. in Computer Engineering</div>
+                <div class="tl-org">University of Tehran</div>
+                <p class="tl-desc">
+                  Best Undergraduate Project Award (2025). Coursework: Machine Learning, AI, Computer Vision, Cognitive Science, Software Engineering, Computer Networks.
+                </p>
+              </div>
+
+              <div class="tl-item secondary">
+                <div class="tl-date">Summer 2024</div>
+                <div class="tl-title">Neuromatch Academy — Computational Neuroscience</div>
+                <div class="tl-org">Intensive Computational Neuroscience Program</div>
+                <p class="tl-desc">
+                  Machine learning, dynamical systems, probabilistic modeling in neuroscience, and CalMS21 behavioral prediction project.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Technical Skills -->
+    <section id="skills" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">05 / Technical Toolkit</div>
+            <h2 class="section-title">Programming, NeuroAI &amp; Methods</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h4><span class="skill-dot"></span> Programming &amp; Data Analysis</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">Python (NumPy, SciPy, Pandas)</span>
+              <span class="skill-tag">Matplotlib / Seaborn</span>
+              <span class="skill-tag">scikit-learn / statsmodels</span>
+              <span class="skill-tag">R (tidyverse, DESeq2, clusterProfiler)</span>
+              <span class="skill-tag">C++</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">Kotlin</span>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <h4><span class="skill-dot red"></span> Machine Learning &amp; NeuroAI</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">PyTorch</span>
+              <span class="skill-tag">Hugging Face Transformers</span>
+              <span class="skill-tag">snnTorch</span>
+              <span class="skill-tag">Deep Learning</span>
+              <span class="skill-tag">Spiking Neural Networks</span>
+              <span class="skill-tag">Reservoir Computing</span>
+              <span class="skill-tag">SHAP &amp; Grad-CAM</span>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <h4><span class="skill-dot cyan"></span> Neural Data Analysis &amp; Bioinformatics</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">HD-MEA Data Analysis</span>
+              <span class="skill-tag">Spike Detection &amp; Sorting</span>
+              <span class="skill-tag">Neural Population Activity</span>
+              <span class="skill-tag">Representational Similarity Analysis (RSA)</span>
+              <span class="skill-tag">Statistical Analysis</span>
+              <span class="skill-tag">Bulk RNA-seq &amp; Pathway Enrichment</span>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <h4><span class="skill-dot"></span> Tools, Development &amp; Languages</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">Linux</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">Jupyter</span>
+              <span class="skill-tag">Qt / QML</span>
+              <span class="skill-tag">Persian (Native)</span>
+              <span class="skill-tag">English (TOEFL iBT 94/120)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / Creative Explorations (Separate Interest-Only Section for Visualization & Cartoon Branding) -->
+    <section id="creative" class="section reveal">
+      <div class="container">
+        <div class="creative-wrapper">
+          <div class="section-eyebrow">06 / Creative Corner • Personal Interest</div>
+          <h2 class="section-title">Scientific Visualization &amp; Cartoon Branding</h2>
+          <p class="section-desc" style="margin-bottom:16px;">
+            Outside of my formal academic research, I love experimenting with visual storytelling—turning technical concepts into readable graphics and imagining playful cartoon identities.
+          </p>
+
+          <div class="creative-note-banner">
+            <span>✎</span>
+            <span>Personal creative exploration &amp; hobby space — not yet professional or commercial work</span>
+          </div>
+
+          <div class="creative-interests-grid">
+            <div class="creative-interest-card">
+              <h3><span>✦</span> Scientific Visualization &amp; AI-Assisted Posters</h3>
+              <p>
+                I enjoy exploring how abstract neuroscience and AI ideas can be translated into clean editorial posters,
+                visual talk digests, and brand-consistent layouts using generative AI tools—moving beyond cliché neon-brain graphics.
+              </p>
+              <div class="tag-row">
+                <span class="mini-tag">Scientific Visuals</span>
+                <span class="mini-tag">Bilingual Posters</span>
+                <span class="mini-tag">Visual Talk Digests</span>
+              </div>
+            </div>
+
+            <div class="creative-interest-card">
+              <h3><span>🦎</span> Cartoon Branding, Mascots &amp; Sticker Packs</h3>
+              <p>
+                Driven by my love for drawing comics and webtoons, I like sketching friendly character concepts,
+                cartoon brand mascots (like a little coding neuron or my blue coding gecko!), and expressive sticker packs for student communities.
+              </p>
+              <div class="tag-row">
+                <span class="mini-tag">Cartoon Mascots</span>
+                <span class="mini-tag">Telegram Sticker Concepts</span>
+                <span class="mini-tag">Comic-Style Visuals</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embedded CONNECT Spec-Work Portfolio (Directly Included in portfolio/connect.html) -->
+          <article class="portfolio-showcase-card">
+            <div class="showcase-copy">
+              <span class="showcase-badge">★ Self-Initiated Exploration • Interactive HTML (Persian)</span>
+              <h3>CONNECT Visual Identity &amp; Cartoon Mascot Concept</h3>
+              <p>
+                A self-initiated spec-work showcase created for the <strong>CONNECT</strong> neuroscience &amp; AI community—featuring
+                a modular visual identity proposal, 6 editorial event posters, and an original cartoon Neuron mascot &amp; Telegram sticker pack concept.
+              </p>
+              <div class="tag-row" style="padding-top:2px;">
+                <span class="mini-tag">6 Editorial Posters</span>
+                <span class="mini-tag">Modular Brand System</span>
+                <span class="mini-tag">Neuron Mascot &amp; Stickers</span>
+              </div>
+            </div>
+
+            <div class="showcase-actions">
+              <a class="btn btn-red" href="portfolio/connect.html" target="_blank" rel="noopener">
+                Open Full Portfolio ↗
+              </a>
+              <button class="btn btn-secondary" onclick="openPreviewModal('portfolio/connect.html', 'CONNECT Visual Design &amp; Cartoon Branding Showcase')">
+                Quick Preview Here
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / Beyond the Lab -->
+    <section class="section reveal">
+      <div class="container">
+        <div class="beyond-card">
+          <div class="section-eyebrow">07 / Beyond the Lab</div>
+          <h2 class="section-title" style="font-size:1.55rem;">Life Outside Academia</h2>
+          <p class="section-desc">
+            When I am not analyzing neural spikes or experimenting with models, you can usually find me around these five things:
+          </p>
+
+          <div class="beyond-grid">
+            <div class="hobby-tile">
+              <span class="hobby-emoji">📜</span>
+              <div class="hobby-title">Classic Poetry</div>
+              <div class="hobby-sub">Timeless verse &amp; rhythm</div>
+            </div>
+            <div class="hobby-tile">
+              <span class="hobby-emoji">🎨</span>
+              <div class="hobby-title">Comics &amp; Webtoons</div>
+              <div class="hobby-sub">Reading &amp; drawing panels</div>
+            </div>
+            <div class="hobby-tile">
+              <span class="hobby-emoji">🦎</span>
+              <div class="hobby-title">Lizards</div>
+              <div class="hobby-sub">Genuine appreciation!</div>
+            </div>
+            <div class="hobby-tile">
+              <span class="hobby-emoji">⌨️</span>
+              <div class="hobby-title">Creative Coding</div>
+              <div class="hobby-sub">Code as a creative medium</div>
+            </div>
+            <div class="hobby-tile">
+              <span class="hobby-emoji">☕</span>
+              <div class="hobby-title">Coffee</div>
+              <div class="hobby-sub">Non-negotiable runtime fuel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Shakiba Baharvand • Tehran, Iran</div>
+      <div class="footer-links">
+        <a href="files/Shakiba_Baharvand_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a href="portfolio/connect.html" target="_blank" rel="noopener">Creative Showcase</a>
+        <a href="https://github.com/baharvand79" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=NYBesLUAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://t.me/shb_12345" target="_blank" rel="noopener">Telegram</a>
+        <a href="mailto:baharvand79f@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal Preview (for Portfolio HTML & CV PDF) -->
+  <div id="preview-modal" class="modal-overlay" onclick="closePreviewModal(event)">
+    <div class="modal-window">
+      <div class="modal-bar">
+        <span id="modal-title" class="modal-title">Preview</span>
+        <div class="modal-controls">
+          <a id="modal-open-tab" class="small-btn" href="#" target="_blank" rel="noopener">Open in New Tab ↗</a>
+          <button class="small-btn" onclick="closePreviewModal(event, true)">Close ×</button>
+        </div>
+      </div>
+      <iframe id="modal-frame" class="modal-frame" title="Interactive Preview"></iframe>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ---------- Project Filter ---------- */
+    function filterProjects(cat, btn) {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    /* ---------- Toast & Clipboard Utilities ---------- */
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, msg) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      } catch (e) {}
+      showToast(msg);
+    }
+
+    function copyBibtex() {
+      const bib = `@article{farrokhi2024euret,
+  title={The E\\ensuremath{\\mu}-Ret mouse is a novel model of hyperdiploid B-cell acute lymphoblastic leukemia},
+  author={Farrokhi, Ali and Atre, Tanmaya and Rever, Joanna and Fidanza, Marco and Duey, William and Salitra, Sofia and Myung, Jiwon and Guo, Muyi and Jo, Sung and Uzozie, Anuli and Baharvand, Fatemeh},
+  journal={Leukemia},
+  volume={38},
+  number={5},
+  pages={969--980},
+  year={2024},
+  doi={10.1038/s41375-024-02221-x}
+}`;
+      copyText(bib, 'BibTeX citation copied!');
+    }
+
+    /* ---------- Modal Preview (Portfolio & CV) ---------- */
+    function openPreviewModal(url, title) {
+      const modal = document.getElementById('preview-modal');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-open-tab').href = url;
+      document.getElementById('modal-frame').src = url;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreviewModal(e, force) {
+      if (force || e.target.id === 'preview-modal') {
+        const modal = document.getElementById('preview-modal');
+        modal.classList.remove('open');
+        document.getElementById('modal-frame').src = 'about:blank';
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closePreviewModal(e, true);
+    });
+
+    /* ---------- Scroll Reveal & Active Nav ---------- */
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 130;
+      let currentId = '';
+      for (const sec of sections) {
+        if (sec.offsetTop <= y) currentId = sec.id;
+      }
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+      });
+    }, { passive: true });
+
+    /* ---------- Subtle Living Neural-Network Canvas in Palette Colors ---------- */
+    (function initNeuralCanvas() {
+      const canvas = document.getElementById('neural-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const mouse = { x: -999, y: -999 };
+      const nodes = [];
+      const COUNT = 28;
+      const nodeColors = [
+        'rgba(14, 73, 181, 0.42)',   // #0E49B5 Royal Blue
+        'rgba(162, 218, 224, 0.72)', // #A2DAE0 Ice Cyan
+        'rgba(6, 6, 93, 0.30)',      // #06065D Navy
+        'rgba(237, 1, 1, 0.36)'      // #ED0101 Signal Red spark
+      ];
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        w = rect.width;
+        h = rect.height;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < COUNT; i++) {
+        // Keep red sparks subtle (~15% of nodes)
+        const cIdx = (i % 7 === 0) ? 3 : (i % 3);
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: 2.0 + Math.random() * 2.2,
+          color: nodeColors[cIdx]
+        });
+      }
+
+      canvas.parentElement.addEventListener('mousemove', e => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+      });
+      canvas.parentElement.addEventListener('mouseleave', () => {
+        mouse.x = -999; mouse.y = -999;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!prefersReduced) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+          }
+
+          const dm = Math.hypot(mouse.x - n.x, mouse.y - n.y);
+          if (dm < 145 && dm > 1) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = 'rgba(14, 73, 181, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 155) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = 'rgba(6, 6, 93, 0.08)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.color;
+          ctx.fill();
+        }
+
+        if (!prefersReduced) requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
+  </script>
+</body>
+</html>
