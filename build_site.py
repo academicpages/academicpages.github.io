@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "site_src"
 BASE_URL = "https://yidanhai.github.io"
-UPDATED = "2026-11-24"
+UPDATED = "2026-12-18"
 ME = "Yidan Huang"
 
 
@@ -40,52 +40,67 @@ def bilingual(en: str, zh: str) -> str:
     return f'<span data-lang="en">{en}</span><span data-lang="zh">{zh}</span>'
 
 
-REVIEW_ICLR = "ICLR 2027"
-REVIEW_AAAI = "AAAI 2027"
+ICLR = "ICLR 2027"
+AAAI = "AAAI 2027"
 FIRST = ("First author", "第一作者")
 CO_FIRST = ("Co-first author", "共同第一作者")
 THIRD = ("Third author", "第三作者")
 
-# Single source for the publication list on the home page and the CV.
-# Under-review venues stay "Under review" until an official decision arrives.
 PAPERS = (
     Paper("acts", "ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents",
-          "", FIRST, REVIEW_ICLR, "review", "agents",
-          (Link("Story", "/work/#acts"), Link("Note", "/writing/evidence-paths/"))),
+          "Yidan Huang, Wentao Tan, Yicheng Wang, Zhixiang Liang, Yifei Liu, Qiong Cao",
+          FIRST, ICLR, "accepted", "agents",
+          (Link("OpenReview", "https://openreview.net/forum?id=4tJjN1SYkM"),
+           Link("Project", "https://yidanhai.github.io/ACTs-project-page/"),
+           Link("Note", "/writing/evidence-paths/"))),
     Paper("cater", "CATER: Competence-Adaptive Training for Efficient Reasoning",
-          "", CO_FIRST, REVIEW_ICLR, "review", "reasoning",
-          (Link("Story", "/work/#cater"), Link("Note", "/writing/reasoning-budget/"))),
-    Paper("sp-opd", "When Teachers Conflict with Verifiers: Support-Preserving On-Policy Distillation",
-          "", FIRST, REVIEW_ICLR, "review", "reasoning",
-          (Link("Story", "/work/#sp-opd"), Link("Note", "/writing/teacher-verifier-conflict/"))),
-    Paper("clueflow", "ClueFlow: Learning Long-Horizon Search through Attributed Research-State Transitions",
-          "Yicheng Wang, Wentao Tan, Yidan Huang, Yifei Liu, Qiong Cao", THIRD,
-          "arXiv 2026 · ICLR 2027 under review", "preprint", "agents",
-          (Link("arXiv", "https://arxiv.org/abs/2610.25980"), Link("PDF", "https://arxiv.org/pdf/2610.25980"),
-           Link("Story", "/work/#clueflow"))),
-    Paper("crystalbind", "Binding Crystallization: Diagnosing and Guiding Attribute Assignment in Text-to-Image Diffusion",
-          "", FIRST, REVIEW_ICLR, "review", "multimodal",
-          (Link("Story", "/work/#crystalbind"), Link("Note", "/writing/attribute-binding/"))),
+          "Dongyi Lv, Yidan Huang, Qiuyu Ding, Peng Zhang, Ruite Fei, Zhi Wang",
+          CO_FIRST, ICLR, "accepted", "reasoning",
+          (Link("OpenReview", "https://openreview.net/forum?id=n3XVaerJax"),
+           Link("PDF", "https://openreview.net/pdf?id=n3XVaerJax"),
+           Link("Note", "/writing/reasoning-budget/"))),
     Paper("svibench", "SVI-Bench: Evaluating Human-Perceived Interaction Trajectories in Streaming Video Systems",
-          "", CO_FIRST, REVIEW_ICLR, "review", "multimodal",
-          (Link("Project", "https://yidanhai.github.io/SVIbench-project-page/"),
-           Link("Code", "https://github.com/YidanHAI/VL-Interaction-interactflow"),
+          "Jianan Lin, Yidan Huang, Xiaoyi Qiao, Dongyi Lv, Yicheng Wang, Shi Suo, Shiying Fan, Yifei Li, "
+          "Dingyu Yao, Chenxu Yang, Junhao Zhou, Chuanyu Qin, Qingyi Si, Nan Duan, Jiaqi Wang",
+          CO_FIRST, ICLR, "accepted", "multimodal",
+          (Link("OpenReview", "https://openreview.net/forum?id=PqLXqLOXq6"),
+           Link("arXiv", "https://arxiv.org/abs/2612.20777"),
+           Link("Project", "https://yidanhai.github.io/SVI-Bench/"),
+           Link("Code", "https://github.com/YidanHAI/SVI-Bench"),
+           Link("Dataset", "https://huggingface.co/datasets/Danmel02/SVI-bench"),
            Link("Note", "/writing/streaming-interaction/"))),
+    Paper("clueflow", "ClueFlow: Learning Long-Horizon Search through Attributed Research-State Transitions",
+          "Yicheng Wang, Wentao Tan, Yidan Huang, Yifei Liu, Qiong Cao",
+          THIRD, ICLR, "accepted", "agents",
+          (Link("OpenReview", "https://openreview.net/forum?id=i0abkOeqNB"),
+           Link("arXiv", "https://arxiv.org/abs/2610.25980"),
+           Link("Code", "https://github.com/clueflow/clueflow"),
+           Link("Model", "https://huggingface.co/wangyicheng992/ClueFlow-35B"),
+           Link("Note", "/writing/persistent-state/"))),
     Paper("teal", "Can Token Backbones Read Fixed Affective Features?",
-          "", FIRST, REVIEW_AAAI, "review", "multimodal",
-          (Link("Story", "/work/#teal"), Link("Note", "/writing/feature-interface/"))),
+          "Yidan Huang, Fei Wang, Yuwen Bu, Ge Yang", FIRST, AAAI, "accepted", "multimodal",
+          (Link("arXiv", "https://arxiv.org/abs/2612.20841"),
+           Link("Code", "https://github.com/YidanHAI/TEAL"),
+           Link("Weights", "https://huggingface.co/Danmel02/TEAL"),
+           Link("Note", "/writing/feature-interface/"))),
     Paper("searchauditor", "SearchAuditor: Auditing and Attributing Failures in Long-Horizon Search Agents",
           "Zhixiang Liang, Yifei Liu, Yidan Huang, Haozhe Zhao, Beichen Huang, Jiaqi Wang, Nan Duan, Qiong Cao",
-          THIRD, "arXiv 2026 · AAAI 2027 under review", "preprint", "agents",
-          (Link("arXiv", "https://arxiv.org/abs/2608.05212"), Link("Code", "https://github.com/lzzzx666/SearchAuditor"),
-           Link("Story", "/work/#searchauditor"))),
+          THIRD, AAAI, "accepted", "agents",
+          (Link("arXiv", "https://arxiv.org/abs/2608.05212"),
+           Link("Code", "https://github.com/lzzzx666/SearchAuditor"),
+           Link("Research", "/work/#searchauditor"))),
+    Paper("paua-net", "PAUA-Net: A Prototype-Anchored and Uncertainty-Aware Network for Low-Overlap Point Cloud Registration",
+          "Yuwen Bu, Dongbo Yu, Chenglin Ye, Yidan Huang, Jun Xiao, Ying Wang",
+          ("Fourth author", "第四作者"), AAAI, "accepted", "vision",
+          (Link("OpenReview", "https://openreview.net/forum?id=E7fGqtLHtz"),
+           Link("Project", "https://ginkgobilobalx.github.io/PAUA-Net/"))),
     Paper("joyfrontbench", "JoyFrontBench: Evaluating Front-End Coding Agents through Goal-Oriented Acceptance Contracts",
           "Xiaoyi Qiao, Yicheng Wang, Jianan Lin, Xiaoyang Ji, Dongyi Lv, Yidan Huang, Shi Suo, Shiying Fan, Nan Duan, Jiaqi Wang",
-          ("Core Contributor", "Core Contributor"), "arXiv 2026", "preprint", "agents",
+          ("Core contributor", "核心贡献者"), "arXiv 2026", "preprint", "agents",
           (Link("arXiv", "https://arxiv.org/abs/2611.14952"), Link("PDF", "https://arxiv.org/pdf/2611.14952"))),
     Paper("joyai", "JoyAI-LLM Flash: Advancing Mid-Scale LLMs with Token Efficiency",
-          "Aichen Cai et al., including Yidan Huang", ("Contributor", "Contributor"),
-          "Technical report · arXiv 2026", "preprint", "foundation",
+          "Aichen Cai et al., including Yidan Huang", ("Contributor", "贡献者"),
+          "arXiv 2026", "report", "foundation",
           (Link("arXiv", "https://arxiv.org/abs/2604.03044"),
            Link("Model", "https://huggingface.co/jdopensource/JoyAI-LLM-Flash"))),
     Paper("eggs", "Robust Detection of Cracked Eggs Using a Multi-Domain Training Method for Practical Egg Production",
@@ -97,43 +112,62 @@ PAPERS = (
           (Link("DOI", "https://doi.org/10.1109/ICCEA62105.2024.10604113"),)),
 )
 
+PAPER_BY_KEY = {paper.key: paper for paper in PAPERS}
+ACCEPTANCES = tuple(paper for paper in PAPERS if paper.status == "accepted" and paper.venue in (ICLR, AAAI))
+GROUPS = {
+    "all": PAPERS,
+    "accepted": ACCEPTANCES,
+    "iclr": tuple(paper for paper in ACCEPTANCES if paper.venue == ICLR),
+    "aaai": tuple(paper for paper in ACCEPTANCES if paper.venue == AAAI),
+    "first": tuple(paper for paper in ACCEPTANCES if paper.role == FIRST),
+    "co-first": tuple(paper for paper in ACCEPTANCES if paper.role == CO_FIRST),
+    "other": tuple(paper for paper in PAPERS if paper not in ACCEPTANCES),
+}
 STATUS_LABEL = {
-    "review": ("Under review", "在审"),
+    "accepted": ("Accepted", "已录用"),
     "preprint": ("Preprint", "预印本"),
+    "report": ("Technical report", "技术报告"),
     "published": ("Published", "已发表"),
+}
+LINK_LABELS = {
+    "Project": "项目", "Note": "手记", "Code": "代码", "Model": "模型",
+    "Dataset": "数据集", "Weights": "权重", "Research": "研究介绍",
 }
 
 
 def render_authors(paper: Paper) -> str:
-    if not paper.authors:
-        return bilingual("Anonymous submission · author list withheld during review",
-                         "双盲评审中 · 暂不公开作者列表")
     return escape(paper.authors).replace(ME, f"<b>{ME}</b>")
 
 
-def render_links(paper: Paper) -> str:
+def render_links(paper: Paper, *, section: str = "publications") -> str:
     items = []
     for link in paper.links:
+        if section == "work" and link.href.startswith("/work/"):
+            continue
+        if section == "release" and link.label not in {"Code", "Weights", "Model", "Dataset", "Project", "arXiv"}:
+            continue
         external = link.href.startswith("http")
         attrs = ' target="_blank" rel="noopener noreferrer"' if external else ""
-        items.append(f'<a href="{escape(link.href, quote=True)}"{attrs}>{escape(link.label)}</a>')
+        label = bilingual(link.label, LINK_LABELS[link.label]) if link.label in LINK_LABELS else escape(link.label)
+        arrow = "↗" if external else "→"
+        items.append(f'<a href="{escape(link.href, quote=True)}"{attrs}>{label} <span aria-hidden="true">{arrow}</span></a>')
     return "".join(items)
 
 
 def render_publications() -> str:
     rows = []
-    for index, paper in enumerate(PAPERS, 1):
-        role = f'<span class="pub-role">{bilingual(*paper.role)}</span>' if paper.role[0] else ""
+    for paper in PAPERS:
+        groups = " ".join(name for name, members in GROUPS.items() if paper in members)
+        primary = escape(paper.links[0].href, quote=True)
         rows.append(
-            f'<article class="pub" id="pub-{paper.key}" data-status="{paper.status}" data-topic="{paper.topic}">'
-            f'<span class="pub-index">{index:02d}</span>'
+            f'<article class="pub" id="pub-{paper.key}" data-status="{paper.status}" data-groups="{groups}">'
+            f'<div class="pub-meta"><span class="pub-venue">{escape(paper.venue)}</span>'
+            f'<span class="pub-status">{bilingual(*STATUS_LABEL[paper.status])}</span></div>'
             f'<div class="pub-body">'
-            f'<div class="pub-tags"><span class="pub-status pub-status-{paper.status}">{bilingual(*STATUS_LABEL[paper.status])}</span>'
-            f'<span class="pub-venue">{escape(paper.venue)}</span>{role}</div>'
-            f'<h3>{escape(paper.title)}</h3>'
+            f'<h3><a href="{primary}" target="_blank" rel="noopener noreferrer">{escape(paper.title)}</a></h3>'
             f'<p class="pub-authors">{render_authors(paper)}</p>'
             f'<div class="pub-links">{render_links(paper)}</div>'
-            f'</div></article>'
+            f'</div><div class="pub-role">{bilingual(*paper.role)}</div></article>'
         )
     return "\n".join(rows)
 
@@ -141,15 +175,13 @@ def render_publications() -> str:
 def render_cv_publications() -> str:
     rows = []
     for paper in PAPERS:
-        role = f" · {bilingual(*paper.role)}" if paper.role[0] else ""
-        authors = f"{render_authors(paper)}. " if paper.authors else ""
-        link = next((l for l in paper.links if l.label in {"arXiv", "DOI"}), None)
-        link_html = f' <a href="{escape(link.href, quote=True)}">{escape(link.label)} ↗</a>' if link else ""
-        title = paper.title if paper.title.endswith(("?", ".")) else f"{paper.title}."
-        venue = escape(paper.venue)
-        if paper.status == "review":
-            venue += f" · {bilingual(*STATUS_LABEL['review'])}"
-        rows.append(f'<li><em>{escape(title)}</em> {authors}<span class="cv-venue">{venue}{role}</span>{link_html}</li>')
+        link = paper.links[0]
+        rows.append(
+            f'<li><a href="{escape(link.href, quote=True)}"><em>{escape(paper.title)}</em></a> '
+            f'<span class="cv-byline">{render_authors(paper)}. </span>'
+            f'<span class="cv-venue">{escape(paper.venue)} · {bilingual(*STATUS_LABEL[paper.status])} · '
+            f'{bilingual(*paper.role)}</span></li>'
+        )
     return '<ol class="cv-pub-list">' + "".join(rows) + "</ol>"
 
 
@@ -179,8 +211,8 @@ class Page:
 PAGES = (
     Page(
         "/", "home.html",
-        "Yidan Huang — LLM Post-Training & Agents",
-        "Yidan Huang works on LLM post-training, efficient reasoning, on-policy distillation, long-horizon search agents, and multimodal models.",
+        "Yidan Huang 黄一丹 — AI Researcher",
+        "Yidan Huang (黄一丹) at CASIA / UCAS and JD Explore Academy. Research on LLM post-training, search agents and multimodal interaction. ICLR and AAAI 2027 papers, code and models.",
         "home", "home-page",
     ),
     Page(
@@ -252,7 +284,7 @@ PAGES = (
     Page(
         "/cv/", "cv.html",
         "Curriculum Vitae — Yidan Huang",
-        "Yidan Huang’s public CV: research projects, manuscripts under review at ICLR and AAAI 2027, experience, and publications.",
+        "Yidan Huang’s bilingual CV: research, academic background, open models and papers accepted at ICLR and AAAI 2027.",
         "cv", "inner-page cv-page",
     ),
     Page(
@@ -306,9 +338,23 @@ REDIRECTS = {
 
 def write_page(page: Page, layout: str) -> None:
     body = (SOURCE / "pages" / page.source).read_text(encoding="utf-8")
-    body = body.replace("{{PUBLICATIONS}}", render_publications())
-    body = body.replace("{{CV_PUBLICATIONS}}", render_cv_publications())
+    if "{{PUBLICATIONS}}" in body:
+        body = body.replace("{{PUBLICATIONS}}", render_publications())
+    if "{{CV_PUBLICATIONS}}" in body:
+        body = body.replace("{{CV_PUBLICATIONS}}", render_cv_publications())
+    for group, papers in GROUPS.items():
+        body = body.replace("{{COUNT:" + group + "}}", str(len(papers)))
+    for key, paper in PAPER_BY_KEY.items():
+        body = body.replace("{{VENUE:" + key + "}}", escape(paper.venue))
+        body = body.replace("{{ROLE:" + key + "}}", bilingual(*paper.role))
+        body = body.replace("{{STATUS:" + key + "}}", bilingual(*STATUS_LABEL[paper.status]))
+        for marker, section in (("LINKS", "work"), ("RELEASE", "release")):
+            token = "{{" + marker + ":" + key + "}}"
+            if token in body:
+                body = body.replace(token, render_links(paper, section=section))
     body = body.replace("{{UPDATED}}", UPDATED)
+    if "{{" in body:
+        raise ValueError(f"Unresolved template marker in {page.source}")
     replacements = {
         "{{UPDATED}}": UPDATED,
         "{{TITLE}}": escape(page.title, quote=True),

@@ -11,14 +11,23 @@ Edit the page fragments in `site_src/pages/` and the shared frame in
 `site_src/layout.html`. English and Chinese copy sit together in
 `data-lang="en"` and `data-lang="zh"` elements. Page titles, descriptions,
 canonical URLs, the publication list (home page and CV), the RSS feed,
-redirects, and the sitemap are defined in `build_site.py`. Update a paper's
-status there when a decision arrives.
+redirects, and the sitemap are defined in `build_site.py`. Update `PAPERS` there:
+the first link is the title link on the homepage and in both CVs. The 2027
+filters and counts come from `GROUPS`, not the total number of publications.
+Project pages and notes use `{{VENUE:key}}`, `{{ROLE:key}}`, `{{STATUS:key}}`
+and `{{LINKS:key}}` to refer to the same records.
+
+The four project links in `site_src/pages/home.html` also work without the
+canvas illustration in `assets/js/research-map.js`. The map is an index of
+selected first and co-first author work, not a plot of experimental results.
+Readers can override the browser language with `?lang=en` or `?lang=zh`.
 
 The build needs Python 3.9+ (for example `/root/miniconda3/bin/python`).
 
 ```bash
 python build_site.py
 python scripts/check_site.py
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
 The committed root-level HTML files are the generated site. Commit them

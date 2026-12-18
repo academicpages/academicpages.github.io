@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#fcfcfa">
   <meta name="author" content="Yidan Huang">
   <meta name="description" content="Research notes on efficient reasoning, distillation, streaming-video evaluation, generative models, and agents.">
   <meta property="og:type" content="website">
@@ -13,6 +13,7 @@
   <meta property="og:description" content="Research notes on efficient reasoning, distillation, streaming-video evaluation, generative models, and agents.">
   <meta property="og:url" content="https://yidanhai.github.io/writing/">
   <meta property="og:image" content="https://yidanhai.github.io/assets/img/og-cover.png">
+  <meta property="og:image:alt" content="Yidan Huang 黄一丹 — LLM post-training, search agents and multimodal interaction">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://yidanhai.github.io/writing/">
   <link rel="alternate" type="application/rss+xml" title="Yidan Huang — Writing" href="/feed.xml">
@@ -20,29 +21,41 @@
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
-  <script>try{var q=new URLSearchParams(location.search).get("lang");if(q==="zh"||q==="en")localStorage.setItem("yidan-lang",q);if(localStorage.getItem("yidan-lang")==="zh"){document.documentElement.classList.add("lang-zh");document.documentElement.lang="zh-CN"}}catch(e){}</script>
+  <script>
+    (() => {
+      let language = new URLSearchParams(location.search).get("lang");
+      if (!["en", "zh"].includes(language)) {
+        try { language = localStorage.getItem("yidan-lang"); } catch {}
+      }
+      if (language === "zh" || (!language && navigator.language.startsWith("zh"))) {
+        document.documentElement.classList.add("lang-zh");
+        document.documentElement.lang = "zh-CN";
+      }
+    })();
+  </script>
   <script src="/assets/js/site.js" defer></script>
   <title>Writing — Yidan Huang</title>
 </head>
-<body class="inner-page" data-current="writing">
+<body id="top" class="inner-page" data-current="writing">
   <a class="skip-link" href="#main"><span data-lang="en">Skip to content</span><span data-lang="zh">跳转到正文</span></a>
-  <header class="site-header" id="top">
-    <div class="header-inner">
+  <header class="site-header">
+    <div class="header-inner wrap">
       <a class="brand" href="/" aria-label="Yidan Huang — Home">
-        <span class="brand-mark" aria-hidden="true">YH</span>
-        <span class="brand-copy">Yidan Huang<small>黄一丹</small></span>
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="/assets/img/favicon.svg#mark"/></svg>
+        <span>Yidan Huang</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="/" data-nav="home"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
-        <a href="/#publications" data-nav="publications"><span data-lang="en">Papers</span><span data-lang="zh">论文</span></a>
+        <a href="/#publications" data-nav="publications"><span data-lang="en">Publications</span><span data-lang="zh">论文</span></a>
         <a href="/work/" data-nav="work"><span data-lang="en">Research</span><span data-lang="zh">研究</span></a>
         <a href="/writing/" data-nav="writing"><span data-lang="en">Writing</span><span data-lang="zh">写作</span></a>
         <a href="/about/" data-nav="about"><span data-lang="en">About</span><span data-lang="zh">关于</span></a>
-        <a href="/cv/" data-nav="cv"><span data-lang="en">CV</span><span data-lang="zh">简历</span></a>
       </nav>
       <div class="header-actions">
-        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to Chinese" aria-pressed="false">中文</button>
-        <a class="header-cta" href="mailto:huangyidan2025@ia.ac.cn"><span data-lang="en">Contact</span><span data-lang="zh">联系</span></a>
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to Chinese" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span data-lang="en" lang="zh-CN">中文</span><span data-lang="zh" lang="en">EN</span>
+        </button>
+        <a class="header-cv" href="/cv/" data-nav="cv"><span data-lang="en">CV</span><span data-lang="zh">简历</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5l13-13m0 0H6.5m12 0v12"/></svg></a>
         <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
       </div>
     </div>
@@ -50,38 +63,38 @@
   <main id="main">
     <section class="page-hero wrap">
       <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">WRITING / FIELD NOTES</span><span data-lang="zh">写作 / 研究手记</span></p>
-      <div class="page-hero-grid"><h1><span data-lang="en">A place to think <em>in public.</em></span><span data-lang="zh">把思考写出来，<em>供人检验。</em></span></h1><p><span data-lang="en">Short, concrete notes from generative modeling, multimodal learning, agents, and training systems. Each essay starts with a design question.</span><span data-lang="zh">来自生成模型、多模态学习、智能体与训练系统的短文，从一个具体的设计问题开始。</span></p></div>
+      <div class="page-hero-grid"><h1><span data-lang="en">Research <em>notes</em></span><span data-lang="zh">研究<em>手记</em></span></h1><p><span data-lang="en">Short, concrete notes from generative modeling, multimodal learning, agents, and training systems. Each essay starts with a design question.</span><span data-lang="zh">来自生成模型、多模态学习、智能体与训练系统的短文，从一个具体的设计问题开始。</span></p></div>
       <div class="page-hero-line"><span>IDEAS</span><span>METHODS</span><span>ENGINEERING</span></div>
     </section>
     <section class="writing-collection wrap">
       <div class="writing-collection-head"><span><span data-lang="en">ALL NOTES</span><span data-lang="zh">全部文章</span></span><span>08 / 2026</span></div>
       <a class="writing-card" href="/writing/reasoning-budget/">
         <div class="writing-card-index">01 <span>RESEARCH NOTE</span></div>
-        <div class="writing-card-body"><h2><span data-lang="en">When should a model stop thinking?</span><span data-lang="zh">模型什么时候该少想一步？</span></h2><p><span data-lang="en">CATER routes each question by the student's current success: develop uncertain capability with RL, then compress reliable reasoning through concise self-distillation.</span><span data-lang="zh">CATER 依据学生当前解题情况分配训练信号：先用强化学习巩固不稳定的能力，再通过简洁自蒸馏压缩稳定成功的推理。</span></p><div class="writing-card-meta"><span>REASONING EFFICIENCY</span><span>ICLR 2027 · UNDER REVIEW</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
+        <div class="writing-card-body"><h2><span data-lang="en">When should a model stop thinking?</span><span data-lang="zh">模型什么时候该少想一步？</span></h2><p><span data-lang="en">CATER routes each question by the student's current success: develop uncertain capability with RL, then compress reliable reasoning through concise self-distillation.</span><span data-lang="zh">CATER 依据学生当前解题情况分配训练信号：先用强化学习巩固不稳定的能力，再通过简洁自蒸馏压缩稳定成功的推理。</span></p><div class="writing-card-meta"><span>REASONING EFFICIENCY</span><span>ICLR 2027</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="writing-card" href="/writing/teacher-verifier-conflict/">
         <div class="writing-card-index">02 <span>RESEARCH NOTE</span></div>
-        <div class="writing-card-body"><h2><span data-lang="en">When the teacher disagrees with a correct answer</span><span data-lang="zh">教师与正确解答意见相左时</span></h2><p><span data-lang="en">SP-OPD projects the teacher target onto a constraint supplied by a verifier, then carries that target through both distillation loss terms.</span><span data-lang="zh">SP-OPD 将教师分布投影到验证器给出的约束内，并让两项蒸馏损失使用同一个目标分布。</span></p><div class="writing-card-meta"><span>ON-POLICY DISTILLATION</span><span>ICLR 2027 · UNDER REVIEW</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
+        <div class="writing-card-body"><h2><span data-lang="en">When the teacher disagrees with a correct answer</span><span data-lang="zh">教师与正确解答意见相左时</span></h2><p><span data-lang="en">SP-OPD projects the teacher target onto a constraint supplied by a verifier, then carries that target through both distillation loss terms.</span><span data-lang="zh">SP-OPD 将教师分布投影到验证器给出的约束内，并让两项蒸馏损失使用同一个目标分布。</span></p><div class="writing-card-meta"><span>ON-POLICY DISTILLATION</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="writing-card" href="/writing/streaming-interaction/">
         <div class="writing-card-index">03 <span>RESEARCH NOTE</span></div>
-        <div class="writing-card-body"><h2><span data-lang="en">The unit of video interaction is a trajectory</span><span data-lang="zh">流式视频评测，该看整段交互</span></h2><p><span data-lang="en">SVI-Bench scores speaking and silence together, while InteractFlow preserves the video state and timing behind every response.</span><span data-lang="zh">SVI-Bench 联合评估开口与沉默；InteractFlow 保留每次回答对应的视频画面和时间。</span></p><div class="writing-card-meta"><span>STREAMING VIDEO</span><span>ICLR 2027 · UNDER REVIEW</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
+        <div class="writing-card-body"><h2><span data-lang="en">The unit of video interaction is a trajectory</span><span data-lang="zh">流式视频评测，该看整段交互</span></h2><p><span data-lang="en">SVI-Bench scores speaking and silence together, while InteractFlow preserves the video state and timing behind every response.</span><span data-lang="zh">SVI-Bench 联合评估开口与沉默；InteractFlow 保留每次回答对应的视频画面和时间。</span></p><div class="writing-card-meta"><span>STREAMING VIDEO</span><span>ICLR 2027</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="writing-card" href="/writing/attribute-binding/">
         <div class="writing-card-index">04 <span>RESEARCH NOTE</span></div>
-        <div class="writing-card-body"><h2><span data-lang="en">When does a color become the car's?</span><span data-lang="zh">颜色，究竟属于谁？</span></h2><p><span data-lang="en">A diffusion model can draw every requested object and color, then assign the colors to the wrong objects. Counterfactual prompt switches offer a way to study when that assignment changes.</span><span data-lang="zh">扩散模型可能画对对象和颜色，却配错归属。反事实提示词切换提供了研究归属何时还能改变的方法。</span></p><div class="writing-card-meta"><span>GENERATIVE MODELS</span><span>ICLR 2027 · UNDER REVIEW</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
+        <div class="writing-card-body"><h2><span data-lang="en">When does a color become the car's?</span><span data-lang="zh">颜色，究竟属于谁？</span></h2><p><span data-lang="en">A diffusion model can draw every requested object and color, then assign the colors to the wrong objects. Counterfactual prompt switches offer a way to study when that assignment changes.</span><span data-lang="zh">扩散模型可能画对对象和颜色，却配错归属。反事实提示词切换提供了研究归属何时还能改变的方法。</span></p><div class="writing-card-meta"><span>GENERATIVE MODELS</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="writing-card" href="/writing/feature-interface/">
         <div class="writing-card-index">05 <span>RESEARCH NOTE</span></div>
-        <div class="writing-card-body"><h2><span data-lang="en">A vector is not yet a token</span><span data-lang="zh">向量进了模型，不代表模型读懂了</span></h2><p><span data-lang="en">Projecting fixed multimodal features to the right hidden size solves a wiring problem. Readability needs an interface—and controls that show what the backbone actually contributes.</span><span data-lang="zh">把固定多模态特征投影到正确维度，只解决了接线问题。可读性需要更好的接口，也需要辨明骨干贡献的对照实验。</span></p><div class="writing-card-meta"><span>MULTIMODAL LEARNING</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
+        <div class="writing-card-body"><h2><span data-lang="en">A vector is not yet a token</span><span data-lang="zh">向量进了模型，不代表模型读懂了</span></h2><p><span data-lang="en">Projecting fixed multimodal features to the right hidden size solves a wiring problem. Readability needs an interface—and controls that show what the backbone actually contributes.</span><span data-lang="zh">把固定多模态特征投影到正确维度，只解决了接线问题。可读性需要更好的接口，也需要辨明骨干贡献的对照实验。</span></p><div class="writing-card-meta"><span>MULTIMODAL LEARNING</span><span>AAAI 2027</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="writing-card" href="/writing/evidence-paths/">
         <div class="writing-card-index">06 <span>RESEARCH NOTE</span></div>
-        <div class="writing-card-body"><h2><span data-lang="en">A hard question is not necessarily a hard search</span><span data-lang="zh">难题，不一定需要难搜索</span></h2><p><span data-lang="en">Multi-hop questions can be solved with one search. What matters for agent training is the path a model must take to find the evidence.</span><span data-lang="zh">多跳问题也可能一次检索就得到答案。训练搜索智能体时，更重要的是模型找到证据的路径。</span></p><div class="writing-card-meta"><span>SEARCH AGENTS</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
+        <div class="writing-card-body"><h2><span data-lang="en">A hard question is not necessarily a hard search</span><span data-lang="zh">难题，不一定需要难搜索</span></h2><p><span data-lang="en">Multi-hop questions can be solved with one search. What matters for agent training is the path a model must take to find the evidence.</span><span data-lang="zh">多跳问题也可能一次检索就得到答案。训练搜索智能体时，更重要的是模型找到证据的路径。</span></p><div class="writing-card-meta"><span>SEARCH AGENTS</span><span>ICLR 2027</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="writing-card" href="/writing/persistent-state/">
         <div class="writing-card-index">07 <span>RESEARCH NOTE</span></div>
-        <div class="writing-card-body"><h2><span data-lang="en">A search agent needs a ledger, not a longer transcript</span><span data-lang="zh">搜索智能体需要一本账，而非更长的对话</span></h2><p><span data-lang="en">A persistent record of evidence, candidates, and missing constraints helps the agent carry useful state through a long run.</span><span data-lang="zh">持久记录证据、候选与缺失约束，才能让智能体在长程任务里带着有效状态前进。</span></p><div class="writing-card-meta"><span>AGENT STATE</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
+        <div class="writing-card-body"><h2><span data-lang="en">A search agent needs a ledger, not a longer transcript</span><span data-lang="zh">搜索智能体需要一本账，而非更长的对话</span></h2><p><span data-lang="en">A persistent record of evidence, candidates, and missing constraints helps the agent carry useful state through a long run.</span><span data-lang="zh">持久记录证据、候选与缺失约束，才能让智能体在长程任务里带着有效状态前进。</span></p><div class="writing-card-meta"><span>AGENT STATE</span><span>ICLR 2027</span><span>SEP 2026</span></div></div><span class="writing-card-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="writing-card" href="/writing/training-signals/">
         <div class="writing-card-index">08 <span>ENGINEERING NOTE</span></div>
@@ -91,22 +104,19 @@
     </section>
 
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-cta">
-        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span><span data-lang="en">Let's talk</span><span data-lang="zh">保持联系</span></p>
-        <h2><span data-lang="en">Open to research collaboration<br>and good questions.</span><span data-lang="zh">欢迎交流合作，<br>也欢迎好问题。</span></h2>
-        <a class="footer-mail" href="mailto:huangyidan2025@ia.ac.cn">huangyidan2025@ia.ac.cn <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-id"><strong>Yidan Huang · 黄一丹</strong><span data-lang="en">LLM post-training · Reasoning · Search agents · Multimodal</span><span data-lang="zh">大模型后训练 · 推理 · 搜索智能体 · 多模态</span></p>
-        <div class="footer-links">
-          <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
-          <a href="/cv/">CV</a>
-          <a href="/feed.xml">RSS</a>
-        </div>
-        <p class="copyright">© <span id="year">2026</span> Yidan Huang · <span data-lang="en">Updated 2026-11-24</span><span data-lang="zh">更新于 2026-11-24</span></p>
+  <footer class="site-footer wrap">
+    <div class="footer-contact">
+      <span data-lang="en">Get in touch</span><span data-lang="zh">联系我</span>
+      <a href="mailto:huangyidan2025@ia.ac.cn">huangyidan2025@ia.ac.cn <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Yidan Huang <span class="footer-date">/ <span data-lang="en">Updated 2026-12-18</span><span data-lang="zh">更新于 2026-12-18</span></span></p>
+      <div class="footer-links">
+        <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a href="/cv/">CV</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="#top"><span data-lang="en">Back to top</span><span data-lang="zh">回到顶部</span> ↑</a>
       </div>
     </div>
   </footer>

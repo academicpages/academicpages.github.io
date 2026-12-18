@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#fcfcfa">
   <meta name="author" content="Yidan Huang">
-  <meta name="description" content="Yidan Huang works on LLM post-training, efficient reasoning, on-policy distillation, long-horizon search agents, and multimodal models.">
+  <meta name="description" content="Yidan Huang (黄一丹) at CASIA / UCAS and JD Explore Academy. Research on LLM post-training, search agents and multimodal interaction. ICLR and AAAI 2027 papers, code and models.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yidan Huang">
-  <meta property="og:title" content="Yidan Huang — LLM Post-Training &amp; Agents">
-  <meta property="og:description" content="Yidan Huang works on LLM post-training, efficient reasoning, on-policy distillation, long-horizon search agents, and multimodal models.">
+  <meta property="og:title" content="Yidan Huang 黄一丹 — AI Researcher">
+  <meta property="og:description" content="Yidan Huang (黄一丹) at CASIA / UCAS and JD Explore Academy. Research on LLM post-training, search agents and multimodal interaction. ICLR and AAAI 2027 papers, code and models.">
   <meta property="og:url" content="https://yidanhai.github.io/">
   <meta property="og:image" content="https://yidanhai.github.io/assets/img/og-cover.png">
+  <meta property="og:image:alt" content="Yidan Huang 黄一丹 — LLM post-training, search agents and multimodal interaction">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://yidanhai.github.io/">
   <link rel="alternate" type="application/rss+xml" title="Yidan Huang — Writing" href="/feed.xml">
@@ -20,215 +21,231 @@
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
-  <script>try{var q=new URLSearchParams(location.search).get("lang");if(q==="zh"||q==="en")localStorage.setItem("yidan-lang",q);if(localStorage.getItem("yidan-lang")==="zh"){document.documentElement.classList.add("lang-zh");document.documentElement.lang="zh-CN"}}catch(e){}</script>
+  <script>
+    (() => {
+      let language = new URLSearchParams(location.search).get("lang");
+      if (!["en", "zh"].includes(language)) {
+        try { language = localStorage.getItem("yidan-lang"); } catch {}
+      }
+      if (language === "zh" || (!language && navigator.language.startsWith("zh"))) {
+        document.documentElement.classList.add("lang-zh");
+        document.documentElement.lang = "zh-CN";
+      }
+    })();
+  </script>
   <script src="/assets/js/site.js" defer></script>
-  <title>Yidan Huang — LLM Post-Training &amp; Agents</title>
+  <title>Yidan Huang 黄一丹 — AI Researcher</title>
 </head>
-<body class="home-page" data-current="home">
+<body id="top" class="home-page" data-current="home">
   <a class="skip-link" href="#main"><span data-lang="en">Skip to content</span><span data-lang="zh">跳转到正文</span></a>
-  <header class="site-header" id="top">
-    <div class="header-inner">
+  <header class="site-header">
+    <div class="header-inner wrap">
       <a class="brand" href="/" aria-label="Yidan Huang — Home">
-        <span class="brand-mark" aria-hidden="true">YH</span>
-        <span class="brand-copy">Yidan Huang<small>黄一丹</small></span>
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="/assets/img/favicon.svg#mark"/></svg>
+        <span>Yidan Huang</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="/" data-nav="home"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
-        <a href="/#publications" data-nav="publications"><span data-lang="en">Papers</span><span data-lang="zh">论文</span></a>
+        <a href="/#publications" data-nav="publications"><span data-lang="en">Publications</span><span data-lang="zh">论文</span></a>
         <a href="/work/" data-nav="work"><span data-lang="en">Research</span><span data-lang="zh">研究</span></a>
         <a href="/writing/" data-nav="writing"><span data-lang="en">Writing</span><span data-lang="zh">写作</span></a>
         <a href="/about/" data-nav="about"><span data-lang="en">About</span><span data-lang="zh">关于</span></a>
-        <a href="/cv/" data-nav="cv"><span data-lang="en">CV</span><span data-lang="zh">简历</span></a>
       </nav>
       <div class="header-actions">
-        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to Chinese" aria-pressed="false">中文</button>
-        <a class="header-cta" href="mailto:huangyidan2025@ia.ac.cn"><span data-lang="en">Contact</span><span data-lang="zh">联系</span></a>
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to Chinese" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span data-lang="en" lang="zh-CN">中文</span><span data-lang="zh" lang="en">EN</span>
+        </button>
+        <a class="header-cv" href="/cv/" data-nav="cv"><span data-lang="en">CV</span><span data-lang="zh">简历</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5l13-13m0 0H6.5m12 0v12"/></svg></a>
         <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
       </div>
     </div>
   </header>
   <main id="main">
-    <section class="hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy" data-reveal>
-          <p class="hero-status"><span class="pulse-dot" aria-hidden="true"></span><span data-lang="en">8 papers under review · ICLR &amp; AAAI 2027</span><span data-lang="zh">8 篇论文在审 · ICLR / AAAI 2027</span></p>
-          <h1>Yidan Huang<span class="hero-cn">黄一丹</span></h1>
-          <p class="hero-lead"><span data-lang="en">I work on <strong>LLM post-training</strong> and <strong>long-horizon search agents</strong> — from data and SFT to RL, on-policy distillation, and evaluation. I care about how models reason efficiently, learn from verification, and keep track of evidence.</span><span data-lang="zh">我从事<strong>大模型后训练</strong>与<strong>长程搜索智能体</strong>研究，覆盖数据、SFT、强化学习、在线蒸馏与评测。我关心模型如何高效推理、如何从验证信号中学习，以及如何在长程任务中管理证据。</span></p>
-          <ul class="hero-meta">
-            <li><span data-lang="en">M.S. student</span><span data-lang="zh">硕士研究生</span><strong>CASIA / UCAS</strong></li>
-            <li><span data-lang="en">LLM algorithm intern</span><span data-lang="zh">大模型算法实习生</span><strong><span data-lang="en">JD Explore Academy</span><span data-lang="zh">京东探索研究院</span></strong></li>
-          </ul>
-          <div class="hero-actions">
-            <a class="button button-primary" href="/#publications"><span data-lang="en">See publications</span><span data-lang="zh">查看论文</span><span aria-hidden="true">→</span></a>
-            <a class="button button-ghost" href="/cv/"><span data-lang="en">CV</span><span data-lang="zh">简历</span></a>
-            <div class="social-row">
-              <a href="mailto:huangyidan2025@ia.ac.cn" aria-label="Email">Email</a>
-              <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-              <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">Scholar</a>
-            </div>
+    <div class="hero wrap">
+      <div class="intro">
+        <a class="identity" href="/about/">
+          <img src="/assets/img/yidan-portrait.webp" width="52" height="52" alt="Portrait of Yidan Huang">
+          <span data-lang="en">AI researcher</span><span data-lang="zh">人工智能研究者</span>
+          <span class="location"><span data-lang="en">Beijing, China</span><span data-lang="zh">中国 · 北京</span></span>
+        </a>
+        <h1 id="name"><span lang="en">Yidan Huang</span> <span lang="zh-CN">黄一丹</span></h1>
+        <p class="hero-lead">
+          <span data-lang="en">I work on <strong>LLM post-training</strong> and <strong>search agents</strong>. I study how models decide what to look up, how long to reason, and when to respond.</span>
+          <span data-lang="zh">我研究<strong>大模型后训练</strong>与<strong>搜索智能体</strong>。我关心模型如何决定去哪里找证据、花多少时间推理，以及何时回应用户。</span>
+        </p>
+        <div class="affiliations">
+          <p>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6q7 5 14 0v-6m3-1.5V16"/></svg>
+            <span data-lang="en">M.S. student at <strong>CASIA / UCAS</strong></span><span data-lang="zh"><strong>中国科学院自动化研究所 / 国科大</strong> · 硕士研究生</span>
+          </p>
+          <p>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13.5" rx="2"/><path d="M8 7V5a1.5 1.5 0 0 1 1.5-1.5h5A1.5 1.5 0 0 1 16 5v2M2.5 12q9.5 4 19 0M12 13.5v2"/></svg>
+            <span data-lang="en">LLM algorithm intern at <strong>JD Explore Academy</strong></span><span data-lang="zh"><strong>京东探索研究院</strong> · 大模型算法实习生</span>
+          </p>
+        </div>
+        <div class="social-links">
+          <a class="button button-primary" href="mailto:huangyidan2025@ia.ac.cn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+            <span data-lang="en">Email</span><span data-lang="zh">邮件联系</span>
+          </a>
+          <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" class="social-icon" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.43 7.43 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1 0 10l4.8 3.8a7.8 7.8 0 0 1 14.4 0L24 10Z"/><circle cx="12" cy="16.6" r="6.5"/></svg>
+            <span data-lang="en">Google Scholar</span><span data-lang="zh">谷歌学术</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="research-map" id="research" aria-labelledby="map-title">
+        <div class="map-plot">
+          <canvas width="1280" height="880" aria-hidden="true"></canvas>
+          <a href="/work/#acts" class="map-point point-acts" data-point="acts">
+            ACTS <span aria-hidden="true">↗</span>
+            <span class="point-meta">ICLR 2027 · <span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span>
+          </a>
+          <a href="/work/#cater" class="map-point point-cater" data-point="cater">
+            CATER <span aria-hidden="true">↗</span>
+            <span class="point-meta">ICLR 2027 · <span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span>
+          </a>
+          <a href="/work/#teal" class="map-point point-teal" data-point="teal">
+            TEAL <span aria-hidden="true">↗</span>
+            <span class="point-meta">AAAI 2027 · <span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span>
+          </a>
+          <a href="/work/#svibench" class="map-point point-svibench" data-point="svibench">
+            SVI-Bench <span aria-hidden="true">↗</span>
+            <span class="point-meta">ICLR 2027 · <span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span>
+          </a>
+        </div>
+        <figcaption id="map-title">
+          <span class="map-caption"><span data-lang="en">Selected research</span><span data-lang="zh">代表研究</span></span>
+          <span class="map-key"><i></i><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span>
+          <span class="map-key"><i></i><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span>
+        </figcaption>
+      </figure>
+      <script src="/assets/js/research-map.js" defer></script>
+
+      <section class="highlights" id="news" aria-labelledby="accepted-heading">
+        <a id="accepted-heading" class="acceptances" href="#publications" data-jump="accepted">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6M4.2 19.8 19.8 4.2"/></svg>
+          <span data-lang="en">7 papers accepted</span><span data-lang="zh">7 篇论文录用</span>
+        </a>
+        <a href="#publications" data-jump="iclr"><strong>4</strong><span>ICLR 2027</span></a>
+        <a href="#publications" data-jump="aaai"><strong>3</strong><span>AAAI 2027</span></a>
+        <a href="#publications" data-jump="first"><strong>2</strong><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></a>
+        <a href="#publications" data-jump="co-first"><strong>2</strong><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></a>
+      </section>
+    </div>
+
+    <section class="publications wrap" id="publications" aria-labelledby="publication-title">
+      <div class="section-head">
+        <h2 id="publication-title" tabindex="-1"><span data-lang="en">Publications</span><span data-lang="zh">论文与报告</span></h2>
+        <div class="pub-controls">
+          <div class="pub-filter" role="group" aria-label="Filter publications">
+            <button type="button" data-filter="accepted" aria-pressed="true"><span data-lang="en">2027 papers</span><span data-lang="zh">2027 录用</span></button>
+            <button type="button" data-filter="all" aria-pressed="false"><span data-lang="en">All work</span><span data-lang="zh">全部成果</span></button>
           </div>
-        </div>
-        <div class="hero-visual" data-reveal>
-          <div class="portrait-card">
-            <img src="/assets/img/yidan-portrait.webp" alt="Portrait of Yidan Huang" width="258" height="358">
-            <span class="portrait-tag">Beijing · 2026</span>
-          </div>
-          <a class="float-card float-card-a" href="https://arxiv.org/abs/2610.25980" target="_blank" rel="noopener noreferrer"><span class="float-kicker"><span data-lang="en">New on arXiv</span><span data-lang="zh">arXiv 新发布</span></span><strong>ClueFlow</strong><small>2610.25980 ↗</small></a>
-          <div class="float-card float-card-b"><span class="float-kicker"><span data-lang="en">First / co-first</span><span data-lang="zh">一作 / 共一</span></span><strong>6</strong><small><span data-lang="en">manuscripts in review</span><span data-lang="zh">篇在审论文</span></small></div>
+          <label class="filter-choice">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>
+            <span id="filter-label"><span data-lang="en">Filter</span><span data-lang="zh">筛选</span></span>
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            <select id="paper-filter" aria-label="Filter publications" aria-controls="pub-list">
+              <option value="accepted" data-zh="2027 录用（7）">2027 papers (7)</option>
+              <option value="iclr" data-zh="ICLR 2027（4）">ICLR 2027 (4)</option>
+              <option value="aaai" data-zh="AAAI 2027（3）">AAAI 2027 (3)</option>
+              <option value="first" data-zh="2027 第一作者（2）">2027 · First author (2)</option>
+              <option value="co-first" data-zh="2027 共同第一作者（2）">2027 · Co-first author (2)</option>
+              <option value="other" data-zh="其他成果（4）">Other work (4)</option>
+              <option value="all" data-zh="全部成果（11）">All work (11)</option>
+            </select>
+          </label>
         </div>
       </div>
-      <div class="wrap topic-marquee" aria-label="Research topics">
-        <span><span data-lang="en">Efficient reasoning</span><span data-lang="zh">高效推理</span></span><span><span data-lang="en">On-policy distillation</span><span data-lang="zh">在线蒸馏</span></span><span><span data-lang="en">Search agents</span><span data-lang="zh">搜索智能体</span></span><span><span data-lang="en">Long-context SFT</span><span data-lang="zh">长上下文 SFT</span></span><span><span data-lang="en">RL post-training</span><span data-lang="zh">强化学习后训练</span></span><span><span data-lang="en">Diffusion models</span><span data-lang="zh">扩散模型</span></span><span><span data-lang="en">Streaming video</span><span data-lang="zh">流式视频</span></span><span><span data-lang="en">Multimodal interfaces</span><span data-lang="zh">多模态接口</span></span>
+      <p class="sr-only" id="pub-count" role="status"></p>
+      <div class="pub-list" id="pub-list">
+<article class="pub" id="pub-acts" data-status="accepted" data-groups="all accepted iclr first"><div class="pub-meta"><span class="pub-venue">ICLR 2027</span><span class="pub-status"><span data-lang="en">Accepted</span><span data-lang="zh">已录用</span></span></div><div class="pub-body"><h3><a href="https://openreview.net/forum?id=4tJjN1SYkM" target="_blank" rel="noopener noreferrer">ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents</a></h3><p class="pub-authors"><b>Yidan Huang</b>, Wentao Tan, Yicheng Wang, Zhixiang Liang, Yifei Liu, Qiong Cao</p><div class="pub-links"><a href="https://openreview.net/forum?id=4tJjN1SYkM" target="_blank" rel="noopener noreferrer">OpenReview <span aria-hidden="true">↗</span></a><a href="https://yidanhai.github.io/ACTs-project-page/" target="_blank" rel="noopener noreferrer"><span data-lang="en">Project</span><span data-lang="zh">项目</span> <span aria-hidden="true">↗</span></a><a href="/writing/evidence-paths/"><span data-lang="en">Note</span><span data-lang="zh">手记</span> <span aria-hidden="true">→</span></a></div></div><div class="pub-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></div></article>
+<article class="pub" id="pub-cater" data-status="accepted" data-groups="all accepted iclr co-first"><div class="pub-meta"><span class="pub-venue">ICLR 2027</span><span class="pub-status"><span data-lang="en">Accepted</span><span data-lang="zh">已录用</span></span></div><div class="pub-body"><h3><a href="https://openreview.net/forum?id=n3XVaerJax" target="_blank" rel="noopener noreferrer">CATER: Competence-Adaptive Training for Efficient Reasoning</a></h3><p class="pub-authors">Dongyi Lv, <b>Yidan Huang</b>, Qiuyu Ding, Peng Zhang, Ruite Fei, Zhi Wang</p><div class="pub-links"><a href="https://openreview.net/forum?id=n3XVaerJax" target="_blank" rel="noopener noreferrer">OpenReview <span aria-hidden="true">↗</span></a><a href="https://openreview.net/pdf?id=n3XVaerJax" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a><a href="/writing/reasoning-budget/"><span data-lang="en">Note</span><span data-lang="zh">手记</span> <span aria-hidden="true">→</span></a></div></div><div class="pub-role"><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></div></article>
+<article class="pub" id="pub-svibench" data-status="accepted" data-groups="all accepted iclr co-first"><div class="pub-meta"><span class="pub-venue">ICLR 2027</span><span class="pub-status"><span data-lang="en">Accepted</span><span data-lang="zh">已录用</span></span></div><div class="pub-body"><h3><a href="https://openreview.net/forum?id=PqLXqLOXq6" target="_blank" rel="noopener noreferrer">SVI-Bench: Evaluating Human-Perceived Interaction Trajectories in Streaming Video Systems</a></h3><p class="pub-authors">Jianan Lin, <b>Yidan Huang</b>, Xiaoyi Qiao, Dongyi Lv, Yicheng Wang, Shi Suo, Shiying Fan, Yifei Li, Dingyu Yao, Chenxu Yang, Junhao Zhou, Chuanyu Qin, Qingyi Si, Nan Duan, Jiaqi Wang</p><div class="pub-links"><a href="https://openreview.net/forum?id=PqLXqLOXq6" target="_blank" rel="noopener noreferrer">OpenReview <span aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2612.20777" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://yidanhai.github.io/SVI-Bench/" target="_blank" rel="noopener noreferrer"><span data-lang="en">Project</span><span data-lang="zh">项目</span> <span aria-hidden="true">↗</span></a><a href="https://github.com/YidanHAI/SVI-Bench" target="_blank" rel="noopener noreferrer"><span data-lang="en">Code</span><span data-lang="zh">代码</span> <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/datasets/Danmel02/SVI-bench" target="_blank" rel="noopener noreferrer"><span data-lang="en">Dataset</span><span data-lang="zh">数据集</span> <span aria-hidden="true">↗</span></a><a href="/writing/streaming-interaction/"><span data-lang="en">Note</span><span data-lang="zh">手记</span> <span aria-hidden="true">→</span></a></div></div><div class="pub-role"><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></div></article>
+<article class="pub" id="pub-clueflow" data-status="accepted" data-groups="all accepted iclr"><div class="pub-meta"><span class="pub-venue">ICLR 2027</span><span class="pub-status"><span data-lang="en">Accepted</span><span data-lang="zh">已录用</span></span></div><div class="pub-body"><h3><a href="https://openreview.net/forum?id=i0abkOeqNB" target="_blank" rel="noopener noreferrer">ClueFlow: Learning Long-Horizon Search through Attributed Research-State Transitions</a></h3><p class="pub-authors">Yicheng Wang, Wentao Tan, <b>Yidan Huang</b>, Yifei Liu, Qiong Cao</p><div class="pub-links"><a href="https://openreview.net/forum?id=i0abkOeqNB" target="_blank" rel="noopener noreferrer">OpenReview <span aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2610.25980" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://github.com/clueflow/clueflow" target="_blank" rel="noopener noreferrer"><span data-lang="en">Code</span><span data-lang="zh">代码</span> <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/wangyicheng992/ClueFlow-35B" target="_blank" rel="noopener noreferrer"><span data-lang="en">Model</span><span data-lang="zh">模型</span> <span aria-hidden="true">↗</span></a><a href="/writing/persistent-state/"><span data-lang="en">Note</span><span data-lang="zh">手记</span> <span aria-hidden="true">→</span></a></div></div><div class="pub-role"><span data-lang="en">Third author</span><span data-lang="zh">第三作者</span></div></article>
+<article class="pub" id="pub-teal" data-status="accepted" data-groups="all accepted aaai first"><div class="pub-meta"><span class="pub-venue">AAAI 2027</span><span class="pub-status"><span data-lang="en">Accepted</span><span data-lang="zh">已录用</span></span></div><div class="pub-body"><h3><a href="https://arxiv.org/abs/2612.20841" target="_blank" rel="noopener noreferrer">Can Token Backbones Read Fixed Affective Features?</a></h3><p class="pub-authors"><b>Yidan Huang</b>, Fei Wang, Yuwen Bu, Ge Yang</p><div class="pub-links"><a href="https://arxiv.org/abs/2612.20841" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://github.com/YidanHAI/TEAL" target="_blank" rel="noopener noreferrer"><span data-lang="en">Code</span><span data-lang="zh">代码</span> <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/Danmel02/TEAL" target="_blank" rel="noopener noreferrer"><span data-lang="en">Weights</span><span data-lang="zh">权重</span> <span aria-hidden="true">↗</span></a><a href="/writing/feature-interface/"><span data-lang="en">Note</span><span data-lang="zh">手记</span> <span aria-hidden="true">→</span></a></div></div><div class="pub-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></div></article>
+<article class="pub" id="pub-searchauditor" data-status="accepted" data-groups="all accepted aaai"><div class="pub-meta"><span class="pub-venue">AAAI 2027</span><span class="pub-status"><span data-lang="en">Accepted</span><span data-lang="zh">已录用</span></span></div><div class="pub-body"><h3><a href="https://arxiv.org/abs/2608.05212" target="_blank" rel="noopener noreferrer">SearchAuditor: Auditing and Attributing Failures in Long-Horizon Search Agents</a></h3><p class="pub-authors">Zhixiang Liang, Yifei Liu, <b>Yidan Huang</b>, Haozhe Zhao, Beichen Huang, Jiaqi Wang, Nan Duan, Qiong Cao</p><div class="pub-links"><a href="https://arxiv.org/abs/2608.05212" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://github.com/lzzzx666/SearchAuditor" target="_blank" rel="noopener noreferrer"><span data-lang="en">Code</span><span data-lang="zh">代码</span> <span aria-hidden="true">↗</span></a><a href="/work/#searchauditor"><span data-lang="en">Research</span><span data-lang="zh">研究介绍</span> <span aria-hidden="true">→</span></a></div></div><div class="pub-role"><span data-lang="en">Third author</span><span data-lang="zh">第三作者</span></div></article>
+<article class="pub" id="pub-paua-net" data-status="accepted" data-groups="all accepted aaai"><div class="pub-meta"><span class="pub-venue">AAAI 2027</span><span class="pub-status"><span data-lang="en">Accepted</span><span data-lang="zh">已录用</span></span></div><div class="pub-body"><h3><a href="https://openreview.net/forum?id=E7fGqtLHtz" target="_blank" rel="noopener noreferrer">PAUA-Net: A Prototype-Anchored and Uncertainty-Aware Network for Low-Overlap Point Cloud Registration</a></h3><p class="pub-authors">Yuwen Bu, Dongbo Yu, Chenglin Ye, <b>Yidan Huang</b>, Jun Xiao, Ying Wang</p><div class="pub-links"><a href="https://openreview.net/forum?id=E7fGqtLHtz" target="_blank" rel="noopener noreferrer">OpenReview <span aria-hidden="true">↗</span></a><a href="https://ginkgobilobalx.github.io/PAUA-Net/" target="_blank" rel="noopener noreferrer"><span data-lang="en">Project</span><span data-lang="zh">项目</span> <span aria-hidden="true">↗</span></a></div></div><div class="pub-role"><span data-lang="en">Fourth author</span><span data-lang="zh">第四作者</span></div></article>
+<article class="pub" id="pub-joyfrontbench" data-status="preprint" data-groups="all other"><div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-status"><span data-lang="en">Preprint</span><span data-lang="zh">预印本</span></span></div><div class="pub-body"><h3><a href="https://arxiv.org/abs/2611.14952" target="_blank" rel="noopener noreferrer">JoyFrontBench: Evaluating Front-End Coding Agents through Goal-Oriented Acceptance Contracts</a></h3><p class="pub-authors">Xiaoyi Qiao, Yicheng Wang, Jianan Lin, Xiaoyang Ji, Dongyi Lv, <b>Yidan Huang</b>, Shi Suo, Shiying Fan, Nan Duan, Jiaqi Wang</p><div class="pub-links"><a href="https://arxiv.org/abs/2611.14952" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://arxiv.org/pdf/2611.14952" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span></a></div></div><div class="pub-role"><span data-lang="en">Core contributor</span><span data-lang="zh">核心贡献者</span></div></article>
+<article class="pub" id="pub-joyai" data-status="report" data-groups="all other"><div class="pub-meta"><span class="pub-venue">arXiv 2026</span><span class="pub-status"><span data-lang="en">Technical report</span><span data-lang="zh">技术报告</span></span></div><div class="pub-body"><h3><a href="https://arxiv.org/abs/2604.03044" target="_blank" rel="noopener noreferrer">JoyAI-LLM Flash: Advancing Mid-Scale LLMs with Token Efficiency</a></h3><p class="pub-authors">Aichen Cai et al., including <b>Yidan Huang</b></p><div class="pub-links"><a href="https://arxiv.org/abs/2604.03044" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/jdopensource/JoyAI-LLM-Flash" target="_blank" rel="noopener noreferrer"><span data-lang="en">Model</span><span data-lang="zh">模型</span> <span aria-hidden="true">↗</span></a></div></div><div class="pub-role"><span data-lang="en">Contributor</span><span data-lang="zh">贡献者</span></div></article>
+<article class="pub" id="pub-eggs" data-status="published" data-groups="all other"><div class="pub-meta"><span class="pub-venue">Foods 2024</span><span class="pub-status"><span data-lang="en">Published</span><span data-lang="zh">已发表</span></span></div><div class="pub-body"><h3><a href="https://doi.org/10.3390/foods13152313" target="_blank" rel="noopener noreferrer">Robust Detection of Cracked Eggs Using a Multi-Domain Training Method for Practical Egg Production</a></h3><p class="pub-authors">Yuxuan Cheng, <b>Yidan Huang</b>, Jingjing Zhang, Xuehong Zhang, Qiaohua Wang, Wei Fan</p><div class="pub-links"><a href="https://doi.org/10.3390/foods13152313" target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a></div></div><div class="pub-role"><span data-lang="en">Second author</span><span data-lang="zh">第二作者</span></div></article>
+<article class="pub" id="pub-pv" data-status="published" data-groups="all other"><div class="pub-meta"><span class="pub-venue">ICCEA 2024 · IEEE</span><span class="pub-status"><span data-lang="en">Published</span><span data-lang="zh">已发表</span></span></div><div class="pub-body"><h3><a href="https://doi.org/10.1109/ICCEA62105.2024.10604113" target="_blank" rel="noopener noreferrer">A Study of a Photovoltaic Power Prediction Method Combining BiLSTM and GWO</a></h3><p class="pub-authors">Xiaokang Gui, Lewen Tan, <b>Yidan Huang</b></p><div class="pub-links"><a href="https://doi.org/10.1109/ICCEA62105.2024.10604113" target="_blank" rel="noopener noreferrer">DOI <span aria-hidden="true">↗</span></a></div></div><div class="pub-role"><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></div></article>
+      </div>
+      <button class="show-all" type="button" data-filter="all"><span data-lang="en">Show all 11 publications and reports</span><span data-lang="zh">查看全部 11 篇论文与报告</span> <span aria-hidden="true">↓</span></button>
+    </section>
+
+    <section class="releases wrap" aria-labelledby="release-title">
+      <div class="section-head">
+        <h2 id="release-title"><span data-lang="en">Open releases</span><span data-lang="zh">开源工作</span></h2>
+        <a class="text-link" href="/work/"><span data-lang="en">All research</span><span data-lang="zh">全部研究</span> →</a>
+      </div>
+      <div class="release-list">
+        <article>
+          <span class="eyebrow"><span data-lang="en">Foundation model</span><span data-lang="zh">基座模型</span></span>
+          <h3>JoyAI-LLM Flash</h3>
+          <p><span data-lang="en">I contributed to post-training and evaluation for this open mixture-of-experts model, with 48B parameters and about 2.7B active per token.</span><span data-lang="zh">我参与了这款开源混合专家模型的后训练与评测。模型总参数量为 48B，每个 token 激活约 2.7B 参数。</span></p>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2604.03044" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/jdopensource/JoyAI-LLM-Flash" target="_blank" rel="noopener noreferrer"><span data-lang="en">Model</span><span data-lang="zh">模型</span> <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article>
+          <span class="eyebrow"><span data-lang="en">Benchmark &amp; tools</span><span data-lang="zh">评测基准与工具</span></span>
+          <h3>SVI-Bench</h3>
+          <p><span data-lang="en">We built InteractFlow to record what a video assistant sees, when it speaks, and when it stays silent across 75 tasks.</span><span data-lang="zh">我们开发了 InteractFlow，在 75 个流式视频任务中同步记录助手看到的画面、开口的时机和保持沉默的片段。</span></p>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2612.20777" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://yidanhai.github.io/SVI-Bench/" target="_blank" rel="noopener noreferrer"><span data-lang="en">Project</span><span data-lang="zh">项目</span> <span aria-hidden="true">↗</span></a><a href="https://github.com/YidanHAI/SVI-Bench" target="_blank" rel="noopener noreferrer"><span data-lang="en">Code</span><span data-lang="zh">代码</span> <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/datasets/Danmel02/SVI-bench" target="_blank" rel="noopener noreferrer"><span data-lang="en">Dataset</span><span data-lang="zh">数据集</span> <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article>
+          <span class="eyebrow"><span data-lang="en">Code &amp; weights</span><span data-lang="zh">代码与模型权重</span></span>
+          <h3>TEAL</h3>
+          <p><span data-lang="en">I designed a way to turn fixed text, audio and visual features into tokens, so we could compare models using exactly the same inputs.</span><span data-lang="zh">我设计了将固定的文本、音频和视觉特征转为 token 的接口，让不同模型能在相同输入下做对照实验。</span></p>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2612.20841" target="_blank" rel="noopener noreferrer">arXiv <span aria-hidden="true">↗</span></a><a href="https://github.com/YidanHAI/TEAL" target="_blank" rel="noopener noreferrer"><span data-lang="en">Code</span><span data-lang="zh">代码</span> <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/Danmel02/TEAL" target="_blank" rel="noopener noreferrer"><span data-lang="en">Weights</span><span data-lang="zh">权重</span> <span aria-hidden="true">↗</span></a></div>
+        </article>
       </div>
     </section>
 
-    <section class="stats wrap" aria-label="At a glance">
-      <div class="stat" data-reveal><strong>8</strong><span data-lang="en">manuscripts under review at ICLR 2027 (6) and AAAI 2027 (2)</span><span data-lang="zh">篇在审稿件：ICLR 2027 六篇，AAAI 2027 两篇</span></div>
-      <div class="stat" data-reveal><strong>6</strong><span data-lang="en">as first or co-first author</span><span data-lang="zh">篇为第一或共同第一作者</span></div>
-      <div class="stat" data-reveal><strong>4</strong><span data-lang="en">arXiv papers: ClueFlow, JoyFrontBench, SearchAuditor, JoyAI-LLM Flash</span><span data-lang="zh">篇 arXiv 论文：ClueFlow、JoyFrontBench、SearchAuditor、JoyAI-LLM Flash</span></div>
-      <div class="stat" data-reveal><strong>2</strong><span data-lang="en">open-source releases: SVI-Bench / InteractFlow and SearchAuditor</span><span data-lang="zh">个开源项目：SVI-Bench / InteractFlow 与 SearchAuditor</span></div>
-    </section>
-
-    <section class="news wrap" id="news">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">News</span><span data-lang="zh">近期动态</span></p>
-        <h2><span data-lang="en">What's new</span><span data-lang="zh">最新进展</span></h2>
-      </div>
-      <ol class="news-list" data-reveal>
-        <li><time>2026.11</time><p><span data-lang="en">Finished author responses for all ICLR 2027 and AAAI 2027 submissions. Waiting for final decisions.</span><span data-lang="zh">完成全部 ICLR 2027 与 AAAI 2027 投稿的 rebuttal，等待最终结果。</span></p></li>
-        <li><time>2026.11</time><p><span data-lang="en"><strong>JoyFrontBench</strong> is on arXiv: evaluating front-end coding agents through goal-oriented acceptance contracts, with 100 problems from practitioner requirements. I am a Core Contributor.</span><span data-lang="zh"><strong>JoyFrontBench</strong> 发布于 arXiv：以目标导向的验收契约评测前端编程智能体，包含 100 个源自真实需求的前端开发问题。本人为 Core Contributor。</span> <a href="https://arxiv.org/abs/2611.14952" target="_blank" rel="noopener noreferrer">arXiv:2611.14952 ↗</a></p></li>
-        <li><time>2026.10</time><p><span data-lang="en"><strong>ClueFlow</strong> is on arXiv: learning long-horizon search through attributed research-state transitions.</span><span data-lang="zh"><strong>ClueFlow</strong> 已发布于 arXiv：基于可归因研究状态转移学习长程搜索。</span> <a href="https://arxiv.org/abs/2610.25980" target="_blank" rel="noopener noreferrer">arXiv:2610.25980 ↗</a></p></li>
-        <li><time>2026.09</time><p><span data-lang="en">Six manuscripts submitted to ICLR 2027: ACTS, CATER, SP-OPD, CrystalBind, ClueFlow and SVI-Bench.</span><span data-lang="zh">六篇稿件投稿 ICLR 2027：ACTS、CATER、SP-OPD、CrystalBind、ClueFlow 与 SVI-Bench。</span></p></li>
-        <li><time>2026.08</time><p><span data-lang="en"><strong>SearchAuditor</strong> is on arXiv, with a benchmark of 1,243 failed search-agent trajectories.</span><span data-lang="zh"><strong>SearchAuditor</strong> 发布于 arXiv，包含 1,243 条搜索智能体失败轨迹的评测基准。</span> <a href="https://arxiv.org/abs/2608.05212" target="_blank" rel="noopener noreferrer">arXiv:2608.05212 ↗</a></p></li>
-        <li><time>2026.04</time><p><span data-lang="en">The <strong>JoyAI-LLM Flash</strong> technical report and open model (48B total / ~2.7B active MoE) are released.</span><span data-lang="zh"><strong>JoyAI-LLM Flash</strong> 技术报告与开源模型发布（总参数 48B / 激活约 2.7B 的 MoE）。</span> <a href="https://arxiv.org/abs/2604.03044" target="_blank" rel="noopener noreferrer">arXiv:2604.03044 ↗</a></p></li>
-        <li><time>2026.01</time><p><span data-lang="en">Joined JD Explore Academy as an LLM algorithm intern.</span><span data-lang="zh">加入京东探索研究院，担任大模型算法实习生。</span></p></li>
-      </ol>
-    </section>
-
-    <section class="projects section-dark" id="research">
-      <div class="wrap">
-        <div class="section-head section-head-split" data-reveal>
-          <div>
-            <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span><span data-lang="en">Selected research</span><span data-lang="zh">代表研究</span></p>
-            <h2><span data-lang="en">Reasoning, agents, and<br>multimodal systems.</span><span data-lang="zh">推理、智能体<br>与多模态系统。</span></h2>
-          </div>
-          <a class="text-link text-link-light" href="/work/"><span data-lang="en">Read every research story</span><span data-lang="zh">查看全部研究故事</span> <span aria-hidden="true">→</span></a>
+    <div class="more wrap">
+      <section aria-labelledby="path-title">
+        <div class="section-head">
+          <h2 id="path-title"><span data-lang="en">Experience</span><span data-lang="zh">教育与经历</span></h2>
+          <a class="text-link" href="/about/"><span data-lang="en">About me</span><span data-lang="zh">关于我</span> →</a>
         </div>
-        <div class="bento">
-          <a class="project-card project-wide" href="/work/#acts" data-reveal>
-            <div class="cover cover-acts" aria-hidden="true"><span class="cover-label">EVIDENCE GRAPH</span><div class="flow"><i>source</i><b></b><i>clue</i><b></b><i>search</i><b></b><i>evidence</i><b></b><i>answer</i></div></div>
-            <div class="project-body"><div class="project-meta"><span>ICLR 2027 · Under review</span><span class="chip-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></div><h3>ACTS</h3><p><span data-lang="en">Design the path to evidence before writing the question, so search agents learn step-by-step evidence gathering rather than one-shot answers.</span><span data-lang="zh">先设计证据如何被发现，再生成问题，让搜索智能体学会逐步取证，而不是一次检索就作答。</span></p></div>
-          </a>
-          <a class="project-card" href="/work/#clueflow" data-reveal>
-            <div class="cover cover-clueflow" aria-hidden="true"><span class="cover-label">SOURCE → STATE → FINAL</span><div class="ledger"><i></i><i></i><i></i><i></i></div></div>
-            <div class="project-body"><div class="project-meta"><span>arXiv · ICLR 2027 under review</span><span class="chip-new">arXiv</span></div><h3>ClueFlow</h3><p><span data-lang="en">Attributed research-state transitions guide both SFT and turn-level PPO for long-horizon search.</span><span data-lang="zh">以可归因的研究状态转移同时指导 SFT 与逐轮 PPO，学习长程搜索。</span></p></div>
-          </a>
-          <a class="project-card" href="/work/#cater" data-reveal>
-            <div class="cover cover-cater" aria-hidden="true"><span class="cover-label">COMPETENCE ROUTING</span><div class="bars"><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:62%"></i><i style="--h:38%"></i></div></div>
-            <div class="project-body"><div class="project-meta"><span>ICLR 2027 · Under review</span><span class="chip-role"><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></div><h3>CATER</h3><p><span data-lang="en">Route each problem by the student's current competence: RL where it is uncertain, concise self-distillation where it is reliable.</span><span data-lang="zh">按学生当前能力分配训练：不稳定时用强化学习，稳定后用简洁自蒸馏压缩推理。</span></p></div>
-          </a>
-          <a class="project-card" href="/work/#sp-opd" data-reveal>
-            <div class="cover cover-spopd" aria-hidden="true"><span class="cover-label">TEACHER ⟂ VERIFIER</span><div class="dist"><i style="--h:70%"></i><i style="--h:35%"></i><i class="hit" style="--h:58%"></i><i style="--h:22%"></i><i style="--h:44%"></i></div></div>
-            <div class="project-body"><div class="project-meta"><span>ICLR 2027 · Under review</span><span class="chip-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></div><h3>SP-OPD</h3><p><span data-lang="en">KL-project the teacher so on-policy distillation stops suppressing verifier-accepted tokens.</span><span data-lang="zh">用 KL 投影修正教师分布，让在线蒸馏不再压低通过验证的正确轨迹。</span></p></div>
-          </a>
-          <a class="project-card" href="/work/#crystalbind" data-reveal>
-            <div class="cover cover-crystal" aria-hidden="true"><span class="cover-label">WHEN DOES BINDING SET?</span><div class="orbs"><i></i><i></i></div></div>
-            <div class="project-body"><div class="project-meta"><span>ICLR 2027 · Under review</span><span class="chip-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></div><h3>CrystalBind</h3><p><span data-lang="en">Diagnose when attribute binding crystallizes during denoising, then guide it at inference time without new weights.</span><span data-lang="zh">诊断属性绑定在去噪中何时定型，并在推理时引导，无需训练新权重。</span></p></div>
-          </a>
-          <a class="project-card" href="/work/#teal" data-reveal>
-            <div class="cover cover-teal" aria-hidden="true"><span class="cover-label">TYPED EVIDENCE SLOTS</span><div class="slots"><i>T</i><i>A</i><i>V</i><i>∅</i></div></div>
-            <div class="project-body"><div class="project-meta"><span>AAAI 2027 · Under review</span><span class="chip-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></div><h3>TEAL</h3><p><span data-lang="en">Can token backbones actually read fixed affective features? An interface and a set of controls to find out.</span><span data-lang="zh">token 骨干能否真正读懂固定的情感特征？用新的接口与对照实验来回答。</span></p></div>
-          </a>
-          <a class="project-card" href="/work/#searchauditor" data-reveal>
-            <div class="cover cover-auditor" aria-hidden="true"><span class="cover-label">FIRST CRITICAL ERROR</span><div class="trace"><i></i><i></i><i></i><i class="err"></i><i></i><i></i></div></div>
-            <div class="project-body"><div class="project-meta"><span>arXiv · AAAI 2027 under review</span><span class="chip-new">arXiv</span></div><h3>SearchAuditor</h3><p><span data-lang="en">Localize, attribute, and repair failures in long search trajectories with evidence-grounded auditing.</span><span data-lang="zh">以证据锚定的审计，定位、归因并修复长程搜索轨迹中的失败。</span></p></div>
-          </a>
-          <a class="project-card" href="/work/#svibench" data-reveal>
-            <div class="cover cover-svi" aria-hidden="true"><span class="cover-label">SPEAK · STAY SILENT · REMEMBER</span><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-            <div class="project-body"><div class="project-meta"><span>ICLR 2027 · Under review</span><span class="chip-role"><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></div><h3>SVI-Bench</h3><p><span data-lang="en">Evaluate the interaction trajectory users experience in streaming video, with replayable InteractFlow traces.</span><span data-lang="zh">评估用户在流式视频中实际感受到的交互轨迹，并保留可复看的 InteractFlow 记录。</span></p></div>
-          </a>
+        <div class="history">
+          <div><time datetime="2026-01">2026 —</time><p><strong><span data-lang="en">JD Explore Academy</span><span data-lang="zh">京东探索研究院</span></strong><span data-lang="en">LLM algorithm intern · Post-training</span><span data-lang="zh">大模型算法实习生 · 后训练</span></p></div>
+          <div><time datetime="2025">2025 — 2028</time><p><strong><span data-lang="en">Institute of Automation, CAS / UCAS</span><span data-lang="zh">中国科学院自动化研究所 / 中国科学院大学</span></strong><span data-lang="en">M.S. candidate in Computer Application Technology</span><span data-lang="zh">计算机应用技术 · 硕士研究生</span></p></div>
+          <div><time datetime="2021">2021 — 2025</time><p><strong><span data-lang="en">Huazhong Agricultural University</span><span data-lang="zh">华中农业大学</span></strong><span data-lang="en">B.S. in Information &amp; Computing Science · Rank 1/102</span><span data-lang="zh">信息与计算科学 · 学士 · 专业排名 1/102</span></p></div>
         </div>
-      </div>
-    </section>
-
-    <section class="publications wrap" id="publications">
-      <div class="section-head section-head-split" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">Publications</span><span data-lang="zh">论文成果</span></p>
-          <h2><span data-lang="en">Papers &amp; preprints</span><span data-lang="zh">论文与预印本</span></h2>
+      </section>
+      <section aria-labelledby="writing-title">
+        <div class="section-head">
+          <h2 id="writing-title"><span data-lang="en">Research notes</span><span data-lang="zh">研究手记</span></h2>
+          <a class="text-link" href="/writing/"><span data-lang="en">All notes</span><span data-lang="zh">全部手记</span> →</a>
         </div>
-        <div class="pub-filter" role="group" aria-label="Filter publications">
-          <button type="button" data-filter="all" aria-pressed="true"><span data-lang="en">All</span><span data-lang="zh">全部</span></button>
-          <button type="button" data-filter="review" aria-pressed="false"><span data-lang="en">Under review</span><span data-lang="zh">在审</span></button>
-          <button type="button" data-filter="preprint" aria-pressed="false"><span data-lang="en">Preprints</span><span data-lang="zh">预印本</span></button>
-          <button type="button" data-filter="published" aria-pressed="false"><span data-lang="en">Published</span><span data-lang="zh">已发表</span></button>
+        <div class="notes">
+          <a href="/writing/evidence-paths/"><small>ACTS</small><span data-lang="en">A hard question is not necessarily a hard search</span><span data-lang="zh">难题，不一定需要难搜索</span></a>
+          <a href="/writing/reasoning-budget/"><small>CATER</small><span data-lang="en">When should a model stop thinking?</span><span data-lang="zh">模型什么时候该少想一步？</span></a>
+          <a href="/writing/streaming-interaction/"><small>SVI-Bench</small><span data-lang="en">The unit of video interaction is a trajectory</span><span data-lang="zh">流式视频评测，该看整段交互</span></a>
         </div>
-      </div>
-      <div class="pub-list">
-<article class="pub" id="pub-acts" data-status="review" data-topic="agents"><span class="pub-index">01</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-review"><span data-lang="en">Under review</span><span data-lang="zh">在审</span></span><span class="pub-venue">ICLR 2027</span><span class="pub-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></div><h3>ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents</h3><p class="pub-authors"><span data-lang="en">Anonymous submission · author list withheld during review</span><span data-lang="zh">双盲评审中 · 暂不公开作者列表</span></p><div class="pub-links"><a href="/work/#acts">Story</a><a href="/writing/evidence-paths/">Note</a></div></div></article>
-<article class="pub" id="pub-cater" data-status="review" data-topic="reasoning"><span class="pub-index">02</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-review"><span data-lang="en">Under review</span><span data-lang="zh">在审</span></span><span class="pub-venue">ICLR 2027</span><span class="pub-role"><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></div><h3>CATER: Competence-Adaptive Training for Efficient Reasoning</h3><p class="pub-authors"><span data-lang="en">Anonymous submission · author list withheld during review</span><span data-lang="zh">双盲评审中 · 暂不公开作者列表</span></p><div class="pub-links"><a href="/work/#cater">Story</a><a href="/writing/reasoning-budget/">Note</a></div></div></article>
-<article class="pub" id="pub-sp-opd" data-status="review" data-topic="reasoning"><span class="pub-index">03</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-review"><span data-lang="en">Under review</span><span data-lang="zh">在审</span></span><span class="pub-venue">ICLR 2027</span><span class="pub-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></div><h3>When Teachers Conflict with Verifiers: Support-Preserving On-Policy Distillation</h3><p class="pub-authors"><span data-lang="en">Anonymous submission · author list withheld during review</span><span data-lang="zh">双盲评审中 · 暂不公开作者列表</span></p><div class="pub-links"><a href="/work/#sp-opd">Story</a><a href="/writing/teacher-verifier-conflict/">Note</a></div></div></article>
-<article class="pub" id="pub-clueflow" data-status="preprint" data-topic="agents"><span class="pub-index">04</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-preprint"><span data-lang="en">Preprint</span><span data-lang="zh">预印本</span></span><span class="pub-venue">arXiv 2026 · ICLR 2027 under review</span><span class="pub-role"><span data-lang="en">Third author</span><span data-lang="zh">第三作者</span></span></div><h3>ClueFlow: Learning Long-Horizon Search through Attributed Research-State Transitions</h3><p class="pub-authors">Yicheng Wang, Wentao Tan, <b>Yidan Huang</b>, Yifei Liu, Qiong Cao</p><div class="pub-links"><a href="https://arxiv.org/abs/2610.25980" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2610.25980" target="_blank" rel="noopener noreferrer">PDF</a><a href="/work/#clueflow">Story</a></div></div></article>
-<article class="pub" id="pub-crystalbind" data-status="review" data-topic="multimodal"><span class="pub-index">05</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-review"><span data-lang="en">Under review</span><span data-lang="zh">在审</span></span><span class="pub-venue">ICLR 2027</span><span class="pub-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></div><h3>Binding Crystallization: Diagnosing and Guiding Attribute Assignment in Text-to-Image Diffusion</h3><p class="pub-authors"><span data-lang="en">Anonymous submission · author list withheld during review</span><span data-lang="zh">双盲评审中 · 暂不公开作者列表</span></p><div class="pub-links"><a href="/work/#crystalbind">Story</a><a href="/writing/attribute-binding/">Note</a></div></div></article>
-<article class="pub" id="pub-svibench" data-status="review" data-topic="multimodal"><span class="pub-index">06</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-review"><span data-lang="en">Under review</span><span data-lang="zh">在审</span></span><span class="pub-venue">ICLR 2027</span><span class="pub-role"><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></div><h3>SVI-Bench: Evaluating Human-Perceived Interaction Trajectories in Streaming Video Systems</h3><p class="pub-authors"><span data-lang="en">Anonymous submission · author list withheld during review</span><span data-lang="zh">双盲评审中 · 暂不公开作者列表</span></p><div class="pub-links"><a href="https://yidanhai.github.io/SVIbench-project-page/" target="_blank" rel="noopener noreferrer">Project</a><a href="https://github.com/YidanHAI/VL-Interaction-interactflow" target="_blank" rel="noopener noreferrer">Code</a><a href="/writing/streaming-interaction/">Note</a></div></div></article>
-<article class="pub" id="pub-teal" data-status="review" data-topic="multimodal"><span class="pub-index">07</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-review"><span data-lang="en">Under review</span><span data-lang="zh">在审</span></span><span class="pub-venue">AAAI 2027</span><span class="pub-role"><span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></div><h3>Can Token Backbones Read Fixed Affective Features?</h3><p class="pub-authors"><span data-lang="en">Anonymous submission · author list withheld during review</span><span data-lang="zh">双盲评审中 · 暂不公开作者列表</span></p><div class="pub-links"><a href="/work/#teal">Story</a><a href="/writing/feature-interface/">Note</a></div></div></article>
-<article class="pub" id="pub-searchauditor" data-status="preprint" data-topic="agents"><span class="pub-index">08</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-preprint"><span data-lang="en">Preprint</span><span data-lang="zh">预印本</span></span><span class="pub-venue">arXiv 2026 · AAAI 2027 under review</span><span class="pub-role"><span data-lang="en">Third author</span><span data-lang="zh">第三作者</span></span></div><h3>SearchAuditor: Auditing and Attributing Failures in Long-Horizon Search Agents</h3><p class="pub-authors">Zhixiang Liang, Yifei Liu, <b>Yidan Huang</b>, Haozhe Zhao, Beichen Huang, Jiaqi Wang, Nan Duan, Qiong Cao</p><div class="pub-links"><a href="https://arxiv.org/abs/2608.05212" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://github.com/lzzzx666/SearchAuditor" target="_blank" rel="noopener noreferrer">Code</a><a href="/work/#searchauditor">Story</a></div></div></article>
-<article class="pub" id="pub-joyfrontbench" data-status="preprint" data-topic="agents"><span class="pub-index">09</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-preprint"><span data-lang="en">Preprint</span><span data-lang="zh">预印本</span></span><span class="pub-venue">arXiv 2026</span><span class="pub-role"><span data-lang="en">Core Contributor</span><span data-lang="zh">Core Contributor</span></span></div><h3>JoyFrontBench: Evaluating Front-End Coding Agents through Goal-Oriented Acceptance Contracts</h3><p class="pub-authors">Xiaoyi Qiao, Yicheng Wang, Jianan Lin, Xiaoyang Ji, Dongyi Lv, <b>Yidan Huang</b>, Shi Suo, Shiying Fan, Nan Duan, Jiaqi Wang</p><div class="pub-links"><a href="https://arxiv.org/abs/2611.14952" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://arxiv.org/pdf/2611.14952" target="_blank" rel="noopener noreferrer">PDF</a></div></div></article>
-<article class="pub" id="pub-joyai" data-status="preprint" data-topic="foundation"><span class="pub-index">10</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-preprint"><span data-lang="en">Preprint</span><span data-lang="zh">预印本</span></span><span class="pub-venue">Technical report · arXiv 2026</span><span class="pub-role"><span data-lang="en">Contributor</span><span data-lang="zh">Contributor</span></span></div><h3>JoyAI-LLM Flash: Advancing Mid-Scale LLMs with Token Efficiency</h3><p class="pub-authors">Aichen Cai et al., including <b>Yidan Huang</b></p><div class="pub-links"><a href="https://arxiv.org/abs/2604.03044" target="_blank" rel="noopener noreferrer">arXiv</a><a href="https://huggingface.co/jdopensource/JoyAI-LLM-Flash" target="_blank" rel="noopener noreferrer">Model</a></div></div></article>
-<article class="pub" id="pub-eggs" data-status="published" data-topic="vision"><span class="pub-index">11</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-published"><span data-lang="en">Published</span><span data-lang="zh">已发表</span></span><span class="pub-venue">Foods 2024</span><span class="pub-role"><span data-lang="en">Second author</span><span data-lang="zh">第二作者</span></span></div><h3>Robust Detection of Cracked Eggs Using a Multi-Domain Training Method for Practical Egg Production</h3><p class="pub-authors">Yuxuan Cheng, <b>Yidan Huang</b>, Jingjing Zhang, Xuehong Zhang, Qiaohua Wang, Wei Fan</p><div class="pub-links"><a href="https://doi.org/10.3390/foods13152313" target="_blank" rel="noopener noreferrer">DOI</a></div></div></article>
-<article class="pub" id="pub-pv" data-status="published" data-topic="forecasting"><span class="pub-index">12</span><div class="pub-body"><div class="pub-tags"><span class="pub-status pub-status-published"><span data-lang="en">Published</span><span data-lang="zh">已发表</span></span><span class="pub-venue">ICCEA 2024 · IEEE</span><span class="pub-role"><span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></div><h3>A Study of a Photovoltaic Power Prediction Method Combining BiLSTM and GWO</h3><p class="pub-authors">Xiaokang Gui, Lewen Tan, <b>Yidan Huang</b></p><div class="pub-links"><a href="https://doi.org/10.1109/ICCEA62105.2024.10604113" target="_blank" rel="noopener noreferrer">DOI</a></div></div></article>
-      </div>
-      <p class="pub-footnote"><span data-lang="en">Under-review papers are listed by title and my author role only. Their status will be updated when decisions are announced.</span><span data-lang="zh">在审论文只列标题与本人署名位次，录用结果公布后更新。</span></p>
-    </section>
-
-    <section class="experience-band">
-      <div class="wrap experience-grid">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">Experience</span><span data-lang="zh">经历</span></p>
-          <h2><span data-lang="en">From data to deployed models.</span><span data-lang="zh">从数据，到交付的模型。</span></h2>
-          <a class="text-link" href="/about/"><span data-lang="en">More about me</span><span data-lang="zh">了解更多</span> <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="timeline" data-reveal>
-          <div class="timeline-item"><time>2026.01 —</time><div><h3><span data-lang="en">JD Explore Academy</span><span data-lang="zh">京东探索研究院</span></h3><p class="timeline-role"><span data-lang="en">LLM Algorithm Intern</span><span data-lang="zh">大模型算法实习生</span></p><p><span data-lang="en">Work on LLM post-training — data, SFT, preference optimization and RL — and on search agents and their evaluation. Contributor to the open JoyAI-LLM Flash model.</span><span data-lang="zh">从事大模型后训练（数据、SFT、偏好优化与强化学习）以及搜索智能体与评测相关工作；参与开源模型 JoyAI-LLM Flash。</span></p></div></div>
-          <div class="timeline-item"><time>2025 — 2028</time><div><h3><span data-lang="en">Institute of Automation, CAS / UCAS</span><span data-lang="zh">中国科学院自动化研究所 / 中国科学院大学</span></h3><p class="timeline-role"><span data-lang="en">M.S., Computer Application Technology</span><span data-lang="zh">计算机应用技术 硕士</span></p></div></div>
-          <div class="timeline-item"><time>2021 — 2025</time><div><h3><span data-lang="en">Huazhong Agricultural University</span><span data-lang="zh">华中农业大学</span></h3><p class="timeline-role"><span data-lang="en">B.S., Information &amp; Computing Science</span><span data-lang="zh">信息与计算科学 学士</span></p><p><span data-lang="en">GPA 3.92/4.00 · Rank 1/102 · National Scholarship (×2)</span><span data-lang="zh">GPA 3.92/4.00 · 专业排名 1/102 · 两次国家奖学金</span></p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="writing-preview wrap">
-      <div class="section-head section-head-split" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">Field notes</span><span data-lang="zh">研究手记</span></p>
-          <h2><span data-lang="en">Writing</span><span data-lang="zh">写作</span></h2>
-        </div>
-        <a class="text-link" href="/writing/"><span data-lang="en">All notes</span><span data-lang="zh">全部文章</span> <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="note-grid">
-        <a class="note-card" href="/writing/persistent-state/" data-reveal><span class="note-topic">AGENT STATE</span><h3><span data-lang="en">A search agent needs a ledger, not a longer transcript</span><span data-lang="zh">搜索智能体需要一本账，而非更长的对话</span></h3><span class="note-foot">ClueFlow <span aria-hidden="true">→</span></span></a>
-        <a class="note-card" href="/writing/reasoning-budget/" data-reveal><span class="note-topic">REASONING</span><h3><span data-lang="en">When should a model stop thinking?</span><span data-lang="zh">模型什么时候该少想一步？</span></h3><span class="note-foot">CATER <span aria-hidden="true">→</span></span></a>
-        <a class="note-card" href="/writing/teacher-verifier-conflict/" data-reveal><span class="note-topic">DISTILLATION</span><h3><span data-lang="en">When the teacher disagrees with a correct answer</span><span data-lang="zh">教师与正确解答意见相左时</span></h3><span class="note-foot">SP-OPD <span aria-hidden="true">→</span></span></a>
-      </div>
-    </section>
+      </section>
+    </div>
 
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-cta">
-        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span><span data-lang="en">Let's talk</span><span data-lang="zh">保持联系</span></p>
-        <h2><span data-lang="en">Open to research collaboration<br>and good questions.</span><span data-lang="zh">欢迎交流合作，<br>也欢迎好问题。</span></h2>
-        <a class="footer-mail" href="mailto:huangyidan2025@ia.ac.cn">huangyidan2025@ia.ac.cn <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-id"><strong>Yidan Huang · 黄一丹</strong><span data-lang="en">LLM post-training · Reasoning · Search agents · Multimodal</span><span data-lang="zh">大模型后训练 · 推理 · 搜索智能体 · 多模态</span></p>
-        <div class="footer-links">
-          <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
-          <a href="/cv/">CV</a>
-          <a href="/feed.xml">RSS</a>
-        </div>
-        <p class="copyright">© <span id="year">2026</span> Yidan Huang · <span data-lang="en">Updated 2026-11-24</span><span data-lang="zh">更新于 2026-11-24</span></p>
+  <footer class="site-footer wrap">
+    <div class="footer-contact">
+      <span data-lang="en">Get in touch</span><span data-lang="zh">联系我</span>
+      <a href="mailto:huangyidan2025@ia.ac.cn">huangyidan2025@ia.ac.cn <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Yidan Huang <span class="footer-date">/ <span data-lang="en">Updated 2026-12-18</span><span data-lang="zh">更新于 2026-12-18</span></span></p>
+      <div class="footer-links">
+        <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a href="/cv/">CV</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="#top"><span data-lang="en">Back to top</span><span data-lang="zh">回到顶部</span> ↑</a>
       </div>
     </div>
   </footer>

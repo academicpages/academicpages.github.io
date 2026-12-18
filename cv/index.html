@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#fcfcfa">
   <meta name="author" content="Yidan Huang">
-  <meta name="description" content="Yidan Huang’s public CV: research projects, manuscripts under review at ICLR and AAAI 2027, experience, and publications.">
+  <meta name="description" content="Yidan Huang’s bilingual CV: research, academic background, open models and papers accepted at ICLR and AAAI 2027.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Yidan Huang">
   <meta property="og:title" content="Curriculum Vitae — Yidan Huang">
-  <meta property="og:description" content="Yidan Huang’s public CV: research projects, manuscripts under review at ICLR and AAAI 2027, experience, and publications.">
+  <meta property="og:description" content="Yidan Huang’s bilingual CV: research, academic background, open models and papers accepted at ICLR and AAAI 2027.">
   <meta property="og:url" content="https://yidanhai.github.io/cv/">
   <meta property="og:image" content="https://yidanhai.github.io/assets/img/og-cover.png">
+  <meta property="og:image:alt" content="Yidan Huang 黄一丹 — LLM post-training, search agents and multimodal interaction">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://yidanhai.github.io/cv/">
   <link rel="alternate" type="application/rss+xml" title="Yidan Huang — Writing" href="/feed.xml">
@@ -20,29 +21,41 @@
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
-  <script>try{var q=new URLSearchParams(location.search).get("lang");if(q==="zh"||q==="en")localStorage.setItem("yidan-lang",q);if(localStorage.getItem("yidan-lang")==="zh"){document.documentElement.classList.add("lang-zh");document.documentElement.lang="zh-CN"}}catch(e){}</script>
+  <script>
+    (() => {
+      let language = new URLSearchParams(location.search).get("lang");
+      if (!["en", "zh"].includes(language)) {
+        try { language = localStorage.getItem("yidan-lang"); } catch {}
+      }
+      if (language === "zh" || (!language && navigator.language.startsWith("zh"))) {
+        document.documentElement.classList.add("lang-zh");
+        document.documentElement.lang = "zh-CN";
+      }
+    })();
+  </script>
   <script src="/assets/js/site.js" defer></script>
   <title>Curriculum Vitae — Yidan Huang</title>
 </head>
-<body class="inner-page cv-page" data-current="cv">
+<body id="top" class="inner-page cv-page" data-current="cv">
   <a class="skip-link" href="#main"><span data-lang="en">Skip to content</span><span data-lang="zh">跳转到正文</span></a>
-  <header class="site-header" id="top">
-    <div class="header-inner">
+  <header class="site-header">
+    <div class="header-inner wrap">
       <a class="brand" href="/" aria-label="Yidan Huang — Home">
-        <span class="brand-mark" aria-hidden="true">YH</span>
-        <span class="brand-copy">Yidan Huang<small>黄一丹</small></span>
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="/assets/img/favicon.svg#mark"/></svg>
+        <span>Yidan Huang</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="/" data-nav="home"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
-        <a href="/#publications" data-nav="publications"><span data-lang="en">Papers</span><span data-lang="zh">论文</span></a>
+        <a href="/#publications" data-nav="publications"><span data-lang="en">Publications</span><span data-lang="zh">论文</span></a>
         <a href="/work/" data-nav="work"><span data-lang="en">Research</span><span data-lang="zh">研究</span></a>
         <a href="/writing/" data-nav="writing"><span data-lang="en">Writing</span><span data-lang="zh">写作</span></a>
         <a href="/about/" data-nav="about"><span data-lang="en">About</span><span data-lang="zh">关于</span></a>
-        <a href="/cv/" data-nav="cv"><span data-lang="en">CV</span><span data-lang="zh">简历</span></a>
       </nav>
       <div class="header-actions">
-        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to Chinese" aria-pressed="false">中文</button>
-        <a class="header-cta" href="mailto:huangyidan2025@ia.ac.cn"><span data-lang="en">Contact</span><span data-lang="zh">联系</span></a>
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to Chinese" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span data-lang="en" lang="zh-CN">中文</span><span data-lang="zh" lang="en">EN</span>
+        </button>
+        <a class="header-cv" href="/cv/" data-nav="cv"><span data-lang="en">CV</span><span data-lang="zh">简历</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5l13-13m0 0H6.5m12 0v12"/></svg></a>
         <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
       </div>
     </div>
@@ -50,13 +63,13 @@
   <main id="main">
     <section class="page-hero wrap cv-web-intro">
       <p class="eyebrow"><span class="eyebrow-dot"></span><span data-lang="en">CURRICULUM VITAE</span><span data-lang="zh">个人简历</span></p>
-      <div class="page-hero-grid"><h1><span data-lang="en">The work, <em>at a glance.</em></span><span data-lang="zh">研究与经历，<em>一页看完。</em></span></h1><p><span data-lang="en">A concise public CV. The research page and field notes tell the longer story behind each project.</span><span data-lang="zh">这是一份精简的公开版简历。每个项目背后的完整故事，见研究页面和研究手记。</span></p></div>
-      <div class="cv-toolbar"><span>LAST UPDATED · 2026-11-24</span><a class="button button-primary" id="cv-download" href="/assets/Yidan-Huang-CV-en.pdf" download="Yidan-Huang-CV-en.pdf"><span data-lang="en">Download PDF</span><span data-lang="zh">下载中文 PDF</span> ↓</a></div>
+      <div class="page-hero-grid"><h1><span data-lang="en">Curriculum <em>vitae</em></span><span data-lang="zh">个人<em>简历</em></span></h1><p><span data-lang="en">Switch languages to download my CV in English or Chinese.</span><span data-lang="zh">切换页面语言，即可下载对应的中英文简历。</span></p></div>
+      <div class="cv-toolbar"><span>LAST UPDATED · 2026-12-18</span><a class="button button-primary" id="cv-download" href="/assets/Yidan-Huang-CV-en.pdf" download="Yidan-Huang-CV-en.pdf"><span data-lang="en">Download PDF</span><span data-lang="zh">下载中文 PDF</span> ↓</a></div>
     </section>
     <section class="cv-stage">
       <div class="cv-sheet">
         <div class="cv-head"><div><p class="cv-eyebrow">LLM POST-TRAINING · REASONING · AGENTS</p><h2>Yidan Huang <span>黄一丹</span></h2><p><span data-lang="en">M.S. student, CASIA / UCAS · LLM Algorithm Intern, JD Explore Academy</span><span data-lang="zh">中国科学院自动化研究所 / 中国科学院大学硕士研究生 · 京东探索研究院大模型算法实习生</span></p></div><div class="cv-contact"><a href="mailto:huangyidan2025@ia.ac.cn">huangyidan2025@ia.ac.cn</a><a href="https://github.com/YidanHAI">github.com/YidanHAI</a><a href="https://yidanhai.github.io/">yidanhai.github.io</a></div></div>
-        <div class="cv-summary"><span class="cv-label"><span data-lang="en">PROFILE</span><span data-lang="zh">简介</span></span><p><span data-lang="en">I work across the LLM training pipeline, with a focus on post-training. My research covers efficient reasoning, on-policy distillation, long-horizon search agents, and multimodal and generative models.</span><span data-lang="zh">工作覆盖大模型训练全链路，重点在后训练。研究方向包括高效推理、在线蒸馏、长程搜索智能体，以及多模态与生成模型。</span></p></div>
+        <div class="cv-summary"><span class="cv-label"><span data-lang="en">RESEARCH</span><span data-lang="zh">研究方向</span></span><p><span data-lang="en">LLM post-training, efficient reasoning, search agents and multimodal interaction. <strong>4 papers accepted at ICLR 2027 and 3 at AAAI 2027</strong>, including 2 as first author and 2 as co-first author.</span><span data-lang="zh">研究大模型后训练、高效推理、搜索智能体与多模态交互。<strong>ICLR 2027 录用 4 篇，AAAI 2027 录用 3 篇</strong>，其中第一作者 2 篇、共同第一作者 2 篇。</span></p></div>
         <div class="cv-section"><div class="cv-section-heading"><span class="cv-label"><span data-lang="en">EXPERIENCE</span><span data-lang="zh">工作经历</span></span><span>01 /</span></div>
           <div class="cv-entry"><div class="cv-entry-head"><h3><span data-lang="en">JD Explore Academy</span><span data-lang="zh">京东探索研究院</span></h3><span>JAN 2026 — PRESENT</span></div><p class="cv-role"><span data-lang="en">LLM Algorithm Intern</span><span data-lang="zh">大模型算法实习生</span></p><ul>
             <li><span data-lang="en">Long-context supervised fine-tuning, preference optimization, on-policy distillation and RL for reasoning and tool-using models.</span><span data-lang="zh">面向推理与工具调用模型的长上下文监督微调、偏好优化、在线蒸馏与强化学习。</span></li>
@@ -65,30 +78,27 @@
           </ul></div>
         </div>
         <div class="cv-section"><div class="cv-section-heading"><span class="cv-label"><span data-lang="en">PUBLICATIONS</span><span data-lang="zh">论文与报告</span></span><span>02 /</span></div>
-          <ol class="cv-pub-list"><li><em>ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents.</em> <span class="cv-venue">ICLR 2027 · <span data-lang="en">Under review</span><span data-lang="zh">在审</span> · <span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></li><li><em>CATER: Competence-Adaptive Training for Efficient Reasoning.</em> <span class="cv-venue">ICLR 2027 · <span data-lang="en">Under review</span><span data-lang="zh">在审</span> · <span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></li><li><em>When Teachers Conflict with Verifiers: Support-Preserving On-Policy Distillation.</em> <span class="cv-venue">ICLR 2027 · <span data-lang="en">Under review</span><span data-lang="zh">在审</span> · <span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></li><li><em>ClueFlow: Learning Long-Horizon Search through Attributed Research-State Transitions.</em> Yicheng Wang, Wentao Tan, <b>Yidan Huang</b>, Yifei Liu, Qiong Cao. <span class="cv-venue">arXiv 2026 · ICLR 2027 under review · <span data-lang="en">Third author</span><span data-lang="zh">第三作者</span></span> <a href="https://arxiv.org/abs/2610.25980">arXiv ↗</a></li><li><em>Binding Crystallization: Diagnosing and Guiding Attribute Assignment in Text-to-Image Diffusion.</em> <span class="cv-venue">ICLR 2027 · <span data-lang="en">Under review</span><span data-lang="zh">在审</span> · <span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></li><li><em>SVI-Bench: Evaluating Human-Perceived Interaction Trajectories in Streaming Video Systems.</em> <span class="cv-venue">ICLR 2027 · <span data-lang="en">Under review</span><span data-lang="zh">在审</span> · <span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></li><li><em>Can Token Backbones Read Fixed Affective Features?</em> <span class="cv-venue">AAAI 2027 · <span data-lang="en">Under review</span><span data-lang="zh">在审</span> · <span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></li><li><em>SearchAuditor: Auditing and Attributing Failures in Long-Horizon Search Agents.</em> Zhixiang Liang, Yifei Liu, <b>Yidan Huang</b>, Haozhe Zhao, Beichen Huang, Jiaqi Wang, Nan Duan, Qiong Cao. <span class="cv-venue">arXiv 2026 · AAAI 2027 under review · <span data-lang="en">Third author</span><span data-lang="zh">第三作者</span></span> <a href="https://arxiv.org/abs/2608.05212">arXiv ↗</a></li><li><em>JoyFrontBench: Evaluating Front-End Coding Agents through Goal-Oriented Acceptance Contracts.</em> Xiaoyi Qiao, Yicheng Wang, Jianan Lin, Xiaoyang Ji, Dongyi Lv, <b>Yidan Huang</b>, Shi Suo, Shiying Fan, Nan Duan, Jiaqi Wang. <span class="cv-venue">arXiv 2026 · <span data-lang="en">Core Contributor</span><span data-lang="zh">Core Contributor</span></span> <a href="https://arxiv.org/abs/2611.14952">arXiv ↗</a></li><li><em>JoyAI-LLM Flash: Advancing Mid-Scale LLMs with Token Efficiency.</em> Aichen Cai et al., including <b>Yidan Huang</b>. <span class="cv-venue">Technical report · arXiv 2026 · <span data-lang="en">Contributor</span><span data-lang="zh">Contributor</span></span> <a href="https://arxiv.org/abs/2604.03044">arXiv ↗</a></li><li><em>Robust Detection of Cracked Eggs Using a Multi-Domain Training Method for Practical Egg Production.</em> Yuxuan Cheng, <b>Yidan Huang</b>, Jingjing Zhang, Xuehong Zhang, Qiaohua Wang, Wei Fan. <span class="cv-venue">Foods 2024 · <span data-lang="en">Second author</span><span data-lang="zh">第二作者</span></span> <a href="https://doi.org/10.3390/foods13152313">DOI ↗</a></li><li><em>A Study of a Photovoltaic Power Prediction Method Combining BiLSTM and GWO.</em> Xiaokang Gui, Lewen Tan, <b>Yidan Huang</b>. <span class="cv-venue">ICCEA 2024 · IEEE · <span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span> <a href="https://doi.org/10.1109/ICCEA62105.2024.10604113">DOI ↗</a></li></ol>
+          <ol class="cv-pub-list"><li><a href="https://openreview.net/forum?id=4tJjN1SYkM"><em>ACTS: Controlling Evidence Acquisition Before Writing Questions for Search Agents</em></a> <span class="cv-byline"><b>Yidan Huang</b>, Wentao Tan, Yicheng Wang, Zhixiang Liang, Yifei Liu, Qiong Cao. </span><span class="cv-venue">ICLR 2027 · <span data-lang="en">Accepted</span><span data-lang="zh">已录用</span> · <span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></li><li><a href="https://openreview.net/forum?id=n3XVaerJax"><em>CATER: Competence-Adaptive Training for Efficient Reasoning</em></a> <span class="cv-byline">Dongyi Lv, <b>Yidan Huang</b>, Qiuyu Ding, Peng Zhang, Ruite Fei, Zhi Wang. </span><span class="cv-venue">ICLR 2027 · <span data-lang="en">Accepted</span><span data-lang="zh">已录用</span> · <span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></li><li><a href="https://openreview.net/forum?id=PqLXqLOXq6"><em>SVI-Bench: Evaluating Human-Perceived Interaction Trajectories in Streaming Video Systems</em></a> <span class="cv-byline">Jianan Lin, <b>Yidan Huang</b>, Xiaoyi Qiao, Dongyi Lv, Yicheng Wang, Shi Suo, Shiying Fan, Yifei Li, Dingyu Yao, Chenxu Yang, Junhao Zhou, Chuanyu Qin, Qingyi Si, Nan Duan, Jiaqi Wang. </span><span class="cv-venue">ICLR 2027 · <span data-lang="en">Accepted</span><span data-lang="zh">已录用</span> · <span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></li><li><a href="https://openreview.net/forum?id=i0abkOeqNB"><em>ClueFlow: Learning Long-Horizon Search through Attributed Research-State Transitions</em></a> <span class="cv-byline">Yicheng Wang, Wentao Tan, <b>Yidan Huang</b>, Yifei Liu, Qiong Cao. </span><span class="cv-venue">ICLR 2027 · <span data-lang="en">Accepted</span><span data-lang="zh">已录用</span> · <span data-lang="en">Third author</span><span data-lang="zh">第三作者</span></span></li><li><a href="https://arxiv.org/abs/2612.20841"><em>Can Token Backbones Read Fixed Affective Features?</em></a> <span class="cv-byline"><b>Yidan Huang</b>, Fei Wang, Yuwen Bu, Ge Yang. </span><span class="cv-venue">AAAI 2027 · <span data-lang="en">Accepted</span><span data-lang="zh">已录用</span> · <span data-lang="en">First author</span><span data-lang="zh">第一作者</span></span></li><li><a href="https://arxiv.org/abs/2608.05212"><em>SearchAuditor: Auditing and Attributing Failures in Long-Horizon Search Agents</em></a> <span class="cv-byline">Zhixiang Liang, Yifei Liu, <b>Yidan Huang</b>, Haozhe Zhao, Beichen Huang, Jiaqi Wang, Nan Duan, Qiong Cao. </span><span class="cv-venue">AAAI 2027 · <span data-lang="en">Accepted</span><span data-lang="zh">已录用</span> · <span data-lang="en">Third author</span><span data-lang="zh">第三作者</span></span></li><li><a href="https://openreview.net/forum?id=E7fGqtLHtz"><em>PAUA-Net: A Prototype-Anchored and Uncertainty-Aware Network for Low-Overlap Point Cloud Registration</em></a> <span class="cv-byline">Yuwen Bu, Dongbo Yu, Chenglin Ye, <b>Yidan Huang</b>, Jun Xiao, Ying Wang. </span><span class="cv-venue">AAAI 2027 · <span data-lang="en">Accepted</span><span data-lang="zh">已录用</span> · <span data-lang="en">Fourth author</span><span data-lang="zh">第四作者</span></span></li><li><a href="https://arxiv.org/abs/2611.14952"><em>JoyFrontBench: Evaluating Front-End Coding Agents through Goal-Oriented Acceptance Contracts</em></a> <span class="cv-byline">Xiaoyi Qiao, Yicheng Wang, Jianan Lin, Xiaoyang Ji, Dongyi Lv, <b>Yidan Huang</b>, Shi Suo, Shiying Fan, Nan Duan, Jiaqi Wang. </span><span class="cv-venue">arXiv 2026 · <span data-lang="en">Preprint</span><span data-lang="zh">预印本</span> · <span data-lang="en">Core contributor</span><span data-lang="zh">核心贡献者</span></span></li><li><a href="https://arxiv.org/abs/2604.03044"><em>JoyAI-LLM Flash: Advancing Mid-Scale LLMs with Token Efficiency</em></a> <span class="cv-byline">Aichen Cai et al., including <b>Yidan Huang</b>. </span><span class="cv-venue">arXiv 2026 · <span data-lang="en">Technical report</span><span data-lang="zh">技术报告</span> · <span data-lang="en">Contributor</span><span data-lang="zh">贡献者</span></span></li><li><a href="https://doi.org/10.3390/foods13152313"><em>Robust Detection of Cracked Eggs Using a Multi-Domain Training Method for Practical Egg Production</em></a> <span class="cv-byline">Yuxuan Cheng, <b>Yidan Huang</b>, Jingjing Zhang, Xuehong Zhang, Qiaohua Wang, Wei Fan. </span><span class="cv-venue">Foods 2024 · <span data-lang="en">Published</span><span data-lang="zh">已发表</span> · <span data-lang="en">Second author</span><span data-lang="zh">第二作者</span></span></li><li><a href="https://doi.org/10.1109/ICCEA62105.2024.10604113"><em>A Study of a Photovoltaic Power Prediction Method Combining BiLSTM and GWO</em></a> <span class="cv-byline">Xiaokang Gui, Lewen Tan, <b>Yidan Huang</b>. </span><span class="cv-venue">ICCEA 2024 · IEEE · <span data-lang="en">Published</span><span data-lang="zh">已发表</span> · <span data-lang="en">Co-first author</span><span data-lang="zh">共同第一作者</span></span></li></ol>
         </div>
         <div class="cv-bottom-grid"><div class="cv-section"><div class="cv-section-heading"><span class="cv-label"><span data-lang="en">EDUCATION</span><span data-lang="zh">教育经历</span></span><span>03 /</span></div><div class="cv-education"><p><strong>CASIA / UCAS</strong><span><span data-lang="en">M.S., Computer Application Technology · 2025—2028 (expected)</span><span data-lang="zh">计算机应用技术硕士 · 2025—2028（预计）</span></span></p><p><strong>Huazhong Agricultural University</strong><span><span data-lang="en">B.S., Information &amp; Computing Science · 2021—2025<br>GPA 3.92/4.00 · Rank 1/102 · Two National Scholarships</span><span data-lang="zh">信息与计算科学学士 · 2021—2025<br>GPA 3.92/4.00 · 专业 1/102 · 两次国家奖学金</span></span></p></div></div><div class="cv-section"><div class="cv-section-heading"><span class="cv-label"><span data-lang="en">TOOLS &amp; METHODS</span><span data-lang="zh">技术能力</span></span><span>04 /</span></div><p class="cv-skills">PyTorch · Megatron-Core · FSDP2 · DeepSpeed · Transformers / PEFT · Diffusers · vLLM · SGLang<br>SFT · DPO · RL (GRPO / PPO) · on-policy distillation · search agents · evaluation</p></div></div>
-        <div class="cv-sheet-foot"><span>YIDAN HUANG · 2026-11-24</span><span>yidanhai.github.io</span></div>
+        <div class="cv-sheet-foot"><span>YIDAN HUANG · 2026-12-18</span><span>yidanhai.github.io</span></div>
       </div>
     </section>
 
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-cta">
-        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span><span data-lang="en">Let's talk</span><span data-lang="zh">保持联系</span></p>
-        <h2><span data-lang="en">Open to research collaboration<br>and good questions.</span><span data-lang="zh">欢迎交流合作，<br>也欢迎好问题。</span></h2>
-        <a class="footer-mail" href="mailto:huangyidan2025@ia.ac.cn">huangyidan2025@ia.ac.cn <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-id"><strong>Yidan Huang · 黄一丹</strong><span data-lang="en">LLM post-training · Reasoning · Search agents · Multimodal</span><span data-lang="zh">大模型后训练 · 推理 · 搜索智能体 · 多模态</span></p>
-        <div class="footer-links">
-          <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
-          <a href="/cv/">CV</a>
-          <a href="/feed.xml">RSS</a>
-        </div>
-        <p class="copyright">© <span id="year">2026</span> Yidan Huang · <span data-lang="en">Updated 2026-11-24</span><span data-lang="zh">更新于 2026-11-24</span></p>
+  <footer class="site-footer wrap">
+    <div class="footer-contact">
+      <span data-lang="en">Get in touch</span><span data-lang="zh">联系我</span>
+      <a href="mailto:huangyidan2025@ia.ac.cn">huangyidan2025@ia.ac.cn <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Yidan Huang <span class="footer-date">/ <span data-lang="en">Updated 2026-12-18</span><span data-lang="zh">更新于 2026-12-18</span></span></p>
+      <div class="footer-links">
+        <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a href="/cv/">CV</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="#top"><span data-lang="en">Back to top</span><span data-lang="zh">回到顶部</span> ↑</a>
       </div>
     </div>
   </footer>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f4f3ef">
+  <meta name="theme-color" content="#fcfcfa">
   <meta name="author" content="Yidan Huang">
   <meta name="description" content="Persistent evidence and candidate state make long-horizon agent decisions easier to trace and train.">
   <meta property="og:type" content="article">
@@ -13,6 +13,7 @@
   <meta property="og:description" content="Persistent evidence and candidate state make long-horizon agent decisions easier to trace and train.">
   <meta property="og:url" content="https://yidanhai.github.io/writing/persistent-state/">
   <meta property="og:image" content="https://yidanhai.github.io/assets/img/og-cover.png">
+  <meta property="og:image:alt" content="Yidan Huang 黄一丹 — LLM post-training, search agents and multimodal interaction">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://yidanhai.github.io/writing/persistent-state/">
   <link rel="alternate" type="application/rss+xml" title="Yidan Huang — Writing" href="/feed.xml">
@@ -20,29 +21,41 @@
   <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
-  <script>try{var q=new URLSearchParams(location.search).get("lang");if(q==="zh"||q==="en")localStorage.setItem("yidan-lang",q);if(localStorage.getItem("yidan-lang")==="zh"){document.documentElement.classList.add("lang-zh");document.documentElement.lang="zh-CN"}}catch(e){}</script>
+  <script>
+    (() => {
+      let language = new URLSearchParams(location.search).get("lang");
+      if (!["en", "zh"].includes(language)) {
+        try { language = localStorage.getItem("yidan-lang"); } catch {}
+      }
+      if (language === "zh" || (!language && navigator.language.startsWith("zh"))) {
+        document.documentElement.classList.add("lang-zh");
+        document.documentElement.lang = "zh-CN";
+      }
+    })();
+  </script>
   <script src="/assets/js/site.js" defer></script>
   <title>A search agent needs a ledger, not a longer transcript — Yidan Huang</title>
 </head>
-<body class="article-page" data-current="writing">
+<body id="top" class="article-page" data-current="writing">
   <a class="skip-link" href="#main"><span data-lang="en">Skip to content</span><span data-lang="zh">跳转到正文</span></a>
-  <header class="site-header" id="top">
-    <div class="header-inner">
+  <header class="site-header">
+    <div class="header-inner wrap">
       <a class="brand" href="/" aria-label="Yidan Huang — Home">
-        <span class="brand-mark" aria-hidden="true">YH</span>
-        <span class="brand-copy">Yidan Huang<small>黄一丹</small></span>
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="/assets/img/favicon.svg#mark"/></svg>
+        <span>Yidan Huang</span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="/" data-nav="home"><span data-lang="en">Home</span><span data-lang="zh">首页</span></a>
-        <a href="/#publications" data-nav="publications"><span data-lang="en">Papers</span><span data-lang="zh">论文</span></a>
+        <a href="/#publications" data-nav="publications"><span data-lang="en">Publications</span><span data-lang="zh">论文</span></a>
         <a href="/work/" data-nav="work"><span data-lang="en">Research</span><span data-lang="zh">研究</span></a>
         <a href="/writing/" data-nav="writing"><span data-lang="en">Writing</span><span data-lang="zh">写作</span></a>
         <a href="/about/" data-nav="about"><span data-lang="en">About</span><span data-lang="zh">关于</span></a>
-        <a href="/cv/" data-nav="cv"><span data-lang="en">CV</span><span data-lang="zh">简历</span></a>
       </nav>
       <div class="header-actions">
-        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to Chinese" aria-pressed="false">中文</button>
-        <a class="header-cta" href="mailto:huangyidan2025@ia.ac.cn"><span data-lang="en">Contact</span><span data-lang="zh">联系</span></a>
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to Chinese" aria-pressed="false">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+          <span data-lang="en" lang="zh-CN">中文</span><span data-lang="zh" lang="en">EN</span>
+        </button>
+        <a class="header-cv" href="/cv/" data-nav="cv"><span data-lang="en">CV</span><span data-lang="zh">简历</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 18.5l13-13m0 0H6.5m12 0v12"/></svg></a>
         <button class="menu-toggle" type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
       </div>
     </div>
@@ -51,7 +64,7 @@
     <article class="article-shell">
       <header class="article-header wrap-narrow">
         <a class="back-link" href="/writing/"><span aria-hidden="true">←</span> <span data-lang="en">All writing</span><span data-lang="zh">返回写作</span></a>
-        <p class="eyebrow"><span class="eyebrow-dot"></span>RESEARCH NOTE <span class="article-divider">/</span> SEP 2026</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>RESEARCH NOTE <span class="article-divider">/</span> <a class="article-paper" href="/#pub-clueflow">ICLR 2027 ↗</a></p>
         <h1><span data-lang="en">A search agent needs a ledger, not a longer transcript.</span><span data-lang="zh">搜索智能体需要一本账，而非更长的对话。</span></h1>
         <p class="article-deck"><span data-lang="en">A useful memory is a compact, sourced account of what has been learned, what remains uncertain, and what to check next.</span><span data-lang="zh">有用的记忆，是一份简洁且可追溯的记录：已经确认什么、还存疑什么、下一步该核对什么。</span></p>
         <div class="article-byline"><span>YIDAN HUANG / 黄一丹</span><span>3 MIN READ</span></div>
@@ -76,22 +89,19 @@
     </article>
 
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-cta">
-        <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span><span data-lang="en">Let's talk</span><span data-lang="zh">保持联系</span></p>
-        <h2><span data-lang="en">Open to research collaboration<br>and good questions.</span><span data-lang="zh">欢迎交流合作，<br>也欢迎好问题。</span></h2>
-        <a class="footer-mail" href="mailto:huangyidan2025@ia.ac.cn">huangyidan2025@ia.ac.cn <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-id"><strong>Yidan Huang · 黄一丹</strong><span data-lang="en">LLM post-training · Reasoning · Search agents · Multimodal</span><span data-lang="zh">大模型后训练 · 推理 · 搜索智能体 · 多模态</span></p>
-        <div class="footer-links">
-          <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
-          <a href="/cv/">CV</a>
-          <a href="/feed.xml">RSS</a>
-        </div>
-        <p class="copyright">© <span id="year">2026</span> Yidan Huang · <span data-lang="en">Updated 2026-11-24</span><span data-lang="zh">更新于 2026-11-24</span></p>
+  <footer class="site-footer wrap">
+    <div class="footer-contact">
+      <span data-lang="en">Get in touch</span><span data-lang="zh">联系我</span>
+      <a href="mailto:huangyidan2025@ia.ac.cn">huangyidan2025@ia.ac.cn <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> Yidan Huang <span class="footer-date">/ <span data-lang="en">Updated 2026-12-18</span><span data-lang="zh">更新于 2026-12-18</span></span></p>
+      <div class="footer-links">
+        <a href="https://github.com/YidanHAI" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=6urQIKIAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a href="/cv/">CV</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="#top"><span data-lang="en">Back to top</span><span data-lang="zh">回到顶部</span> ↑</a>
       </div>
     </div>
   </footer>
