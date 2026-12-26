@@ -18,6 +18,9 @@ main:
   - title: "Team"
     url: /team/    
 
+  - title: "CANON (ERC)"
+    url: https://tpoibeau.github.io/canon/
+
   - title: "Projects"
     url: /projects/    
 
