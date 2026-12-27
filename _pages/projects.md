@@ -1,8 +1,9 @@
 ---
 layout: archive
-title: "Projects"
+title: "Research"
 permalink: /projects/
 author_profile: true
+alt_url: /fr/recherche/
 ---
 
 **Current projects**  
@@ -10,6 +11,9 @@ author_profile: true
 **ERC Advanced Grant [CANON](https://tpoibeau.github.io/canon/)** (Computational Analysis of Narratives and the Organization of Novels; 60 months, funded by the European Research Council, grant agreement no. 101265457)  
 **Host:** CNRS, Lattice  
 **Abstract:** CANON develops natural language processing methods grounded in narratology to study very large collections of novels, combining distant and close reading. The project starts with French fiction (about 15,000 novels from Gallica and the Chapitres corpus) and then turns to Russian literature, to trace how French novels, and in particular women writers, shaped the modern Russian novel. It also re-assesses what large language models really understand of literary texts.  
+
+**The [Propp](/propp/) project** (Pattern Recognition and Ontologies for Prose Processing)  
+**Abstract:** Propp is an open-source Python framework for the analysis of narrative texts, with a focus on long-form literary fiction: characters, coreference and narrative structure at corpus scale. It is one of the foundations of the CANON project. [Project website](https://lattice-8094.github.io/propp/).  
 
 **The [GénéAlgoPsy](https://zenodo.org/records/7845152) Project**   (2023--, initially funded by a seed grant from BnF in 2023; self-funded since then)  
 **Partners:** Université Paris-Cité ([Astrid Chevance](https://www.astrid-chevance.fr/)), UMR Thalim  

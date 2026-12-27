@@ -3,6 +3,7 @@ layout: archive
 title: "Team"
 permalink: /team/
 author_profile: true
+alt_url: /fr/equipe/
 ---
 
 **Current people**

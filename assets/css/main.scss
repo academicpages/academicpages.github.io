@@ -55,3 +55,16 @@ html {
 h1 { font-size: 2.2em; }
 h2 { font-size: 1.8em; }
 h3 { font-size: 1.4em; }
+
+/* Bascule de langue et bloc « Latest » de l'accueil */
+.lang-switch a { font-weight: 700; letter-spacing: .05em; border: 1px solid currentColor; border-radius: 3px; padding: 0 .4em; }
+.latest { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.2em; margin: 1.5em 0; }
+.latest a { text-decoration: none; color: inherit; display: block; border: 1px solid #e3e3e3; border-radius: 4px; padding: .8em; text-align: center; }
+.latest a:hover { border-color: #999; }
+.latest img { height: 160px; width: auto; display: block; margin: 0 auto .6em; }
+.latest .cover-text { height: 160px; display: flex; flex-direction: column; justify-content: center; margin: 0 auto .6em; width: 115px; background: #f2ede4; border: 1px solid #d8d0c2; font-family: Georgia, serif; font-size: .85em; line-height: 1.25; padding: .5em; }
+.latest .cap { font-size: .8em; line-height: 1.35; }
+.latest .cap b { display: block; font-size: 1.05em; }
+.books { display: grid; grid-template-columns: 150px 1fr; gap: 1.2em 1.5em; align-items: start; margin: 1em 0 2em; }
+.books img { width: 150px; height: auto; }
+@media (max-width: 600px) { .books { grid-template-columns: 1fr; } }

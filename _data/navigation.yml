@@ -1,49 +1,40 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-#
-# NOTE that only one of the CV options should be selected, the first is for the
-#      Markdown formatted page while the second is generated using JSON.
-#"https://lattice-8094.github.io/propp/"
+# Menus du site, un par langue (le menu affiché dépend du « lang » de la page).
+# Les pages Propp, Links, Medias et UCAI restent en ligne, sans entrée dans le menu.
 
 main:
-  - title: "Publications"
-    url: /publications/
-
-  - title: <img src="/images/new.jpg" width="25" height="25"> Understanding<br> Conversational AI (Book)
-    url: /ucai/
-
-  - title: "Team"
-    url: /team/    
+  - title: "Research"
+    url: /projects/
 
   - title: "CANON (ERC)"
     url: https://tpoibeau.github.io/canon/
 
-  - title: "Projects"
-    url: /projects/    
+  - title: "Books"
+    url: /books/
 
-  - title: "Propp"
-    url: /propp/   
+  - title: "Publications"
+    url: /publications/
 
-  - title: "Medias"
-    url: /medias/    
+  - title: "Team"
+    url: /team/
 
   - title: "Teaching"
-    url: /teaching/    
- 
-  #- title: "Portfolio"
-  #  url: /portfolio/
-        
-  #- title: "Blog Posts"
-  #  url: /year-archive/
-    
-  - title: "Links"
-    url: /links/
-    
-  # - title: "CV"
-  #   url: /cv-json/
-    
-  #- title: "Guide"
-  #  url: /markdown/
+    url: /teaching/
+
+main_fr:
+  - title: "Recherche"
+    url: /fr/recherche/
+
+  - title: "CANON (ERC)"
+    url: https://tpoibeau.github.io/canon/
+
+  - title: "Livres"
+    url: /fr/livres/
+
+  - title: "Publications"
+    url: /fr/publications/
+
+  - title: "Équipe"
+    url: /fr/equipe/
+
+  - title: "Enseignement"
+    url: /fr/enseignement/

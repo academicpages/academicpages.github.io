@@ -1,0 +1,16 @@
+---
+layout: archive
+title: "Enseignement"
+permalink: /fr/enseignement/
+lang: fr
+alt_url: /teaching/
+author_profile: true
+---
+
+{% include base_path %}
+
+<p><em>Les intitulés des cours sont donnés dans leur langue d’enseignement.</em></p>
+
+{% for post in site.teaching reversed %}
+  {% include archive-single.html %}
+{% endfor %}

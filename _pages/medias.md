@@ -1,8 +1,9 @@
 ---
 layout: archive
-title: "Medias"
+title: "Media"
 permalink: /medias/
 author_profile: true
+alt_url: /fr/medias/
 ---
 
 **In English** 
